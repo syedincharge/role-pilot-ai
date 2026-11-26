@@ -3,9 +3,22 @@
 from functools import lru_cache
 
 from sqlalchemy import text
+from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.config import get_settings
+
+
+def describe_target() -> str:
+    """Which server are we ACTUALLY dialing, with the password stripped.
+
+    Reported by /health because a stale process is otherwise invisible: the
+    running server keeps the settings it cached at startup, so editing .env
+    changes the file but not the live app. Seeing the host:port in the response
+    makes that mismatch obvious instead of a mystery auth failure.
+    """
+    url = make_url(get_settings().database_url)
+    return f"{url.host}:{url.port}/{url.database}"
 
 
 @lru_cache
@@ -35,6 +48,7 @@ async def check_database() -> dict[str, object]:
     result: dict[str, object] = {
         "connected": False,
         "pgvector": False,
+        "target": describe_target(),
         "error": None,
     }
     try:

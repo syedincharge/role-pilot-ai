@@ -116,3 +116,30 @@ So: **`text-embedding-3-small`, 1536 dimensions** - that is the `vector(1536)`
 column width for `resume_chunks` in Step 2. No local embedding fallback needed.
 Note `google/gemini-2.0-flash-001` is gone; pick a current model from
 https://openrouter.ai/models when a second chat model is wanted.
+
+### Gotcha found after the fact: .env edits need a server restart
+
+A `/health` that reported `port 5433` long after `docker-compose.yml` and `.env`
+had moved to 55432 was not a config bug. `uvicorn --reload` watches `.py` files,
+not `.env`, and `get_settings()` is `@lru_cache`d, so the process kept the
+settings it read at startup. The file on disk and the live app had simply
+diverged. Restarting the server fixed it.
+
+`/health` now also returns `database.target` (`host:port/db`, credentials
+stripped) so this is visible in the response instead of being guesswork.
+
+### Chat model: avoid the `:free` variants on a demo path
+
+`google/gemini-2.0-flash-001` is retired (404). Its replacement
+`google/gemma-4-26b-a4b-it:free` is a valid name but returned 429 on three
+consecutive attempts:
+
+    google/gemma-4-26b-a4b-it:free is temporarily rate-limited upstream
+    ... "limit_source":"upstream_provider_shared_pool"
+
+`:free` variants share one upstream pool across all OpenRouter users, so they
+throttle unpredictably. `openai/gpt-4o-mini` answered 200 every time, and the
+key has ~$250 of budget. Keep gpt-4o-mini on anything that has to work during a
+demo; treat a `:free` model as a nice-to-have fallback, never the primary.
+`check_openrouter.py` now labels 404 vs 429 vs 401/403 so the difference is
+obvious.

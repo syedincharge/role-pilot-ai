@@ -19,6 +19,18 @@ FastAPI + Postgres 16/pgvector. Run every command from `backend/`.
 - `GET /health`  - 200 only if Postgres answers AND pgvector is installed, else 503
 - `GET /docs`    - Swagger UI, generated for free
 
+`/health` reports `database.target` (`host:port/db`, no credentials) so you can
+see which server the app is actually dialing.
+
+### After editing .env, restart the server
+
+`--reload` watches `.py` files only, and `get_settings()` is `@lru_cache`d, so a
+running server keeps the settings it read at startup. Editing `.env` changes the
+file and nothing else - the live app will keep using the old value and fail with
+a confusing error (for example authenticating against the wrong Postgres port).
+Stop it with Ctrl+C and start it again. `database.target` in `/health` tells you
+which value is live.
+
 ## Test and lint
 
     uv run pytest -q                 # needs the db container running

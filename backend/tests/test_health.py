@@ -11,7 +11,9 @@ import asyncio
 
 import httpx
 import pytest
+from sqlalchemy.engine import make_url
 
+from app.config import get_settings
 from app.loops import selector_loop_factory
 from app.main import app
 
@@ -54,3 +56,21 @@ def test_openapi_schema_is_served() -> None:
     response = call("/openapi.json")
     assert response.status_code == 200
     assert "/health" in response.json()["paths"]
+
+
+def test_health_reports_which_server_it_dialed(health_body: dict) -> None:
+    """Guards against the stale-process trap: the response names host:port.
+
+    Asserted against the configured settings rather than a hardcoded port, so
+    changing .env does not break the test - and explicitly that the password
+    never reaches the response body.
+    """
+    target = health_body["database"]["target"]
+    url = make_url(get_settings().database_url)
+
+    assert target == f"{url.host}:{url.port}/{url.database}"
+
+    # Cannot assert `password not in target`: in this project the password, the
+    # username and the database name are all "rolepilot". The property that
+    # actually matters is that the credentials section is absent entirely.
+    assert "@" not in target, f"credentials leaked into /health output: {target}"

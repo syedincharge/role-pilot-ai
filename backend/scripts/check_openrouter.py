@@ -17,7 +17,7 @@ from app.config import get_settings
 
 CHAT_MODELS = [
     "openai/gpt-4o-mini",
-    "google/gemini-2.0-flash-001",
+    "google/gemma-4-26b-a4b-it:free",
 ]
 
 EMBEDDING_MODELS = [
@@ -51,7 +51,19 @@ async def check_chat(client: httpx.AsyncClient, key: str, model: str) -> None:
 
     print(f"  HTTP {response.status_code}")
     if response.status_code != 200:
-        print(f"  body: {response.text[:400]}")
+        # These three mean very different things, so say which it is:
+        #   404 - the model is gone, change the name
+        #   429 - the name is FINE, the shared pool is saturated. Common on
+        #         ":free" variants; do not put one on a demo path
+        #   401/403 - key problem
+        meaning = {
+            404: "model does not exist / retired -> pick another name",
+            429: "model EXISTS but is rate-limited upstream (typical of :free) -> unreliable",
+            401: "key rejected",
+            403: "key lacks access to this model",
+        }.get(response.status_code, "unexpected")
+        print(f"  -> {meaning}")
+        print(f"  body: {response.text[:300]}")
         return
     data = response.json()
     content = data["choices"][0]["message"]["content"]

@@ -1,5 +1,10 @@
 # Runs Postgres 16 with the pgvector extension, long-running on your machine.
 # Java comparison: a Testcontainers setup you keep alive between runs.
+# Project name pinned explicitly. Without this, Compose names the project after
+# the enclosing FOLDER, so renaming the folder orphans the data volume and
+# Compose silently starts with a fresh, empty database.
+name: rolepilot
+
 services:
   db:
     # Official pgvector image: Postgres 16 with the `vector` extension compiled in.

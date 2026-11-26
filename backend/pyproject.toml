@@ -1,7 +1,7 @@
 [project]
 name = "rolepilot-backend"
 version = "0.1.0"
-description = "Add your description here"
+description = "RolePilot backend: FastAPI + Postgres/pgvector"
 readme = "README.md"
 authors = [
     { name = "syedincharge", email = "rizvisyeba@gmail.com" }
@@ -16,15 +16,23 @@ dependencies = [
     "uvicorn[standard]>=0.54.0",
 ]
 
-[project.scripts]
-rolepilot-backend = "rolepilot_backend:main"
-
-[build-system]
-requires = ["uv_build>=0.12.23,<0.13.0"]
-build-backend = "uv_build"
-
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.uv]
+# Virtual project: do not build/install this directory as a package.
+package = false
+
+[tool.pytest.ini_options]
+# Run pytest from backend/ so `app` and `scripts` are importable top-level packages.
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]

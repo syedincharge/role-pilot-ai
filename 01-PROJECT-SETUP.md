@@ -64,3 +64,55 @@ Answer these in the chat before we move to Step 2. Short answers are fine.
 
 Alembic migrations and the first tables (`users`, `jobs`, `candidates`, `resume_chunks`).
 
+
+## Step 1 results on this machine (Windows 11)
+
+Three things differ from the instructions above. Both are environment facts, not
+choices.
+
+**1. Postgres host port is 55432, not 5432.**
+This machine already runs two local Postgres instances, on 5432 *and* 5433. The
+first binder wins, so mapping either port made the app authenticate against the
+wrong server (`password authentication failed for user "rolepilot"`) while
+`docker compose ps` still showed `healthy` - the container was fine, nothing was
+reaching it. `docker-compose.yml` maps `55432:5432` and `DATABASE_URL` uses 55432.
+
+**2. Start the server with `uv run python -m app`.**
+Windows' default event loop is `ProactorEventLoop`, and psycopg 3 refuses to run
+async on it:
+
+    InterfaceError: Psycopg cannot use the 'ProactorEventLoop' to run in async mode
+
+So `uv run uvicorn app.main:app` alone returns 503. `app/__main__.py` creates a
+`SelectorEventLoop` and hands it to uvicorn, which fixes it. `uvicorn
+app.main:app --reload` also works, but only as a side effect of the reloader
+spawning a subprocess - do not rely on it. Tests use the same loop factory
+(`app/loops.py`), which is why they drive the app through `httpx.ASGITransport`
+instead of fastapi's `TestClient`.
+
+**3. Python is 3.14, not 3.12.** `uv init` picked the newest installed version.
+Everything works; `requires-python` says `>=3.14`.
+
+### Verified
+
+| Check | Result |
+| --- | --- |
+| `docker compose ps` | `Up (healthy)`, `0.0.0.0:55432->5432/tcp` |
+| pgvector in container | `vector 0.8.7` on PostgreSQL 16.16 |
+| `GET /health` | 200 `{"status":"ok","database":{"connected":true,"pgvector":true}}` |
+| `GET /docs`, `/openapi.json` | 200 |
+| `uv run pytest -q` | 4 passed |
+| `uv run ruff check .` | All checks passed |
+
+### Step 7 answer: embeddings DO work on the OpenRouter key
+
+    [auth] GET /key            -> HTTP 200 (limit 250 USD, ~249.98 remaining)
+    [chat] openai/gpt-4o-mini  -> HTTP 200, replied 'Pong'
+    [chat] google/gemini-2.0-flash-001 -> HTTP 404, retired on OpenRouter
+    [embeddings] openai/text-embedding-3-small -> HTTP 200, 1536 dimensions
+    [embeddings] text-embedding-3-small        -> HTTP 200, 1536 dimensions
+
+So: **`text-embedding-3-small`, 1536 dimensions** - that is the `vector(1536)`
+column width for `resume_chunks` in Step 2. No local embedding fallback needed.
+Note `google/gemini-2.0-flash-001` is gone; pick a current model from
+https://openrouter.ai/models when a second chat model is wanted.

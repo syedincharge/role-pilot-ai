@@ -1,0 +1,41 @@
+# RolePilot backend
+
+FastAPI + Postgres 16/pgvector. Run every command from `backend/`.
+
+## Setup
+
+    # from the repo root, once:
+    docker compose up -d db          # Postgres on host port 55432
+    cp .env.example .env             # then put your OpenRouter key in .env
+
+    # from backend/:
+    uv sync
+
+## Run
+
+    uv run python -m app             # http://127.0.0.1:8000  (use this on Windows)
+    uv run uvicorn app.main:app --reload   # auto-reload while editing
+
+- `GET /health`  - 200 only if Postgres answers AND pgvector is installed, else 503
+- `GET /docs`    - Swagger UI, generated for free
+
+## Test and lint
+
+    uv run pytest -q                 # needs the db container running
+    uv run ruff check .
+
+## Check the OpenRouter key
+
+    uv run python -m scripts.check_openrouter
+
+## Layout
+
+| Path | Role |
+| --- | --- |
+| `app/config.py` | settings from env/.env, fails fast if one is missing |
+| `app/db.py` | async engine + the DB/pgvector probe |
+| `app/main.py` | the FastAPI app and `/health` |
+| `app/loops.py` | selector event loop (psycopg needs it on Windows) |
+| `app/__main__.py` | server entrypoint, `python -m app` |
+| `scripts/check_openrouter.py` | does the key do chat and embeddings? |
+| `tests/test_health.py` | first test, needs the db up |

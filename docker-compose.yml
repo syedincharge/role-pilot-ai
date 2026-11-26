@@ -1,0 +1,34 @@
+# Runs Postgres 16 with the pgvector extension, long-running on your machine.
+# Java comparison: a Testcontainers setup you keep alive between runs.
+services:
+  db:
+    # Official pgvector image: Postgres 16 with the `vector` extension compiled in.
+    image: pgvector/pgvector:pg16
+    container_name: rolepilot-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: rolepilot
+      POSTGRES_PASSWORD: rolepilot
+      POSTGRES_DB: rolepilot
+    ports:
+      # HOST:CONTAINER. Host 55432 because this machine ALREADY runs local
+      # Postgres instances on both 5432 and 5433; binding either one means the
+      # app silently talks to the wrong server. Inside the container it is
+      # still the normal 5432.
+      - "55432:5432"
+    volumes:
+      # Named volume so your data survives `docker compose down`.
+      - pgdata:/var/lib/postgresql/data
+      # Scripts in this folder run ONCE, on the very first start of an empty
+      # data volume. Change init.sql later and you must recreate the volume.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/00-init.sql:ro
+    healthcheck:
+      # `docker compose ps` shows "healthy" only once this passes.
+      test: ["CMD-SHELL", "pg_isready -U rolepilot -d rolepilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  pgdata:

@@ -1,0 +1,144 @@
+"""Tables. Java comparison: JPA @Entity classes, but declared explicitly.
+
+SQLAlchemy 2.0 style: `Mapped[...]` + `mapped_column(...)`. The Python type
+annotation is what drives the column type, so `Mapped[str]` is NOT NULL and
+`Mapped[str | None]` is nullable. Get the annotation wrong and the column is
+wrong - unlike Java, nothing else will catch it.
+"""
+
+from datetime import datetime
+
+from pgvector.sqlalchemy import Vector
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+# Decided by scripts/check_openrouter.py in Step 1: text-embedding-3-small
+# returns 1536 floats. The column width is fixed at migration time, so changing
+# embedding model later means a migration, not a config tweak.
+EMBEDDING_DIMENSIONS = 1536
+
+
+class Base(DeclarativeBase):
+    """One shared declarative base. Java comparison: nothing - JPA scans for
+    @Entity. Here every model must inherit this, or Alembic cannot see it."""
+
+
+class TimestampMixin:
+    """created_at filled by the DATABASE, not Python.
+
+    server_default=func.now() means Postgres writes the timestamp. If Python
+    wrote it, a wrong clock on the app machine would silently corrupt ordering.
+    """
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+
+
+class User(Base, TimestampMixin):
+    """A recruiter who owns job postings."""
+
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True)
+    full_name: Mapped[str] = mapped_column(String(200), nullable=False)
+
+    jobs: Mapped[list[Job]] = relationship(back_populates="owner", cascade="all, delete-orphan")
+
+
+class Job(Base, TimestampMixin):
+    """A role being hired for. The text we match resumes against."""
+
+    __tablename__ = "jobs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    # ondelete="CASCADE" is enforced by Postgres; the `cascade` on the
+    # relationship above is enforced by Python. They are different mechanisms
+    # and you generally want both.
+    owner_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str] = mapped_column(Text, nullable=False)
+    location: Mapped[str | None] = mapped_column(String(200))
+    # Free text rather than a DB enum: a new status should not need a migration
+    # while the product is still moving.
+    status: Mapped[str] = mapped_column(String(32), nullable=False, server_default="open")
+
+    owner: Mapped[User] = relationship(back_populates="jobs")
+    candidates: Mapped[list[Candidate]] = relationship(
+        back_populates="job", cascade="all, delete-orphan"
+    )
+
+
+class Candidate(Base, TimestampMixin):
+    """A person and their resume.
+
+    job_id is NULLABLE on purpose: a candidate can be attached to one posting,
+    or sit in a general talent pool with job_id NULL. Making it required would
+    force a duplicate row per posting for the same person.
+    """
+
+    __tablename__ = "candidates"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    job_id: Mapped[int | None] = mapped_column(
+        ForeignKey("jobs.id", ondelete="CASCADE"), index=True
+    )
+    full_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    email: Mapped[str | None] = mapped_column(String(320))
+    # The whole resume as extracted. resume_chunks holds the embedded pieces;
+    # this stays so we can re-chunk later without re-uploading the file.
+    resume_text: Mapped[str | None] = mapped_column(Text)
+
+    job: Mapped[Job | None] = relationship(back_populates="candidates")
+    chunks: Mapped[list[ResumeChunk]] = relationship(
+        back_populates="candidate", cascade="all, delete-orphan"
+    )
+
+
+class ResumeChunk(Base, TimestampMixin):
+    """One embedded slice of a resume. This is what similarity search reads.
+
+    Why chunks and not one vector per resume: an embedding averages everything
+    it is given, so a whole resume blurs into a vague point. Chunks keep
+    "5 years Kubernetes" as its own searchable fact.
+    """
+
+    __tablename__ = "resume_chunks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    candidate_id: Mapped[int] = mapped_column(
+        ForeignKey("candidates.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    # Position within the resume, so chunks can be put back in order.
+    chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS), nullable=False)
+
+    candidate: Mapped[Candidate] = relationship(back_populates="chunks")
+
+    __table_args__ = (
+        # Re-embedding a resume must not silently create a second chunk 0.
+        UniqueConstraint("candidate_id", "chunk_index", name="uq_resume_chunks_candidate_index"),
+        # HNSW index for cosine distance. Unlike ivfflat, HNSW can be built on
+        # an empty table, so it belongs in the migration rather than a later
+        # "remember to index this" step.
+        Index(
+            "ix_resume_chunks_embedding_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"embedding": "vector_cosine_ops"},
+        ),
+    )

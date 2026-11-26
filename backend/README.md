@@ -31,6 +31,18 @@ a confusing error (for example authenticating against the wrong Postgres port).
 Stop it with Ctrl+C and start it again. `database.target` in `/health` tells you
 which value is live.
 
+## Migrations
+
+    uv run alembic upgrade head      # apply
+    uv run alembic current           # which revision is applied
+    uv run alembic check             # do the models still match the database?
+    uv run alembic downgrade -1      # undo the last one
+
+After editing app/models.py, generate a migration and READ IT before running
+it - autogenerate misses third-party imports and extensions:
+
+    uv run alembic revision --autogenerate -m "what changed"
+
 ## Test and lint
 
     uv run pytest -q                 # needs the db container running
@@ -50,4 +62,7 @@ which value is live.
 | `app/loops.py` | selector event loop (psycopg needs it on Windows) |
 | `app/__main__.py` | server entrypoint, `python -m app` |
 | `scripts/check_openrouter.py` | does the key do chat and embeddings? |
+| `app/models.py` | the four tables, incl. `embedding vector(1536)` |
+| `alembic/` | migrations; `env.py` supplies the URL from .env |
 | `tests/test_health.py` | first test, needs the db up |
+| `tests/test_models.py` | schema + cosine similarity search |

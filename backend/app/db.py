@@ -4,7 +4,12 @@ from functools import lru_cache
 
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from app.config import get_settings
 
@@ -67,3 +72,14 @@ async def check_database() -> dict[str, object]:
     except Exception as exc:  # noqa: BLE001 - a health probe reports, it does not crash
         result["error"] = f"{type(exc).__name__}: {exc}"
     return result
+
+
+@lru_cache
+def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
+    """Factory for database sessions. Java comparison: an EntityManagerFactory.
+
+    expire_on_commit=False because the default re-fetches every attribute after
+    a commit, which in async code means a surprise await (and often an error)
+    the first time you touch an attribute of a committed object.
+    """
+    return async_sessionmaker(get_engine(), expire_on_commit=False)

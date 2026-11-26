@@ -143,3 +143,7 @@ key has ~$250 of budget. Keep gpt-4o-mini on anything that has to work during a
 demo; treat a `:free` model as a nice-to-have fallback, never the primary.
 `check_openrouter.py` now labels 404 vs 429 vs 401/403 so the difference is
 obvious.
+
+## Next: Step 2
+
+See `02-DATA-MODEL.md`.

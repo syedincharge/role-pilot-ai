@@ -104,9 +104,7 @@ async def main() -> int:
     print(f"base_url : {settings.openrouter_base_url}")
     print(f"key      : {key[:8]}... ({len(key)} chars)")
 
-    async with httpx.AsyncClient(
-        base_url=settings.openrouter_base_url, timeout=60.0
-    ) as client:
+    async with httpx.AsyncClient(base_url=settings.openrouter_base_url, timeout=60.0) as client:
         try:
             whoami = await client.get("/key", headers=_headers(key))
             print(f"\n[auth] GET /key -> HTTP {whoami.status_code}")

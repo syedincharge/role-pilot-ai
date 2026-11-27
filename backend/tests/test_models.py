@@ -162,13 +162,11 @@ def test_deleting_a_candidate_cascades_to_chunks() -> None:
         )
         await session.flush()
 
-        await session.execute(
-            Candidate.__table__.delete().where(Candidate.id == candidate.id)
-        )
+        await session.execute(Candidate.__table__.delete().where(Candidate.id == candidate.id))
         remaining = await session.execute(
-            select(func.count()).select_from(ResumeChunk).where(
-                ResumeChunk.candidate_id == candidate.id
-            )
+            select(func.count())
+            .select_from(ResumeChunk)
+            .where(ResumeChunk.candidate_id == candidate.id)
         )
         return remaining.scalar_one()
 
@@ -237,3 +235,192 @@ def test_embedding_rejects_the_wrong_number_of_dimensions() -> None:
         assert "dimension" in str(caught.value).lower()
 
     in_rolled_back_session(work)
+
+
+def test_skills_defaults_to_an_empty_array_not_null() -> None:
+    """server_default='{}' keeps `skills @> ARRAY[...]` two-valued.
+
+    If skills were nullable, a chunk with no extracted skills would make every
+    containment filter return NULL for that row rather than false - which
+    reads the same in a WHERE clause but not inside NOT or a CASE.
+    """
+
+    async def work(session: AsyncSession) -> list[str]:
+        candidate = await make_fixtures(session)()
+        chunk = ResumeChunk(
+            candidate_id=candidate.id,
+            chunk_index=0,
+            content="no skills named here",
+            embedding=[0.1] * EMBEDDING_DIMENSIONS,
+        )
+        session.add(chunk)
+        await session.flush()
+        await session.refresh(chunk)
+        return chunk.skills
+
+    assert in_rolled_back_session(work) == []
+
+
+def test_skills_containment_filter_needs_no_cast() -> None:
+    """The reason skills is text[] and not varchar(n)[].
+
+    `varchar(100)[] @> text[]` has no operator in Postgres, so this exact
+    query would fail with "operator does not exist" if the column type ever
+    regressed to String(n).
+    """
+
+    async def work(session: AsyncSession) -> list[int]:
+        candidate = await make_fixtures(session)()
+        session.add_all(
+            [
+                ResumeChunk(
+                    candidate_id=candidate.id,
+                    chunk_index=0,
+                    content="streaming on Kafka",
+                    embedding=[0.1] * EMBEDDING_DIMENSIONS,
+                    skills=["Kafka", "Kubernetes"],
+                ),
+                ResumeChunk(
+                    candidate_id=candidate.id,
+                    chunk_index=1,
+                    content="Django monolith",
+                    embedding=[0.2] * EMBEDDING_DIMENSIONS,
+                    skills=["Django"],
+                ),
+            ]
+        )
+        await session.flush()
+
+        found = await session.execute(
+            select(ResumeChunk.chunk_index)
+            .where(ResumeChunk.skills.contains(["Kafka"]))
+            .order_by(ResumeChunk.chunk_index)
+        )
+        return list(found.scalars())
+
+    assert in_rolled_back_session(work) == [0]
+
+
+def test_tsv_is_generated_by_postgres_and_follows_content() -> None:
+    """We never write tsv. The database derives it, on insert and on update."""
+
+    async def work(session: AsyncSession) -> tuple[str, str]:
+        candidate = await make_fixtures(session)()
+        chunk = ResumeChunk(
+            candidate_id=candidate.id,
+            chunk_index=0,
+            content="Built streaming services on Kafka",
+            embedding=[0.1] * EMBEDDING_DIMENSIONS,
+        )
+        session.add(chunk)
+        await session.flush()
+
+        read = await session.execute(select(ResumeChunk.tsv).where(ResumeChunk.id == chunk.id))
+        on_insert = read.scalar_one()
+
+        await session.execute(
+            ResumeChunk.__table__.update()
+            .where(ResumeChunk.id == chunk.id)
+            .values(content="Rewrote it all in Terraform")
+        )
+        read = await session.execute(select(ResumeChunk.tsv).where(ResumeChunk.id == chunk.id))
+        return on_insert, read.scalar_one()
+
+    on_insert, after_update = in_rolled_back_session(work)
+    assert "kafka" in on_insert
+    # The old lexemes are gone, not merged: the column is derived, not appended.
+    assert "terraform" in after_update
+    assert "kafka" not in after_update
+
+
+def test_tsv_uses_the_simple_config_so_skill_names_are_not_stemmed() -> None:
+    """'english' would store "services" as "servic". We index words as written."""
+
+    async def work(session: AsyncSession) -> str:
+        candidate = await make_fixtures(session)()
+        chunk = ResumeChunk(
+            candidate_id=candidate.id,
+            chunk_index=0,
+            content="Ran microservices and services",
+            embedding=[0.1] * EMBEDDING_DIMENSIONS,
+        )
+        session.add(chunk)
+        await session.flush()
+        read = await session.execute(select(ResumeChunk.tsv).where(ResumeChunk.id == chunk.id))
+        return read.scalar_one()
+
+    tsv = in_rolled_back_session(work)
+    assert "services" in tsv
+    assert "servic:" not in tsv
+    # 'and' is a stop word under 'english' and would be dropped entirely.
+    assert "and" in tsv
+
+
+def test_keyword_search_matches_on_tsv() -> None:
+    """The keyword half of hybrid search, through the GIN index."""
+
+    async def work(session: AsyncSession) -> list[int]:
+        candidate = await make_fixtures(session)()
+        session.add_all(
+            [
+                ResumeChunk(
+                    candidate_id=candidate.id,
+                    chunk_index=0,
+                    content="Operated Kafka clusters in production",
+                    embedding=[0.1] * EMBEDDING_DIMENSIONS,
+                ),
+                ResumeChunk(
+                    candidate_id=candidate.id,
+                    chunk_index=1,
+                    content="Wrote React components",
+                    embedding=[0.2] * EMBEDDING_DIMENSIONS,
+                ),
+            ]
+        )
+        await session.flush()
+
+        found = await session.execute(
+            select(ResumeChunk.chunk_index)
+            .where(ResumeChunk.tsv.op("@@")(func.to_tsquery("simple", "kafka")))
+            .order_by(ResumeChunk.chunk_index)
+        )
+        return list(found.scalars())
+
+    assert in_rolled_back_session(work) == [0]
+
+
+def test_tsv_cannot_be_written_directly() -> None:
+    """A generated column is the database's to maintain, and it says so."""
+
+    async def work(session: AsyncSession) -> None:
+        candidate = await make_fixtures(session)()
+        with pytest.raises(Exception) as caught:
+            async with session.begin_nested():
+                await session.execute(
+                    ResumeChunk.__table__.insert().values(
+                        candidate_id=candidate.id,
+                        chunk_index=0,
+                        content="honest text",
+                        embedding=[0.1] * EMBEDDING_DIMENSIONS,
+                        tsv=func.to_tsvector("simple", "a lie"),
+                    )
+                )
+        assert "generated column" in str(caught.value).lower()
+
+    in_rolled_back_session(work)
+
+
+def test_both_gin_indexes_exist_on_resume_chunks() -> None:
+    """An unindexed tsv or skills column is a sequential scan per search."""
+
+    async def go() -> dict[str, str]:
+        async with get_engine().connect() as connection:
+            indexes = await connection.run_sync(lambda c: inspect(c).get_indexes("resume_chunks"))
+        return {
+            index["name"]: (index.get("dialect_options") or {}).get("postgresql_using", "btree")
+            for index in indexes
+        }
+
+    using = run(go())
+    assert using.get("ix_resume_chunks_tsv_gin") == "gin"
+    assert using.get("ix_resume_chunks_skills_gin") == "gin"

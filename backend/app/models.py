@@ -10,6 +10,7 @@ from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    Computed,
     DateTime,
     ForeignKey,
     Index,
@@ -19,6 +20,11 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+
+# The dialect ARRAY, not sqlalchemy.ARRAY: only this one implements
+# .contains() as the Postgres `@>` operator. The generic type raises
+# NotImplementedError the moment you try to filter with it.
+from sqlalchemy.dialects.postgresql import ARRAY, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 # Decided by scripts/check_openrouter.py in Step 1: text-embedding-3-small
@@ -126,6 +132,32 @@ class ResumeChunk(Base, TimestampMixin):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS), nullable=False)
 
+    # Extracted skill tags, for hard filters ("has Kafka") that run BEFORE the
+    # vector search instead of hoping similarity surfaces them. NOT NULL with
+    # an empty-array default so `skills @> ARRAY['Kafka']` is never NULL - a
+    # nullable array makes every containment query three-valued.
+    #
+    # Text, not String(n): a varchar(n)[] has no `@>` operator against the
+    # text[] that ARRAY['Kafka'] produces, so every containment query would
+    # need an explicit ::varchar[] cast. Postgres stores both identically, so
+    # the length limit buys nothing and costs that.
+    skills: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default="{}")
+    # Keyword half of hybrid search. GENERATED ALWAYS means POSTGRES derives
+    # this from `content`, so it can never drift out of sync the way an
+    # application-maintained column would after a direct SQL UPDATE.
+    #
+    # Config is 'simple', not 'english', on purpose: English stemming rewrites
+    # "services" to "servic" and drops stop words, which mangles exact skill
+    # names. We want tokens kept as written.
+    #
+    # The two-argument to_tsvector(regconfig, text) is IMMUTABLE; the
+    # one-argument form is only STABLE and Postgres rejects it here.
+    tsv: Mapped[str] = mapped_column(
+        TSVECTOR,
+        Computed("to_tsvector('simple', content)", persisted=True),
+        nullable=False,
+    )
+
     candidate: Mapped[Candidate] = relationship(back_populates="chunks")
 
     __table_args__ = (
@@ -141,4 +173,9 @@ class ResumeChunk(Base, TimestampMixin):
             postgresql_with={"m": 16, "ef_construction": 64},
             postgresql_ops={"embedding": "vector_cosine_ops"},
         ),
+        # GIN, not btree: both of these are containment searches over many
+        # values per row (lexemes, skill tags), which is exactly what an
+        # inverted index is for. A btree here would be unused.
+        Index("ix_resume_chunks_tsv_gin", "tsv", postgresql_using="gin"),
+        Index("ix_resume_chunks_skills_gin", "skills", postgresql_using="gin"),
     )

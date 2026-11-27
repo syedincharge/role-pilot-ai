@@ -25,6 +25,7 @@ from __future__ import annotations
 import json
 import random
 import re
+from collections import Counter
 from pathlib import Path
 
 from reportlab import rl_config
@@ -35,12 +36,13 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.platypus import Paragraph, SimpleDocTemplate
 
 from eval.bullets import (
-    FILLER,
     GENERIC_SKILLS,
     HARD_NEGATIVE,
+    INTERESTS,
     POSITIVE,
     QUESTIONS,
     SKILL_FOR_QUESTION,
+    WORK_FILLER,
 )
 
 # --- 1. Constants ----------------------------------------------------------
@@ -62,14 +64,52 @@ P_NEGATIVE = 0.65
 MIN_POSITIVES = 5
 MIN_NEGATIVES = 3
 
-# Filler count is drawn per person, so resumes come out at different lengths.
-# Uniform length would flatter a chunker that happens to suit that one size,
-# and real resumes run from one page to five.
-FILLER_MIN = 3
-FILLER_MAX = 26
+# Work-filler count is drawn per person, so resumes come out at different
+# lengths. Uniform length would flatter a chunker that happens to suit that one
+# size, and real resumes run from one page to five.
+WORK_FILLER_MIN = 4
+WORK_FILLER_MAX = 16
+
+# Hobbies. A real Interests section is a footnote, so this one is too; the
+# padding that makes retrieval hard is WORK_FILLER, and it sits in Experience.
+INTERESTS_MIN = 2
+INTERESTS_MAX = 4
 
 # How many generic tags every resume carries, whatever the person can do.
 GENERIC_SKILL_COUNT = 4
+
+# Decoy tags: answer skills for questions this person has NO positive line for.
+#
+# Without them the Skills section is the answer key. Every tag there would be
+# backed by a bullet, so matching "Kafka" against the skills list alone would
+# score a perfect Q02 without reading a word of evidence, and the eval would be
+# measuring the keyword filter it exists to defeat. Real resumes list skills
+# the body never demonstrates, so the decoys are realistic as well as
+# necessary: a tag now means "claims it", and only the bullets prove it.
+DECOY_SKILL_MIN = 2
+DECOY_SKILL_MAX = 3
+
+# How many jobs a person's Experience section is split across, and how long
+# each one lasted. One undated list of bullets is not a resume: the dates and
+# the company boundaries are exactly the furniture a real extractor has to
+# chunk around, so the fixture has to contain them.
+JOBS_MIN = 2
+JOBS_MAX = 3
+TENURE_MONTHS_MIN = 18
+TENURE_MONTHS_MAX = 54
+
+# "Today" for the most recent job, which ends at Present.
+TODAY = (2026, 11)
+
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+# Share of the bullets each job gets, most recent first. Front-loaded because
+# recent jobs carry more detail on a real resume, and because it puts most of
+# the evidence in the longest list, where it is hardest to spot.
+BULLET_SHARES: dict[int, tuple[float, ...]] = {
+    2: (0.6, 0.4),
+    3: (0.45, 0.35, 0.2),
+}
 
 FIRST_NAMES = [
     "Ada",
@@ -150,14 +190,34 @@ COMPANIES = [
     "Vantage Health",
 ]
 
-# Deliberately generic. "Site Reliability Engineer" is left out: it implies the
-# on-call work Q05 asks about, so it would read as evidence from a job title.
-TITLES = [
+# Deliberately generic, and ordered junior to senior: an earlier job takes an
+# earlier rung, so a career reads forwards. "Site Reliability Engineer" is left
+# out because it implies the on-call work Q05 asks about, which would read as
+# evidence from a job title.
+TITLE_LADDER = [
+    "Software Engineer",
     "Backend Engineer",
     "Senior Backend Engineer",
-    "Software Engineer",
     "Staff Engineer",
     "Principal Engineer",
+]
+
+# One Education line per resume, so the document has the section every real
+# resume has. Invented institutions, checked against the answer skills
+# alongside the companies and titles.
+DEGREES = [
+    "BSc Computer Science",
+    "BEng Software Engineering",
+    "MSc Information Systems",
+    "BSc Mathematics and Computing",
+]
+
+INSTITUTIONS = [
+    "Ironbridge University",
+    "Westmoor College",
+    "Calder Valley University",
+    "Saltmarsh Institute of Technology",
+    "Fennwick University",
 ]
 
 # Make reportlab's output byte-reproducible. By default it stamps each PDF with
@@ -213,8 +273,11 @@ def build_profiles(rng: random.Random) -> list[dict]:
             "email": f"{first}.{last}@example.com".lower(),
             "positives": [],
             "negatives": [],
-            "filler": [],
+            "work_filler": [],
+            "interests": [],
+            "decoy_skills": [],
             "skills": [],
+            "jobs": [],
         }
         for question_id in QUESTIONS:
             roll = rng.random()
@@ -224,22 +287,113 @@ def build_profiles(rng: random.Random) -> list[dict]:
                 profile["negatives"].append(
                     _entry(question_id, rng.choice(HARD_NEGATIVE[question_id]))
                 )
-        profile["filler"] = rng.sample(FILLER, rng.randint(FILLER_MIN, FILLER_MAX))
+        profile["work_filler"] = rng.sample(
+            WORK_FILLER, rng.randint(WORK_FILLER_MIN, WORK_FILLER_MAX)
+        )
+        profile["interests"] = rng.sample(INTERESTS, rng.randint(INTERESTS_MIN, INTERESTS_MAX))
+        profile["decoy_skills"] = _decoy_skills(rng, profile)
         profile["skills"] = _skills_for(profile)
+        profile["jobs"] = _jobs(rng, profile)
         profiles.append(profile)
     return profiles
 
 
-def _skills_for(profile: dict) -> list[str]:
-    """GENERIC_SKILLS[:4] plus the skill behind each positive line.
+def _decoy_skills(rng: random.Random, profile: dict) -> list[str]:
+    """Answer skills the person has no evidence for: 2 or 3 of them.
 
-    Positives only, as specified: a hard negative does not earn the tag. Order
-    is preserved rather than sorted, so the generic tags stay first, and
-    duplicates are dropped in case two positives share a skill.
+    Drawn only from questions with no positive line, so a decoy never shadows
+    real evidence - "Kafka" as a decoy on someone who did write consumers would
+    be true, not a trap. Someone holding positives for nearly every question
+    simply gets fewer decoys, which is what the `min` is for.
+    """
+    answered = {entry["question_id"] for entry in profile["positives"]}
+    available = sorted(
+        SKILL_FOR_QUESTION[question_id] for question_id in QUESTIONS if question_id not in answered
+    )
+    wanted = rng.randint(DECOY_SKILL_MIN, DECOY_SKILL_MAX)
+    return sorted(rng.sample(available, min(wanted, len(available))))
+
+
+def _minus_months(point: tuple[int, int], months: int) -> tuple[int, int]:
+    """Walk a (year, month) pair backwards. Months run 1-12, hence the -1/+1."""
+    year, month = point
+    total = year * 12 + (month - 1) - months
+    return total // 12, total % 12 + 1
+
+
+def _month_year(point: tuple[int, int]) -> str:
+    year, month = point
+    return f"{MONTHS[month - 1]} {year}"
+
+
+def _split_sizes(total: int, buckets: int) -> list[int]:
+    """How many bullets each job gets, most recent first, every job at least 1."""
+    sizes = [max(1, round(share * total)) for share in BULLET_SHARES[buckets]]
+    # Rounding and the floor of 1 can overshoot the pool; take the surplus off
+    # the longest job, which can always spare it, and give it any shortfall.
+    while sum(sizes) > total:
+        sizes[sizes.index(max(sizes))] -= 1
+    sizes[0] += total - sum(sizes)
+    return sizes
+
+
+def _jobs(rng: random.Random, profile: dict) -> list[dict]:
+    """Split this person's experience lines across 2 or 3 dated jobs.
+
+    The bullets are shuffled before they are split, which is the whole point of
+    the work filler: a positive can land anywhere in any job, surrounded by
+    ordinary work. Sorting or grouping them - evidence first, filler after -
+    would hand the retriever a position cue no real resume gives it.
+
+    The job list is stored in profiles.json rather than assembled while the PDF
+    is printed, so the document still contains exactly what the profile says it
+    does, and Part 4 can read an employment history without re-running this.
+    """
+    index = int(profile["file_name"][:2])
+    assigned = [*profile["positives"], *profile["negatives"]]
+    bullets = [e["text"] for e in assigned if e["section"] == "experience"]
+    bullets += profile["work_filler"]
+    rng.shuffle(bullets)
+
+    count = rng.randint(JOBS_MIN, JOBS_MAX)
+    # Start high enough up the ladder that every earlier job can take a lower
+    # rung. Without the floor, index 5 would be a "Software Engineer" at both
+    # of its jobs, which reads like a typo rather than a career.
+    rung = max(index % len(TITLE_LADDER), count - 1)
+    cursor = TODAY
+    jobs: list[dict] = []
+    for offset, size in enumerate(_split_sizes(len(bullets), count)):
+        start = _minus_months(cursor, rng.randint(TENURE_MONTHS_MIN, TENURE_MONTHS_MAX))
+        jobs.append(
+            {
+                # Companies walk backwards through the list, so the current
+                # employer is the one in the page header and the earlier ones
+                # are always different from it.
+                "company": COMPANIES[(index - offset) % len(COMPANIES)],
+                "title": TITLE_LADDER[max(0, rung - offset)],
+                "start": _month_year(start),
+                "end": "Present" if offset == 0 else _month_year(cursor),
+                "bullets": bullets[:size],
+            }
+        )
+        bullets = bullets[size:]
+        cursor = start
+    return jobs
+
+
+def _skills_for(profile: dict) -> list[str]:
+    """GENERIC_SKILLS[:4], the skill behind each positive line, plus the decoys.
+
+    Earned tags come from positives only: a hard negative does not earn one.
+    The decoys are unearned by design - see DECOY_SKILL_MIN - and are sorted in
+    among the earned tags rather than appended, so position cannot tell them
+    apart. The generic tags stay first, and duplicates are dropped in case two
+    positives share a skill.
     """
     tags = [*GENERIC_SKILLS[:GENERIC_SKILL_COUNT]]
-    tags += [SKILL_FOR_QUESTION[entry["question_id"]] for entry in profile["positives"]]
-    return list(dict.fromkeys(tags))
+    earned = [SKILL_FOR_QUESTION[entry["question_id"]] for entry in profile["positives"]]
+    claimed = sorted([*earned, *profile["decoy_skills"]])
+    return list(dict.fromkeys([*tags, *claimed]))
 
 
 def _holders(profiles: list[dict], question_id: str, key: str) -> list[dict]:
@@ -299,7 +453,7 @@ def _validate(profiles: list[dict]) -> None:
             raise RuntimeError(f"duplicate {key} across profiles")
 
     skills = set(SKILL_FOR_QUESTION.values())
-    for text in [*COMPANIES, *TITLES]:
+    for text in [*COMPANIES, *TITLE_LADDER, *DEGREES, *INSTITUTIONS]:
         for skill in skills:
             if re.search(rf"\b{re.escape(skill)}\b", text, re.IGNORECASE):
                 raise RuntimeError(f"{text!r} names the answer skill {skill!r}")
@@ -309,12 +463,42 @@ def _validate(profiles: list[dict]) -> None:
         trapped = {e["question_id"] for e in profile["negatives"]}
         if overlap := answered & trapped:
             raise RuntimeError(f"{profile['file_name']}: both kinds for {sorted(overlap)}")
-        if not FILLER_MIN <= len(profile["filler"]) <= FILLER_MAX:
-            raise RuntimeError(f"{profile['file_name']}: {len(profile['filler'])} filler lines")
-        if len(set(profile["filler"])) != len(profile["filler"]):
-            raise RuntimeError(f"{profile['file_name']}: repeated filler line")
+        if not WORK_FILLER_MIN <= len(profile["work_filler"]) <= WORK_FILLER_MAX:
+            raise RuntimeError(
+                f"{profile['file_name']}: {len(profile['work_filler'])} work filler lines"
+            )
+        if not INTERESTS_MIN <= len(profile["interests"]) <= INTERESTS_MAX:
+            raise RuntimeError(f"{profile['file_name']}: {len(profile['interests'])} interests")
+        for key in ("work_filler", "interests"):
+            if len(set(profile[key])) != len(profile[key]):
+                raise RuntimeError(f"{profile['file_name']}: repeated {key} line")
         if profile["skills"] != _skills_for(profile):
             raise RuntimeError(f"{profile['file_name']}: skills do not match its positives")
+
+        # A decoy must have no evidence behind it, or it is not a decoy: it is
+        # a second right answer that the labels know nothing about.
+        earned = {SKILL_FOR_QUESTION[e["question_id"]] for e in profile["positives"]}
+        if leaked := sorted(earned & set(profile["decoy_skills"])):
+            raise RuntimeError(f"{profile['file_name']}: decoy skills with evidence: {leaked}")
+        if not JOBS_MIN <= len(profile["jobs"]) <= JOBS_MAX:
+            raise RuntimeError(f"{profile['file_name']}: {len(profile['jobs'])} jobs")
+        if any(not job["bullets"] for job in profile["jobs"]):
+            raise RuntimeError(f"{profile['file_name']}: a job has no bullets")
+
+        # Every experience line is printed exactly once across the jobs. This
+        # is the check that matters most: a positive dropped by the split would
+        # be a label pointing at a bullet that no PDF contains.
+        placed = Counter(text for job in profile["jobs"] for text in job["bullets"])
+        expected = Counter(
+            [
+                e["text"]
+                for e in (*profile["positives"], *profile["negatives"])
+                if e["section"] == "experience"
+            ]
+            + profile["work_filler"]
+        )
+        if placed != expected:
+            raise RuntimeError(f"{profile['file_name']}: jobs do not hold its experience lines")
 
 
 def _write_json(path: Path, payload: object) -> Path:
@@ -328,18 +512,20 @@ def _write_json(path: Path, payload: object) -> Path:
 # --- 5. render_pdf ---------------------------------------------------------
 
 
-def _furniture(profile: dict) -> tuple[str, str]:
-    """The title and employer for a resume header.
+def _education(profile: dict) -> str:
+    """The single Education line, chosen by the index in the file name.
 
-    Chosen by the index in the file name, NOT by drawing from `rng`. Drawing
-    here would consume numbers from the same stream build_profiles uses, so
-    adding the PDF step would silently change every assignment and the labels
-    already committed would stop matching the documents. Indexing is stable:
-    the same profile always gets the same header, and the random stream is
-    untouched.
+    Indexed, NOT drawn from `rng`. A draw here would consume numbers from the
+    same stream build_profiles uses, so adding a line of page furniture would
+    silently change every assignment, and the labels written in the same run
+    would still agree with the PDFs while no longer being the set that was
+    reviewed. Indexing is stable: the same profile always gets the same degree,
+    and the random stream is untouched.
     """
     index = int(profile["file_name"][:2])
-    return TITLES[index % len(TITLES)], COMPANIES[index % len(COMPANIES)]
+    degree = DEGREES[index % len(DEGREES)]
+    institution = INSTITUTIONS[index % len(INSTITUTIONS)]
+    return f"{degree}, {institution}, {2008 + index % 12}"
 
 
 def _styles() -> dict[str, ParagraphStyle]:
@@ -361,6 +547,14 @@ def _styles() -> dict[str, ParagraphStyle]:
             "bullet", parent=base["Normal"], fontSize=10, leading=14, spaceAfter=2
         ),
         "skills": ParagraphStyle("skills", parent=base["Normal"], fontSize=10, leading=14),
+        "job": ParagraphStyle("job", parent=base["Normal"], fontSize=10.5, spaceBefore=8),
+        "dates": ParagraphStyle(
+            "dates",
+            parent=base["Normal"],
+            fontSize=9,
+            spaceAfter=4,
+            textColor=colors.HexColor("#5a6673"),
+        ),
     }
 
 
@@ -374,31 +568,49 @@ def render_pdf(profile: dict) -> Path:
     extractor can find, i.e. a false failure in Part 4 caused by the generator.
 
     Every line from the profile is printed and nothing is invented, so the text
-    in the PDF is exactly what profiles.json says it is.
+    in the PDF is exactly what profiles.json says it is - down to which job
+    each experience bullet sits under, which build_profiles decided.
     """
     path = RESUME_DIR / profile["file_name"]
-    title, company = _furniture(profile)
+    current = profile["jobs"][0]
     style = _styles()
 
     story: list = [
         Paragraph(profile["name"], style["name"]),
-        Paragraph(f"{title} &middot; {company} &middot; {profile['email']}", style["contact"]),
+        Paragraph(
+            f"{current['title']} &middot; {current['company']} &middot; {profile['email']}",
+            style["contact"],
+        ),
         Paragraph("Skills", style["heading"]),
         Paragraph(", ".join(profile["skills"]), style["skills"]),
+        Paragraph("Experience", style["heading"]),
     ]
 
-    # Assigned lines, grouped under the section each one declared in Part 1.
+    # One block per job: who, where, when, then its bullets. Evidence and work
+    # filler are already interleaved inside each job's list by _jobs().
+    for job in profile["jobs"]:
+        story.append(Paragraph(f"<b>{job['title']}</b>, {job['company']}", style["job"]))
+        story.append(Paragraph(f"{job['start']} &ndash; {job['end']}", style["dates"]))
+        story.extend(Paragraph(text, style["bullet"], bulletText="•") for text in job["bullets"])
+
+    # The sections the remaining lines declared in Part 1. Experience is
+    # already printed above, job by job.
     assigned = [*profile["positives"], *profile["negatives"]]
-    for section in ("experience", "projects", "certifications"):
+    for section in ("projects", "certifications"):
         texts = [e["text"] for e in assigned if e["section"] == section]
         if not texts:
             continue
         story.append(Paragraph(section.title(), style["heading"]))
         story.extend(Paragraph(text, style["bullet"], bulletText="•") for text in texts)
 
-    if profile["filler"]:
+    story.append(Paragraph("Education", style["heading"]))
+    story.append(Paragraph(_education(profile), style["bullet"]))
+
+    if profile["interests"]:
         story.append(Paragraph("Interests", style["heading"]))
-        story.extend(Paragraph(text, style["bullet"], bulletText="•") for text in profile["filler"])
+        story.extend(
+            Paragraph(text, style["bullet"], bulletText="•") for text in profile["interests"]
+        )
 
     SimpleDocTemplate(
         str(path),
@@ -470,7 +682,10 @@ def main() -> None:
     print(f"profiles -> {PROFILES_JSON.relative_to(ROOT)}")
     print(f"labels   -> {LABELS_JSON.relative_to(ROOT)}")
     print(f"pdfs     -> {RESUME_DIR.relative_to(ROOT)}  ({len(written)} written)")
-    lengths = sorted(len(p["filler"]) + len(p["positives"]) + len(p["negatives"]) for p in profiles)
+    lengths = sorted(
+        len(p["work_filler"]) + len(p["interests"]) + len(p["positives"]) + len(p["negatives"])
+        for p in profiles
+    )
     print(
         f"resume length: {lengths[0]} to {lengths[-1]} lines, median {lengths[len(lengths) // 2]}"
     )

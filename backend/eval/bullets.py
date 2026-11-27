@@ -20,14 +20,25 @@ Three kinds of line:
 - HARD_NEGATIVE - looks related, must NOT count. It shares the question's
   vocabulary while failing its substance: "Published audit events to Kafka from
   a producer" is Kafka work, but it is not consumer work.
-- FILLER - neutral padding so a resume reads like a resume. Filed under no
-  question; retrieving it is a miss.
+- WORK_FILLER - ordinary engineering work. Filed under no question;
+  retrieving it is a miss. It goes under *experience*, interleaved with the
+  positives and hard negatives.
+- INTERESTS - a short hobbies list, 2 to 4 lines per resume.
 
 The hard negatives carry the weight. A keyword search scores well on positives
 alone, because the question's own words sit right there in the text. Only the
 hard negatives separate a search that understands the question from one that
 matches strings - which is what the hybrid of `resume_chunks.tsv` and
 `resume_chunks.embedding` exists to do.
+
+**Why the padding is work, not hobbies.** The filler's job is to make the
+evidence hard to find. Pile it all into an "Interests" section and it does the
+opposite: Experience shrinks to a handful of lines, and any search that looks
+at experience at all lands on a positive, so recall measures the layout rather
+than the retrieval. Put "Fixed production bugs reported by the support team"
+next to "Wrote Kafka consumers that processed 1.2 million events per day" and
+the chunk ranker has to earn it. Hobbies stay, because real resumes have them,
+but 2 to 4 lines of them - not twenty.
 
 **The one-question rule.** A line may answer exactly one question. "Ran
 workloads on AWS EKS" breaks it, because EKS is also Kubernetes (Q10), so a
@@ -153,37 +164,50 @@ HARD_NEGATIVE: dict[str, list[Line]] = {
     ],
 }
 
-# Twenty-six neutral lines. Deliberately clear of every question's vocabulary:
-# a filler line that mentioned Kafka would not be filler, it would be an
-# unfiled hard negative quietly corrupting the scores. Nothing here describes
-# engineering work at all, which is the easiest way to guarantee that.
-FILLER: list[str] = [
-    "Graduated with a BSc in Computer Science",
-    "Holds an MSc in Information Systems",
-    "Fluent in English and Urdu",
-    "Conversational in Spanish",
-    "Available to start within four weeks",
-    "Open to hybrid work in the Dallas area",
-    "Holds a full driving licence",
-    "References available on request",
-    "Enjoys long-distance running",
+# Twenty work-shaped filler lines. These are the padding that actually matters:
+# they sit under *experience*, shoulder to shoulder with the positives and the
+# hard negatives, so finding the evidence means reading the lines rather than
+# noticing which section they are in.
+#
+# Deliberately clear of every question's vocabulary - a filler line that
+# mentioned Kafka would not be filler, it would be an unfiled hard negative
+# quietly corrupting the scores - and clear of each question's *substance* too.
+# "Trimmed the nightly report job from two hours to twenty minutes" is
+# performance work on a batch job, not the database tuning Q04 asks for, which
+# is the kind of near-miss a real resume is full of.
+WORK_FILLER: list[str] = [
+    "Reviewed teammates' pull requests most mornings",
+    "Wrote unit and integration tests for the order service",
+    "Fixed production bugs reported by the support team",
+    "Took part in sprint planning and estimation every two weeks",
+    "Wrote the internal design document for the billing rewrite",
+    "Refactored a legacy module into smaller, testable units",
+    "Paired with another engineer on a tricky date-handling defect",
+    "Kept the service README and local setup notes up to date",
+    "Moved the codebase from Java 11 to Java 17",
+    "Removed dead code and unused dependencies from the repository",
+    "Attended weekly backlog grooming with the product owner",
+    "Wrote SQL reports for the finance team every month",
+    "Added input validation to the customer signup form",
+    "Replaced a third-party library with an in-house implementation",
+    "Triaged and closed over 200 tickets in the issue tracker",
+    "Presented a demo of the new reporting filters at a team showcase",
+    "Standardised error messages across the internal services",
+    "Wrote a command-line tool that generates test fixtures",
+    "Trimmed the nightly report job from two hours to twenty minutes",
+    "Updated the team coding standards after a retrospective",
+]
+
+# Six hobbies, of which each resume draws 2 to 4. Short on purpose: an
+# Interests section long enough to pad a resume is not something a recruiter
+# has ever seen, and padding belongs in WORK_FILLER where it does some work.
+INTERESTS: list[str] = [
+    "Enjoys long-distance running and completed a half marathon last year",
     "Plays chess competitively at club level",
-    "Volunteered at a weekend coding club for teenagers",
-    "Won a prize at an internal hackathon in 2023",
-    "Attended three industry conferences last year",
-    "Writes a small personal blog about productivity",
-    "Completed an internal communication skills course",
     "Member of a local photography society",
-    "Organised the annual office charity bake sale",
-    "Reads widely about behavioural economics",
-    "Keen amateur cyclist and weekend hiker",
     "Learning to play the classical guitar",
-    "Holds a current first aid certificate",
-    "Enjoys cooking and hosting friends",
-    "Served as a university course representative",
-    "Has a strong personal interest in accessibility",
-    "Tends an allotment at the weekend",
-    "Completed a half marathon in under two hours",
+    "Enjoys cooking and hosting friends at the weekend",
+    "Keen amateur cyclist and weekend hiker",
 ]
 
 # The skill tag that belongs with each question, written into
@@ -230,7 +254,8 @@ def all_lines() -> list[tuple[str | None, str, str]]:
     for mapping in (POSITIVE, HARD_NEGATIVE):
         for question_id, entries in mapping.items():
             lines.extend((question_id, section, text) for section, text in entries)
-    lines.extend((None, "interests", text) for text in FILLER)
+    lines.extend((None, "experience", text) for text in WORK_FILLER)
+    lines.extend((None, "interests", text) for text in INTERESTS)
     return lines
 
 
@@ -287,8 +312,10 @@ def _validate() -> None:
     negatives = sum(len(entries) for entries in HARD_NEGATIVE.values())
     if negatives != 12:
         raise ValueError(f"expected 12 hard negatives in total, got {negatives}")
-    if len(FILLER) != 26:
-        raise ValueError(f"expected 26 filler lines, got {len(FILLER)}")
+    if len(WORK_FILLER) != 20:
+        raise ValueError(f"expected 20 work filler lines, got {len(WORK_FILLER)}")
+    if len(INTERESTS) != 6:
+        raise ValueError(f"expected 6 interest lines, got {len(INTERESTS)}")
 
     texts = Counter(text for _, _, text in all_lines())
     if duplicates := sorted(text for text, n in texts.items() if n > 1):
@@ -321,7 +348,8 @@ def main() -> None:
     print(f"questions      : {len(QUESTIONS)}")
     print(f"positives      : {sum(len(e) for e in POSITIVE.values())}")
     print(f"hard negatives : {negatives}")
-    print(f"filler         : {len(FILLER)}")
+    print(f"work filler    : {len(WORK_FILLER)}")
+    print(f"interests      : {len(INTERESTS)}")
     print(f"total lines    : {len(all_lines())}")
     print(f"generic skills : {len(GENERIC_SKILLS)}")
     print()

@@ -1,16 +1,52 @@
 [
   {
+    "decoy_skills": [
+      "Kafka",
+      "On-call",
+      "REST"
+    ],
     "email": "mary.stroustrup@example.com",
     "file_name": "01-mary-stroustrup.pdf",
-    "filler": [
-      "Won a prize at an internal hackathon in 2023",
-      "Completed a half marathon in under two hours",
-      "Holds a full driving licence",
-      "Enjoys cooking and hosting friends",
-      "Enjoys long-distance running",
-      "Holds a current first aid certificate",
-      "Fluent in English and Urdu",
-      "Open to hybrid work in the Dallas area"
+    "interests": [
+      "Plays chess competitively at club level",
+      "Enjoys cooking and hosting friends at the weekend",
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running and completed a half marathon last year"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Moved the codebase from Java 11 to Java 17",
+          "Fixed production bugs reported by the support team",
+          "Updated the team coding standards after a retrospective",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+        ],
+        "company": "Ardent Payments",
+        "end": "Present",
+        "start": "Dec 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Paired with another engineer on a tricky date-handling defect"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Dec 2023",
+        "start": "Feb 2022",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Wrote SQL reports for the finance team every month",
+          "Removed dead code and unused dependencies from the repository"
+        ],
+        "company": "Vantage Health",
+        "end": "Feb 2022",
+        "start": "Jul 2019",
+        "title": "Software Engineer"
+      }
     ],
     "name": "Mary Stroustrup",
     "negatives": [
@@ -47,114 +83,113 @@
       "Python",
       "SQL",
       "Git",
+      "Kafka",
+      "On-call",
       "Postgres",
+      "REST",
       "pgvector"
+    ],
+    "work_filler": [
+      "Wrote SQL reports for the finance team every month",
+      "Updated the team coding standards after a retrospective",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Moved the codebase from Java 11 to Java 17",
+      "Fixed production bugs reported by the support team",
+      "Removed dead code and unused dependencies from the repository"
     ]
   },
   {
+    "decoy_skills": [
+      "Kafka",
+      "Mentoring",
+      "Terraform"
+    ],
     "email": "bjarne.shaw@example.com",
     "file_name": "02-bjarne-shaw.pdf",
-    "filler": [
-      "Holds a current first aid certificate",
+    "interests": [
+      "Enjoys cooking and hosting friends at the weekend",
       "Member of a local photography society",
-      "Attended three industry conferences last year",
-      "Completed a half marathon in under two hours",
-      "Completed an internal communication skills course",
-      "Available to start within four weeks",
-      "Enjoys long-distance running",
-      "Served as a university course representative",
-      "References available on request"
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running and completed a half marathon last year"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Added input validation to the customer signup form",
+          "Updated the team coding standards after a retrospective",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Took part in sprint planning and estimation every two weeks",
+          "Standardised error messages across the internal services",
+          "Wrote unit and integration tests for the order service",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Removed dead code and unused dependencies from the repository",
+          "Wrote a command-line tool that generates test fixtures",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Moved the codebase from Java 11 to Java 17",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Reviewed teammates' pull requests most mornings"
+        ],
+        "company": "Helio Systems",
+        "end": "Present",
+        "start": "Jun 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Replaced a third-party library with an in-house implementation",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Refactored a legacy module into smaller, testable units",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Attended weekly backlog grooming with the product owner",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Kept the service README and local setup notes up to date",
+          "Wrote the internal design document for the billing rewrite",
+          "Moved our image processing workload onto AWS Lambda and S3"
+        ],
+        "company": "Ardent Payments",
+        "end": "Jun 2023",
+        "start": "May 2020",
+        "title": "Backend Engineer"
+      }
     ],
     "name": "Bjarne Shaw",
-    "negatives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
-      },
-      {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Deployed and operated production services on AWS for three years"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Operated production Kubernetes workloads with pod disruption budgets"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Kafka",
-      "AWS",
-      "Mentoring",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "guido.goldberg@example.com",
-    "file_name": "03-guido-goldberg.pdf",
-    "filler": [
-      "Learning to play the classical guitar",
-      "Fluent in English and Urdu",
-      "Attended three industry conferences last year",
-      "Has a strong personal interest in accessibility",
-      "Completed a half marathon in under two hours",
-      "Completed an internal communication skills course",
-      "Organised the annual office charity bake sale",
-      "Enjoys long-distance running",
-      "Reads widely about behavioural economics",
-      "Graduated with a BSc in Computer Science",
-      "Conversational in Spanish",
-      "Volunteered at a weekend coding club for teenagers",
-      "Keen amateur cyclist and weekend hiker",
-      "Served as a university course representative",
-      "Available to start within four weeks",
-      "Holds a current first aid certificate"
-    ],
-    "name": "Guido Goldberg",
     "negatives": [
       {
         "question_id": "Q02",
         "section": "projects",
         "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
       }
     ],
     "positives": [
       {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
         "question_id": "Q04",
         "section": "experience",
-        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
       },
       {
         "question_id": "Q06",
         "section": "experience",
         "text": "Versioned and deprecated public endpoints with a written migration guide"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
       },
       {
         "question_id": "Q09",
@@ -167,55 +202,190 @@
       "Python",
       "SQL",
       "Git",
+      "AWS",
+      "Kafka",
+      "Mentoring",
+      "On-call",
       "Postgres",
       "REST",
-      "Mentoring",
+      "Terraform",
       "pgvector"
+    ],
+    "work_filler": [
+      "Wrote unit and integration tests for the order service",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote the internal design document for the billing rewrite",
+      "Refactored a legacy module into smaller, testable units",
+      "Replaced a third-party library with an in-house implementation",
+      "Removed dead code and unused dependencies from the repository",
+      "Updated the team coding standards after a retrospective",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Added input validation to the customer signup form",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Kept the service README and local setup notes up to date",
+      "Moved the codebase from Java 11 to Java 17",
+      "Wrote a command-line tool that generates test fixtures",
+      "Attended weekly backlog grooming with the product owner",
+      "Reviewed teammates' pull requests most mornings",
+      "Standardised error messages across the internal services"
     ]
   },
   {
-    "email": "leslie.allen@example.com",
-    "file_name": "04-leslie-allen.pdf",
-    "filler": [
-      "Volunteered at a weekend coding club for teenagers",
-      "Member of a local photography society",
-      "Graduated with a BSc in Computer Science",
-      "Conversational in Spanish",
-      "Won a prize at an internal hackathon in 2023",
-      "Plays chess competitively at club level",
-      "References available on request",
-      "Holds an MSc in Information Systems",
-      "Learning to play the classical guitar",
-      "Fluent in English and Urdu",
-      "Organised the annual office charity bake sale",
-      "Enjoys cooking and hosting friends",
-      "Reads widely about behavioural economics",
-      "Keen amateur cyclist and weekend hiker",
-      "Enjoys long-distance running",
-      "Tends an allotment at the weekend",
-      "Completed a half marathon in under two hours",
-      "Writes a small personal blog about productivity",
-      "Holds a current first aid certificate",
-      "Completed an internal communication skills course",
-      "Available to start within four weeks",
-      "Open to hybrid work in the Dallas area"
+    "decoy_skills": [
+      "AWS",
+      "Mentoring"
     ],
-    "name": "Leslie Allen",
-    "negatives": [
+    "email": "guido.goldberg@example.com",
+    "file_name": "03-guido-goldberg.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Plays chess competitively at club level",
+      "Enjoys cooking and hosting friends at the weekend"
+    ],
+    "jobs": [
       {
-        "question_id": "Q02",
-        "section": "projects",
-        "text": "Compared Kafka against RabbitMQ in a written design document"
+        "bullets": [
+          "Kept the service README and local setup notes up to date",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Was mentored by a principal engineer for six months",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Wrote a command-line tool that generates test fixtures"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Present",
+        "start": "Jan 2025",
+        "title": "Staff Engineer"
       },
       {
-        "question_id": "Q06",
-        "section": "projects",
-        "text": "Consumed a third-party public API for currency conversion rates"
+        "bullets": [
+          "Removed dead code and unused dependencies from the repository",
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Moved the codebase from Java 11 to Java 17",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "company": "Helio Systems",
+        "end": "Jan 2025",
+        "start": "Nov 2020",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Added input validation to the customer signup form",
+          "Wrote SQL reports for the finance team every month"
+        ],
+        "company": "Ardent Payments",
+        "end": "Nov 2020",
+        "start": "Feb 2018",
+        "title": "Backend Engineer"
+      }
+    ],
+    "name": "Guido Goldberg",
+    "negatives": [
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
       },
       {
         "question_id": "Q10",
         "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kubernetes",
+      "Mentoring",
+      "Postgres",
+      "Terraform"
+    ],
+    "work_filler": [
+      "Wrote a command-line tool that generates test fixtures",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Removed dead code and unused dependencies from the repository",
+      "Added input validation to the customer signup form",
+      "Wrote SQL reports for the finance team every month",
+      "Kept the service README and local setup notes up to date",
+      "Moved the codebase from Java 11 to Java 17"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "AWS",
+      "Mentoring",
+      "Postgres"
+    ],
+    "email": "leslie.allen@example.com",
+    "file_name": "04-leslie-allen.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Plays chess competitively at club level",
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running and completed a half marathon last year"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Attended weekly backlog grooming with the product owner",
+          "Wrote the Terraform modules for every staging and production network",
+          "Attended incident review meetings as an observer",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Wrote unit and integration tests for the order service",
+          "Updated the team coding standards after a retrospective",
+          "Took part in sprint planning and estimation every two weeks",
+          "Replaced a third-party library with an in-house implementation",
+          "Standardised error messages across the internal services",
+          "Presented a demo of the new reporting filters at a team showcase"
+        ],
+        "company": "Lumen Retail",
+        "end": "Present",
+        "start": "Apr 2023",
+        "title": "Principal Engineer"
+      },
+      {
+        "bullets": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Added input validation to the customer signup form",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Wrote a command-line tool that generates test fixtures",
+          "Wrote SQL reports for the finance team every month"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Apr 2023",
+        "start": "Jul 2021",
+        "title": "Staff Engineer"
+      }
+    ],
+    "name": "Leslie Allen",
+    "negatives": [
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
       }
     ],
     "positives": [
@@ -225,9 +395,9 @@
         "text": "Replaced nightly manual releases with an automated deploy on every merge"
       },
       {
-        "question_id": "Q03",
+        "question_id": "Q02",
         "section": "experience",
-        "text": "Moved our image processing workload onto AWS Lambda and S3"
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
       },
       {
         "question_id": "Q08",
@@ -235,9 +405,9 @@
         "text": "Wrote the Terraform modules for every staging and production network"
       },
       {
-        "question_id": "Q09",
+        "question_id": "Q10",
         "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
       }
     ],
     "skills": [
@@ -245,45 +415,73 @@
       "Python",
       "SQL",
       "Git",
-      "CI/CD",
       "AWS",
-      "Terraform",
-      "pgvector"
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "Postgres",
+      "Terraform"
+    ],
+    "work_filler": [
+      "Wrote unit and integration tests for the order service",
+      "Took part in sprint planning and estimation every two weeks",
+      "Updated the team coding standards after a retrospective",
+      "Added input validation to the customer signup form",
+      "Attended weekly backlog grooming with the product owner",
+      "Standardised error messages across the internal services",
+      "Replaced a third-party library with an in-house implementation",
+      "Wrote a command-line tool that generates test fixtures",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Wrote SQL reports for the finance team every month",
+      "Presented a demo of the new reporting filters at a team showcase"
     ]
   },
   {
+    "decoy_skills": [
+      "Kafka",
+      "Mentoring"
+    ],
     "email": "tony.knuth@example.com",
     "file_name": "05-tony-knuth.pdf",
-    "filler": [
-      "References available on request",
-      "Graduated with a BSc in Computer Science",
-      "Fluent in English and Urdu",
-      "Served as a university course representative",
-      "Holds a current first aid certificate",
-      "Holds an MSc in Information Systems",
-      "Completed a half marathon in under two hours",
-      "Has a strong personal interest in accessibility",
-      "Enjoys cooking and hosting friends",
-      "Volunteered at a weekend coding club for teenagers",
-      "Keen amateur cyclist and weekend hiker",
-      "Enjoys long-distance running",
-      "Conversational in Spanish",
-      "Available to start within four weeks",
-      "Organised the annual office charity bake sale",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Plays chess competitively at club level",
       "Learning to play the classical guitar",
-      "Writes a small personal blog about productivity",
-      "Completed an internal communication skills course",
-      "Member of a local photography society",
-      "Open to hybrid work in the Dallas area",
-      "Attended three industry conferences last year"
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Refactored a legacy module into smaller, testable units",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+        ],
+        "company": "Vantage Health",
+        "end": "Present",
+        "start": "Oct 2023",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Standardised error messages across the internal services",
+          "Fixed production bugs reported by the support team",
+          "Was mentored by a principal engineer for six months",
+          "Moved our image processing workload onto AWS Lambda and S3"
+        ],
+        "company": "Lumen Retail",
+        "end": "Oct 2023",
+        "start": "Nov 2019",
+        "title": "Software Engineer"
+      }
     ],
     "name": "Tony Knuth",
     "negatives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
-      },
       {
         "question_id": "Q07",
         "section": "experience",
@@ -297,19 +495,154 @@
     ],
     "positives": [
       {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
         "question_id": "Q06",
         "section": "experience",
-        "text": "Versioned and deprecated public endpoints with a written migration guide"
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Mentoring",
+      "On-call",
+      "Postgres",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Standardised error messages across the internal services",
+      "Fixed production bugs reported by the support team",
+      "Refactored a legacy module into smaller, testable units",
+      "Trimmed the nightly report job from two hours to twenty minutes"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Kubernetes",
+      "Postgres",
+      "pgvector"
+    ],
+    "email": "dennis.wirth@example.com",
+    "file_name": "06-dennis-wirth.pdf",
+    "interests": [
+      "Plays chess competitively at club level",
+      "Member of a local photography society",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Wrote the Terraform modules for every staging and production network",
+          "Wrote SQL reports for the finance team every month",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Updated the team coding standards after a retrospective",
+          "Wrote the internal design document for the billing rewrite",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Wrote a command-line tool that generates test fixtures"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Present",
+        "start": "Sep 2024",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Refactored a legacy module into smaller, testable units",
+          "Removed dead code and unused dependencies from the repository",
+          "Wrote unit and integration tests for the order service",
+          "Deployed and operated production services on AWS for three years",
+          "Fixed production bugs reported by the support team",
+          "Standardised error messages across the internal services",
+          "Ran database migrations as part of every release"
+        ],
+        "company": "Vantage Health",
+        "end": "Sep 2024",
+        "start": "Jan 2023",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Moved the codebase from Java 11 to Java 17",
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Took part in sprint planning and estimation every two weeks"
+        ],
+        "company": "Lumen Retail",
+        "end": "Jan 2023",
+        "start": "Dec 2019",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Dennis Wirth",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
       },
       {
         "question_id": "Q08",
         "section": "experience",
         "text": "Wrote the Terraform modules for every staging and production network"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
       }
     ],
     "skills": [
@@ -317,100 +650,89 @@
       "Python",
       "SQL",
       "Git",
-      "REST",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Postgres",
       "Terraform",
       "pgvector"
+    ],
+    "work_filler": [
+      "Wrote a command-line tool that generates test fixtures",
+      "Removed dead code and unused dependencies from the repository",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote the internal design document for the billing rewrite",
+      "Moved the codebase from Java 11 to Java 17",
+      "Wrote unit and integration tests for the order service",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Wrote SQL reports for the finance team every month",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Fixed production bugs reported by the support team",
+      "Standardised error messages across the internal services",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Updated the team coding standards after a retrospective",
+      "Refactored a legacy module into smaller, testable units"
     ]
   },
   {
-    "email": "dennis.wirth@example.com",
-    "file_name": "06-dennis-wirth.pdf",
-    "filler": [
-      "Volunteered at a weekend coding club for teenagers",
-      "Conversational in Spanish",
-      "References available on request",
-      "Holds a full driving licence",
-      "Served as a university course representative",
-      "Reads widely about behavioural economics",
-      "Completed an internal communication skills course",
-      "Available to start within four weeks",
-      "Writes a small personal blog about productivity",
-      "Open to hybrid work in the Dallas area",
-      "Enjoys long-distance running",
-      "Has a strong personal interest in accessibility",
-      "Tends an allotment at the weekend",
-      "Holds an MSc in Information Systems",
-      "Learning to play the classical guitar",
-      "Member of a local photography society",
-      "Attended three industry conferences last year",
-      "Graduated with a BSc in Computer Science",
-      "Completed a half marathon in under two hours",
-      "Won a prize at an internal hackathon in 2023",
-      "Plays chess competitively at club level",
-      "Organised the annual office charity bake sale",
-      "Holds a current first aid certificate",
-      "Keen amateur cyclist and weekend hiker",
-      "Fluent in English and Urdu",
-      "Enjoys cooking and hosting friends"
+    "decoy_skills": [
+      "Kubernetes",
+      "Mentoring",
+      "REST"
     ],
-    "name": "Dennis Wirth",
-    "negatives": [
+    "email": "margaret.lamarr@example.com",
+    "file_name": "07-margaret-lamarr.pdf",
+    "interests": [
+      "Plays chess competitively at club level",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Updated the team coding standards after a retrospective",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Wrote the internal design document for the billing rewrite",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Added input validation to the customer signup form",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Wrote unit and integration tests for the order service",
+          "Wrote a command-line tool that generates test fixtures",
+          "Fixed production bugs reported by the support team",
+          "Replaced a third-party library with an in-house implementation",
+          "Refactored a legacy module into smaller, testable units"
+        ],
+        "company": "Ardent Payments",
+        "end": "Present",
+        "start": "Nov 2024",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Wrote SQL reports for the finance team every month",
+          "Deployed and operated production services on AWS for three years",
+          "Took part in sprint planning and estimation every two weeks",
+          "Attended weekly backlog grooming with the product owner",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Reviewed teammates' pull requests most mornings",
+          "Built the delivery pipeline in GitHub Actions from an empty repository"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Nov 2024",
+        "start": "Feb 2021",
+        "title": "Backend Engineer"
+      }
+    ],
+    "name": "Margaret Lamarr",
+    "negatives": [],
+    "positives": [
       {
         "question_id": "Q01",
         "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
       },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
-      },
-      {
-        "question_id": "Q06",
-        "section": "experience",
-        "text": "Versioned and deprecated public endpoints with a written migration guide"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Operated production Kubernetes workloads with pod disruption budgets"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Postgres",
-      "REST",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "margaret.lamarr@example.com",
-    "file_name": "07-margaret-lamarr.pdf",
-    "filler": [
-      "Holds an MSc in Information Systems",
-      "Keen amateur cyclist and weekend hiker",
-      "Member of a local photography society",
-      "Organised the annual office charity bake sale"
-    ],
-    "name": "Margaret Lamarr",
-    "negatives": [
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      }
-    ],
-    "positives": [
       {
         "question_id": "Q03",
         "section": "experience",
@@ -422,19 +744,9 @@
         "text": "Ran incident response for a four-hour outage and wrote the postmortem"
       },
       {
-        "question_id": "Q06",
+        "question_id": "Q09",
         "section": "experience",
-        "text": "Versioned and deprecated public endpoints with a written migration guide"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Ran the onboarding buddy programme for new graduate hires"
-      },
-      {
-        "question_id": "Q08",
-        "section": "experience",
-        "text": "Wrote the Terraform modules for every staging and production network"
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
       }
     ],
     "skills": [
@@ -443,40 +755,75 @@
       "SQL",
       "Git",
       "AWS",
+      "CI/CD",
+      "Kubernetes",
+      "Mentoring",
       "On-call",
       "REST",
-      "Mentoring",
-      "Terraform"
+      "pgvector"
+    ],
+    "work_filler": [
+      "Refactored a legacy module into smaller, testable units",
+      "Replaced a third-party library with an in-house implementation",
+      "Reviewed teammates' pull requests most mornings",
+      "Updated the team coding standards after a retrospective",
+      "Attended weekly backlog grooming with the product owner",
+      "Added input validation to the customer signup form",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote the internal design document for the billing rewrite",
+      "Fixed production bugs reported by the support team",
+      "Wrote unit and integration tests for the order service",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote a command-line tool that generates test fixtures",
+      "Trimmed the nightly report job from two hours to twenty minutes"
     ]
   },
   {
+    "decoy_skills": [
+      "Kubernetes",
+      "Mentoring",
+      "pgvector"
+    ],
     "email": "james.liskov@example.com",
     "file_name": "08-james-liskov.pdf",
-    "filler": [
-      "Keen amateur cyclist and weekend hiker",
-      "Completed a half marathon in under two hours",
-      "Organised the annual office charity bake sale",
-      "Volunteered at a weekend coding club for teenagers",
-      "Enjoys long-distance running",
-      "Holds a full driving licence",
-      "Served as a university course representative",
-      "References available on request",
-      "Enjoys cooking and hosting friends",
-      "Attended three industry conferences last year",
-      "Available to start within four weeks",
-      "Learning to play the classical guitar",
-      "Completed an internal communication skills course",
-      "Member of a local photography society",
-      "Tends an allotment at the weekend",
-      "Open to hybrid work in the Dallas area",
-      "Holds an MSc in Information Systems",
-      "Graduated with a BSc in Computer Science",
-      "Won a prize at an internal hackathon in 2023",
-      "Has a strong personal interest in accessibility",
-      "Holds a current first aid certificate",
-      "Reads widely about behavioural economics",
-      "Writes a small personal blog about productivity",
-      "Fluent in English and Urdu"
+    "interests": [
+      "Plays chess competitively at club level",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Wrote the internal design document for the billing rewrite",
+          "Added input validation to the customer signup form",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Deployed and operated production services on AWS for three years",
+          "Removed dead code and unused dependencies from the repository",
+          "Moved the codebase from Java 11 to Java 17",
+          "Attended weekly backlog grooming with the product owner",
+          "Published audit events to Kafka from a producer"
+        ],
+        "company": "Helio Systems",
+        "end": "Present",
+        "start": "Dec 2024",
+        "title": "Staff Engineer"
+      },
+      {
+        "bullets": [
+          "Standardised error messages across the internal services",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Wrote SQL reports for the finance team every month",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Replaced a third-party library with an in-house implementation"
+        ],
+        "company": "Ardent Payments",
+        "end": "Dec 2024",
+        "start": "Dec 2021",
+        "title": "Senior Backend Engineer"
+      }
     ],
     "name": "James Liskov",
     "negatives": [
@@ -489,14 +836,129 @@
         "question_id": "Q09",
         "section": "projects",
         "text": "Read a paper on approximate nearest neighbour search"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
       }
     ],
     "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "Postgres",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Standardised error messages across the internal services",
+      "Removed dead code and unused dependencies from the repository",
+      "Replaced a third-party library with an in-house implementation",
+      "Attended weekly backlog grooming with the product owner",
+      "Added input validation to the customer signup form",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote the internal design document for the billing rewrite",
+      "Moved the codebase from Java 11 to Java 17"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "AWS",
+      "Terraform"
+    ],
+    "email": "frances.lamport@example.com",
+    "file_name": "09-frances-lamport.pdf",
+    "interests": [
+      "Enjoys cooking and hosting friends at the weekend",
+      "Learning to play the classical guitar",
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Added input validation to the customer signup form",
+          "Kept the service README and local setup notes up to date",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Was mentored by a principal engineer for six months",
+          "Pushed branches and waited for the build to go green"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Present",
+        "start": "Nov 2022",
+        "title": "Principal Engineer"
+      },
+      {
+        "bullets": [
+          "Took part in sprint planning and estimation every two weeks",
+          "Reviewed teammates' pull requests most mornings",
+          "Replaced a third-party library with an in-house implementation",
+          "Wrote the internal design document for the billing rewrite",
+          "Fixed production bugs reported by the support team",
+          "Carried the primary on-call pager for a payments service for two years"
+        ],
+        "company": "Helio Systems",
+        "end": "Nov 2022",
+        "start": "Jan 2019",
+        "title": "Staff Engineer"
+      }
+    ],
+    "name": "Frances Lamport",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
       {
         "question_id": "Q04",
         "section": "experience",
@@ -508,9 +970,14 @@
         "text": "Carried the primary on-call pager for a payments service for two years"
       },
       {
-        "question_id": "Q07",
+        "question_id": "Q06",
         "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
       }
     ],
     "skills": [
@@ -518,24 +985,196 @@
       "Python",
       "SQL",
       "Git",
-      "Postgres",
+      "AWS",
+      "Kafka",
+      "Kubernetes",
       "On-call",
-      "Mentoring"
+      "Postgres",
+      "REST",
+      "Terraform"
+    ],
+    "work_filler": [
+      "Wrote the internal design document for the billing rewrite",
+      "Reviewed teammates' pull requests most mornings",
+      "Took part in sprint planning and estimation every two weeks",
+      "Replaced a third-party library with an in-house implementation",
+      "Kept the service README and local setup notes up to date",
+      "Fixed production bugs reported by the support team",
+      "Added input validation to the customer signup form"
     ]
   },
   {
-    "email": "frances.lamport@example.com",
-    "file_name": "09-frances-lamport.pdf",
-    "filler": [
-      "Enjoys long-distance running",
-      "Conversational in Spanish",
-      "Tends an allotment at the weekend",
-      "Reads widely about behavioural economics",
-      "Available to start within four weeks",
-      "Completed a half marathon in under two hours",
-      "Plays chess competitively at club level"
+    "decoy_skills": [
+      "Kafka",
+      "Kubernetes",
+      "On-call"
     ],
-    "name": "Frances Lamport",
+    "email": "adele.keller@example.com",
+    "file_name": "10-adele-keller.pdf",
+    "interests": [
+      "Plays chess competitively at club level",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Trimmed the nightly report job from two hours to twenty minutes"
+        ],
+        "company": "Lumen Retail",
+        "end": "Present",
+        "start": "Feb 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Attended weekly backlog grooming with the product owner",
+          "Updated the team coding standards after a retrospective",
+          "Replaced a third-party library with an in-house implementation",
+          "Ran database migrations as part of every release",
+          "Wrote the Terraform modules for every staging and production network"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Feb 2023",
+        "start": "Jan 2019",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Attended incident review meetings as an observer"
+        ],
+        "company": "Helio Systems",
+        "end": "Jan 2019",
+        "start": "Jun 2017",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Adele Keller",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Wrote the Terraform modules for every staging and production network"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "REST",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Replaced a third-party library with an in-house implementation",
+      "Updated the team coding standards after a retrospective",
+      "Attended weekly backlog grooming with the product owner",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Trimmed the nightly report job from two hours to twenty minutes"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Kafka",
+      "Mentoring"
+    ],
+    "email": "radia.perlman@example.com",
+    "file_name": "11-radia-perlman.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Enjoys long-distance running and completed a half marathon last year"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Attended weekly backlog grooming with the product owner",
+          "Replaced a third-party library with an in-house implementation",
+          "Was mentored by a principal engineer for six months",
+          "Standardised error messages across the internal services",
+          "Paired with another engineer on a tricky date-handling defect"
+        ],
+        "company": "Vantage Health",
+        "end": "Present",
+        "start": "Oct 2024",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Updated the team coding standards after a retrospective",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Wrote a command-line tool that generates test fixtures"
+        ],
+        "company": "Lumen Retail",
+        "end": "Oct 2024",
+        "start": "Apr 2020",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Wrote the internal design document for the billing rewrite",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Added input validation to the customer signup form"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Apr 2020",
+        "start": "Sep 2017",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Radia Perlman",
     "negatives": [
       {
         "question_id": "Q06",
@@ -546,11 +1185,6 @@
         "question_id": "Q07",
         "section": "experience",
         "text": "Was mentored by a principal engineer for six months"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
       }
     ],
     "positives": [
@@ -560,14 +1194,19 @@
         "text": "Replaced nightly manual releases with an automated deploy on every merge"
       },
       {
-        "question_id": "Q02",
+        "question_id": "Q08",
         "section": "experience",
-        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
       },
       {
-        "question_id": "Q05",
+        "question_id": "Q09",
         "section": "experience",
-        "text": "Carried the primary on-call pager for a payments service for two years"
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
       }
     ],
     "skills": [
@@ -577,23 +1216,76 @@
       "Git",
       "CI/CD",
       "Kafka",
-      "On-call"
+      "Kubernetes",
+      "Mentoring",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Attended weekly backlog grooming with the product owner",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Updated the team coding standards after a retrospective",
+      "Standardised error messages across the internal services",
+      "Added input validation to the customer signup form",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Wrote the internal design document for the billing rewrite",
+      "Replaced a third-party library with an in-house implementation",
+      "Wrote a command-line tool that generates test fixtures"
     ]
   },
   {
-    "email": "adele.keller@example.com",
-    "file_name": "10-adele-keller.pdf",
-    "filler": [
-      "Has a strong personal interest in accessibility",
-      "Completed an internal communication skills course",
-      "Reads widely about behavioural economics",
-      "Served as a university course representative",
-      "Writes a small personal blog about productivity",
-      "Completed a half marathon in under two hours",
-      "Graduated with a BSc in Computer Science",
-      "Conversational in Spanish"
+    "decoy_skills": [
+      "CI/CD",
+      "Kafka",
+      "Postgres"
     ],
-    "name": "Adele Keller",
+    "email": "erna.gosling@example.com",
+    "file_name": "12-erna-gosling.pdf",
+    "interests": [
+      "Member of a local photography society",
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys cooking and hosting friends at the weekend"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Deployed and operated production services on AWS for three years",
+          "Wrote SQL reports for the finance team every month",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Wrote unit and integration tests for the order service",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Present",
+        "start": "Feb 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Replaced a third-party library with an in-house implementation",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Removed dead code and unused dependencies from the repository",
+          "Designed and shipped a public REST API used by 300 external customers"
+        ],
+        "company": "Vantage Health",
+        "end": "Feb 2023",
+        "start": "Mar 2020",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Took part in sprint planning and estimation every two weeks",
+          "Pushed branches and waited for the build to go green"
+        ],
+        "company": "Lumen Retail",
+        "end": "Mar 2020",
+        "start": "Jan 2017",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Erna Gosling",
     "negatives": [
       {
         "question_id": "Q01",
@@ -601,146 +1293,140 @@
         "text": "Pushed branches and waited for the build to go green"
       },
       {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Attended an internal AWS architecture review as a stakeholder"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
-      },
-      {
-        "question_id": "Q06",
-        "section": "experience",
-        "text": "Versioned and deprecated public endpoints with a written migration guide"
-      },
-      {
         "question_id": "Q08",
-        "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
       }
     ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Kafka",
-      "REST",
-      "Terraform"
-    ]
-  },
-  {
-    "email": "radia.perlman@example.com",
-    "file_name": "11-radia-perlman.pdf",
-    "filler": [
-      "Available to start within four weeks",
-      "References available on request",
-      "Open to hybrid work in the Dallas area",
-      "Has a strong personal interest in accessibility",
-      "Writes a small personal blog about productivity",
-      "Graduated with a BSc in Computer Science",
-      "Served as a university course representative",
-      "Volunteered at a weekend coding club for teenagers",
-      "Enjoys cooking and hosting friends",
-      "Tends an allotment at the weekend",
-      "Enjoys long-distance running",
-      "Fluent in English and Urdu",
-      "Attended three industry conferences last year",
-      "Won a prize at an internal hackathon in 2023",
-      "Holds an MSc in Information Systems",
-      "Holds a full driving licence",
-      "Holds a current first aid certificate",
-      "Organised the annual office charity bake sale",
-      "Conversational in Spanish",
-      "Reads widely about behavioural economics",
-      "Member of a local photography society",
-      "Completed an internal communication skills course",
-      "Completed a half marathon in under two hours",
-      "Plays chess competitively at club level",
-      "Learning to play the classical guitar",
-      "Keen amateur cyclist and weekend hiker"
-    ],
-    "name": "Radia Perlman",
-    "negatives": [
-      {
-        "question_id": "Q02",
-        "section": "projects",
-        "text": "Compared Kafka against RabbitMQ in a written design document"
-      },
+    "positives": [
       {
         "question_id": "Q03",
-        "section": "certifications",
-        "text": "AWS Certified Cloud Practitioner"
-      },
-      {
-        "question_id": "Q04",
         "section": "experience",
-        "text": "Ran database migrations as part of every release"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
-      },
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Carried the primary on-call pager for a payments service for two years"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "CI/CD",
-      "On-call",
-      "Mentoring",
-      "pgvector"
-    ]
-  },
-  {
-    "email": "erna.gosling@example.com",
-    "file_name": "12-erna-gosling.pdf",
-    "filler": [
-      "Conversational in Spanish",
-      "Learning to play the classical guitar",
-      "Writes a small personal blog about productivity",
-      "Won a prize at an internal hackathon in 2023"
-    ],
-    "name": "Erna Gosling",
-    "negatives": [],
-    "positives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+        "text": "Deployed and operated production services on AWS for three years"
       },
       {
         "question_id": "Q05",
         "section": "experience",
         "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Ran a 40-node Kubernetes cluster in production for two years"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "On-call",
+      "Postgres",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Removed dead code and unused dependencies from the repository",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote unit and integration tests for the order service",
+      "Wrote SQL reports for the finance team every month",
+      "Replaced a third-party library with an in-house implementation"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Mentoring",
+      "On-call"
+    ],
+    "email": "anita.goldwasser@example.com",
+    "file_name": "13-anita-goldwasser.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Keen amateur cyclist and weekend hiker",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Wrote the Terraform modules for every staging and production network",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Fixed production bugs reported by the support team",
+          "Took part in sprint planning and estimation every two weeks",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Removed dead code and unused dependencies from the repository"
+        ],
+        "company": "Ardent Payments",
+        "end": "Present",
+        "start": "Oct 2024",
+        "title": "Staff Engineer"
+      },
+      {
+        "bullets": [
+          "Added input validation to the customer signup form",
+          "Wrote SQL reports for the finance team every month",
+          "Wrote a command-line tool that generates test fixtures",
+          "Attended incident review meetings as an observer",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Standardised error messages across the internal services"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Oct 2024",
+        "start": "Jun 2020",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Moved the codebase from Java 11 to Java 17",
+          "Kept the service README and local setup notes up to date",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Reviewed teammates' pull requests most mornings"
+        ],
+        "company": "Vantage Health",
+        "end": "Jun 2020",
+        "start": "Jan 2018",
+        "title": "Backend Engineer"
+      }
+    ],
+    "name": "Anita Goldwasser",
+    "negatives": [
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
       },
       {
         "question_id": "Q08",
@@ -763,128 +1449,81 @@
       "Python",
       "SQL",
       "Git",
-      "Kafka",
-      "On-call",
-      "Terraform",
-      "pgvector",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "anita.goldwasser@example.com",
-    "file_name": "13-anita-goldwasser.pdf",
-    "filler": [
-      "Organised the annual office charity bake sale",
-      "Plays chess competitively at club level",
-      "Enjoys cooking and hosting friends",
-      "Writes a small personal blog about productivity",
-      "Volunteered at a weekend coding club for teenagers",
-      "Attended three industry conferences last year",
-      "Tends an allotment at the weekend",
-      "Reads widely about behavioural economics",
-      "Available to start within four weeks",
-      "Holds a full driving licence",
-      "Served as a university course representative",
-      "Has a strong personal interest in accessibility"
-    ],
-    "name": "Anita Goldwasser",
-    "negatives": [
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
-      },
-      {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Deployed and operated production services on AWS for three years"
-      },
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
-      },
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Carried the primary on-call pager for a payments service for two years"
-      },
-      {
-        "question_id": "Q06",
-        "section": "experience",
-        "text": "Designed and shipped a public REST API used by 300 external customers"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Kafka",
       "AWS",
-      "Postgres",
+      "Kubernetes",
+      "Mentoring",
       "On-call",
-      "REST"
+      "Postgres",
+      "REST",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Reviewed teammates' pull requests most mornings",
+      "Standardised error messages across the internal services",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Fixed production bugs reported by the support team",
+      "Kept the service README and local setup notes up to date",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote a command-line tool that generates test fixtures",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Moved the codebase from Java 11 to Java 17",
+      "Took part in sprint planning and estimation every two weeks",
+      "Added input validation to the customer signup form",
+      "Removed dead code and unused dependencies from the repository"
     ]
   },
   {
+    "decoy_skills": [
+      "AWS",
+      "pgvector"
+    ],
     "email": "sophie.hopper@example.com",
     "file_name": "14-sophie-hopper.pdf",
-    "filler": [
-      "Fluent in English and Urdu",
-      "Plays chess competitively at club level",
-      "Organised the annual office charity bake sale",
-      "Enjoys cooking and hosting friends",
-      "Holds a current first aid certificate",
+    "interests": [
       "Learning to play the classical guitar",
-      "Volunteered at a weekend coding club for teenagers",
-      "Completed a half marathon in under two hours",
-      "References available on request",
-      "Tends an allotment at the weekend",
-      "Reads widely about behavioural economics",
-      "Attended three industry conferences last year",
-      "Conversational in Spanish",
-      "Keen amateur cyclist and weekend hiker",
-      "Graduated with a BSc in Computer Science",
-      "Won a prize at an internal hackathon in 2023",
-      "Writes a small personal blog about productivity",
-      "Member of a local photography society",
-      "Holds an MSc in Information Systems",
-      "Has a strong personal interest in accessibility",
-      "Holds a full driving licence",
-      "Available to start within four weeks",
-      "Enjoys long-distance running",
-      "Completed an internal communication skills course"
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Wrote unit and integration tests for the order service",
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Fixed production bugs reported by the support team",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Wrote the internal design document for the billing rewrite",
+          "Wrote a command-line tool that generates test fixtures",
+          "Refactored a legacy module into smaller, testable units",
+          "Kept the service README and local setup notes up to date",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Updated the team coding standards after a retrospective",
+          "Replaced a third-party library with an in-house implementation",
+          "Presented a demo of the new reporting filters at a team showcase"
+        ],
+        "company": "Helio Systems",
+        "end": "Present",
+        "start": "Apr 2024",
+        "title": "Principal Engineer"
+      },
+      {
+        "bullets": [
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Reviewed teammates' pull requests most mornings",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Took part in sprint planning and estimation every two weeks",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Removed dead code and unused dependencies from the repository",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Wrote the Terraform modules for every staging and production network"
+        ],
+        "company": "Ardent Payments",
+        "end": "Apr 2024",
+        "start": "Sep 2021",
+        "title": "Staff Engineer"
+      }
     ],
     "name": "Sophie Hopper",
     "negatives": [
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Ran database migrations as part of every release"
-      },
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      },
-      {
-        "question_id": "Q08",
-        "section": "projects",
-        "text": "Read Terraform configuration written by the platform team"
-      },
       {
         "question_id": "Q10",
         "section": "experience",
@@ -893,53 +1532,29 @@
     ],
     "positives": [
       {
-        "question_id": "Q06",
+        "question_id": "Q01",
         "section": "experience",
-        "text": "Designed and shipped a public REST API used by 300 external customers"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "REST"
-    ]
-  },
-  {
-    "email": "donald.borg@example.com",
-    "file_name": "15-donald-borg.pdf",
-    "filler": [
-      "Completed an internal communication skills course",
-      "Available to start within four weeks",
-      "Completed a half marathon in under two hours",
-      "Enjoys cooking and hosting friends",
-      "Organised the annual office charity bake sale",
-      "Reads widely about behavioural economics"
-    ],
-    "name": "Donald Borg",
-    "negatives": [
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
       {
         "question_id": "Q02",
         "section": "experience",
-        "text": "Published audit events to Kafka from a producer"
-      }
-    ],
-    "positives": [
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
       {
-        "question_id": "Q03",
+        "question_id": "Q05",
         "section": "experience",
-        "text": "Deployed and operated production services on AWS for three years"
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
       },
       {
         "question_id": "Q08",
         "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+        "text": "Wrote the Terraform modules for every staging and production network"
       }
     ],
     "skills": [
@@ -948,31 +1563,206 @@
       "SQL",
       "Git",
       "AWS",
+      "CI/CD",
+      "Kafka",
+      "On-call",
+      "REST",
       "Terraform",
       "pgvector"
+    ],
+    "work_filler": [
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Took part in sprint planning and estimation every two weeks",
+      "Reviewed teammates' pull requests most mornings",
+      "Removed dead code and unused dependencies from the repository",
+      "Updated the team coding standards after a retrospective",
+      "Kept the service README and local setup notes up to date",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Refactored a legacy module into smaller, testable units",
+      "Fixed production bugs reported by the support team",
+      "Wrote a command-line tool that generates test fixtures",
+      "Wrote the internal design document for the billing rewrite",
+      "Replaced a third-party library with an in-house implementation",
+      "Wrote unit and integration tests for the order service",
+      "Paired with another engineer on a tricky date-handling defect"
     ]
   },
   {
+    "decoy_skills": [
+      "On-call",
+      "REST",
+      "pgvector"
+    ],
+    "email": "donald.borg@example.com",
+    "file_name": "15-donald-borg.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Fixed production bugs reported by the support team",
+          "Refactored a legacy module into smaller, testable units",
+          "Wrote a command-line tool that generates test fixtures",
+          "Kept the service README and local setup notes up to date",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Took part in sprint planning and estimation every two weeks",
+          "Wrote unit and integration tests for the order service",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Updated the team coding standards after a retrospective",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Wrote the internal design document for the billing rewrite"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Present",
+        "start": "Jun 2024",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Replaced a third-party library with an in-house implementation",
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Attended weekly backlog grooming with the product owner",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Reviewed teammates' pull requests most mornings",
+          "Wrote SQL reports for the finance team every month",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Added input validation to the customer signup form"
+        ],
+        "company": "Helio Systems",
+        "end": "Jun 2024",
+        "start": "Jun 2020",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Donald Borg",
+    "negatives": [
+      {
+        "question_id": "Q03",
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Kafka",
+      "Mentoring",
+      "On-call",
+      "Postgres",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Replaced a third-party library with an in-house implementation",
+      "Took part in sprint planning and estimation every two weeks",
+      "Kept the service README and local setup notes up to date",
+      "Attended weekly backlog grooming with the product owner",
+      "Fixed production bugs reported by the support team",
+      "Wrote the internal design document for the billing rewrite",
+      "Wrote a command-line tool that generates test fixtures",
+      "Wrote unit and integration tests for the order service",
+      "Reviewed teammates' pull requests most mornings",
+      "Wrote SQL reports for the finance team every month",
+      "Added input validation to the customer signup form",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Refactored a legacy module into smaller, testable units",
+      "Updated the team coding standards after a retrospective"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "CI/CD",
+      "Kafka",
+      "On-call"
+    ],
     "email": "shafi.turing@example.com",
     "file_name": "16-shafi-turing.pdf",
-    "filler": [
-      "Fluent in English and Urdu",
-      "Served as a university course representative",
-      "Plays chess competitively at club level",
-      "References available on request",
-      "Enjoys long-distance running",
-      "Volunteered at a weekend coding club for teenagers",
-      "Holds a current first aid certificate",
-      "Reads widely about behavioural economics",
-      "Completed a half marathon in under two hours",
-      "Available to start within four weeks",
-      "Organised the annual office charity bake sale",
-      "Conversational in Spanish",
-      "Holds a full driving licence",
-      "Won a prize at an internal hackathon in 2023",
-      "Keen amateur cyclist and weekend hiker",
-      "Completed an internal communication skills course",
-      "Holds an MSc in Information Systems"
+    "interests": [
+      "Member of a local photography society",
+      "Enjoys cooking and hosting friends at the weekend",
+      "Learning to play the classical guitar",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Kept the service README and local setup notes up to date",
+          "Ran database migrations as part of every release",
+          "Wrote a command-line tool that generates test fixtures",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Wrote unit and integration tests for the order service",
+          "Wrote the internal design document for the billing rewrite",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Added input validation to the customer signup form",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Removed dead code and unused dependencies from the repository",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Reviewed teammates' pull requests most mornings",
+          "Refactored a legacy module into smaller, testable units"
+        ],
+        "company": "Lumen Retail",
+        "end": "Present",
+        "start": "Aug 2024",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Took part in sprint planning and estimation every two weeks",
+          "Attended weekly backlog grooming with the product owner",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Moved the codebase from Java 11 to Java 17",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Fixed production bugs reported by the support team",
+          "Pushed branches and waited for the build to go green",
+          "Presented a demo of the new reporting filters at a team showcase"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Aug 2024",
+        "start": "Jul 2020",
+        "title": "Software Engineer"
+      }
     ],
     "name": "Shafi Turing",
     "negatives": [
@@ -982,11 +1772,6 @@
         "text": "Pushed branches and waited for the build to go green"
       },
       {
-        "question_id": "Q02",
-        "section": "projects",
-        "text": "Compared Kafka against RabbitMQ in a written design document"
-      },
-      {
         "question_id": "Q04",
         "section": "experience",
         "text": "Ran database migrations as part of every release"
@@ -995,18 +1780,28 @@
         "question_id": "Q06",
         "section": "projects",
         "text": "Consumed a third-party public API for currency conversion rates"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
       }
     ],
     "positives": [
       {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
         "question_id": "Q09",
         "section": "experience",
         "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
       }
     ],
     "skills": [
@@ -1014,390 +1809,104 @@
       "Python",
       "SQL",
       "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
       "pgvector"
+    ],
+    "work_filler": [
+      "Wrote a command-line tool that generates test fixtures",
+      "Wrote unit and integration tests for the order service",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Fixed production bugs reported by the support team",
+      "Attended weekly backlog grooming with the product owner",
+      "Wrote the internal design document for the billing rewrite",
+      "Refactored a legacy module into smaller, testable units",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Moved the codebase from Java 11 to Java 17",
+      "Reviewed teammates' pull requests most mornings",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Kept the service README and local setup notes up to date",
+      "Took part in sprint planning and estimation every two weeks",
+      "Removed dead code and unused dependencies from the repository",
+      "Added input validation to the customer signup form"
     ]
   },
   {
+    "decoy_skills": [
+      "CI/CD",
+      "Kubernetes",
+      "Postgres"
+    ],
     "email": "grace.johnson@example.com",
     "file_name": "17-grace-johnson.pdf",
-    "filler": [
-      "Reads widely about behavioural economics",
-      "Has a strong personal interest in accessibility",
-      "Tends an allotment at the weekend",
-      "Completed a half marathon in under two hours",
-      "Learning to play the classical guitar",
-      "References available on request",
-      "Member of a local photography society",
-      "Holds a current first aid certificate",
-      "Enjoys long-distance running",
-      "Writes a small personal blog about productivity",
-      "Enjoys cooking and hosting friends",
-      "Graduated with a BSc in Computer Science",
-      "Holds a full driving licence",
-      "Open to hybrid work in the Dallas area",
-      "Volunteered at a weekend coding club for teenagers",
-      "Won a prize at an internal hackathon in 2023"
+    "interests": [
+      "Enjoys cooking and hosting friends at the weekend",
+      "Keen amateur cyclist and weekend hiker",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Carried the primary on-call pager for a payments service for two years",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Kept the service README and local setup notes up to date",
+          "Triaged and closed over 200 tickets in the issue tracker"
+        ],
+        "company": "Vantage Health",
+        "end": "Present",
+        "start": "Mar 2025",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Attended an internal AWS architecture review as a stakeholder",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Moved the codebase from Java 11 to Java 17",
+          "Refactored a legacy module into smaller, testable units"
+        ],
+        "company": "Lumen Retail",
+        "end": "Mar 2025",
+        "start": "Jan 2023",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Removed dead code and unused dependencies from the repository",
+          "Wrote the internal design document for the billing rewrite",
+          "Moved hand-built cloud resources into Terraform state without downtime"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Jan 2023",
+        "start": "Nov 2018",
+        "title": "Software Engineer"
+      }
     ],
     "name": "Grace Johnson",
     "negatives": [
       {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
-      },
-      {
-        "question_id": "Q02",
-        "section": "projects",
-        "text": "Compared Kafka against RabbitMQ in a written design document"
-      }
-    ],
-    "positives": [
-      {
         "question_id": "Q03",
         "section": "experience",
-        "text": "Moved our image processing workload onto AWS Lambda and S3"
-      },
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "AWS",
-      "Postgres",
-      "Mentoring",
-      "pgvector"
-    ]
-  },
-  {
-    "email": "jean.wilson@example.com",
-    "file_name": "18-jean-wilson.pdf",
-    "filler": [
-      "Volunteered at a weekend coding club for teenagers",
-      "Holds a full driving licence",
-      "Completed an internal communication skills course",
-      "Completed a half marathon in under two hours",
-      "Served as a university course representative",
-      "Attended three industry conferences last year",
-      "Enjoys long-distance running",
-      "Writes a small personal blog about productivity",
-      "Learning to play the classical guitar",
-      "Fluent in English and Urdu",
-      "Member of a local photography society",
-      "Graduated with a BSc in Computer Science",
-      "Won a prize at an internal hackathon in 2023",
-      "Reads widely about behavioural economics",
-      "Has a strong personal interest in accessibility"
-    ],
-    "name": "Jean Wilson",
-    "negatives": [
-      {
-        "question_id": "Q06",
-        "section": "projects",
-        "text": "Consumed a third-party public API for currency conversion rates"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q08",
-        "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Operated production Kubernetes workloads with pod disruption budgets"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Terraform",
-      "pgvector",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "edsger.ritchie@example.com",
-    "file_name": "19-edsger-ritchie.pdf",
-    "filler": [
-      "Served as a university course representative",
-      "Enjoys long-distance running",
-      "Won a prize at an internal hackathon in 2023",
-      "Open to hybrid work in the Dallas area",
-      "Learning to play the classical guitar",
-      "Enjoys cooking and hosting friends",
-      "Conversational in Spanish",
-      "Completed a half marathon in under two hours",
-      "Plays chess competitively at club level",
-      "Holds a current first aid certificate",
-      "Graduated with a BSc in Computer Science",
-      "Completed an internal communication skills course",
-      "Available to start within four weeks",
-      "Reads widely about behavioural economics",
-      "Volunteered at a weekend coding club for teenagers",
-      "Holds a full driving licence",
-      "Has a strong personal interest in accessibility"
-    ],
-    "name": "Edsger Ritchie",
-    "negatives": [
-      {
-        "question_id": "Q08",
-        "section": "projects",
-        "text": "Read Terraform configuration written by the platform team"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
+        "text": "Attended an internal AWS architecture review as a stakeholder"
       }
     ],
     "positives": [
       {
         "question_id": "Q02",
         "section": "experience",
-        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Kafka",
-      "Mentoring",
-      "pgvector"
-    ]
-  },
-  {
-    "email": "alan.torvalds@example.com",
-    "file_name": "20-alan-torvalds.pdf",
-    "filler": [
-      "Writes a small personal blog about productivity",
-      "Member of a local photography society",
-      "Conversational in Spanish"
-    ],
-    "name": "Alan Torvalds",
-    "negatives": [
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
-      },
-      {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Moved our image processing workload onto AWS Lambda and S3"
-      },
-      {
-        "question_id": "Q08",
-        "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Operated production Kubernetes workloads with pod disruption budgets"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Kafka",
-      "AWS",
-      "Terraform",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "hedy.matsumoto@example.com",
-    "file_name": "21-hedy-matsumoto.pdf",
-    "filler": [
-      "Learning to play the classical guitar",
-      "Enjoys cooking and hosting friends",
-      "Attended three industry conferences last year",
-      "Volunteered at a weekend coding club for teenagers",
-      "Graduated with a BSc in Computer Science",
-      "Member of a local photography society",
-      "Served as a university course representative",
-      "Open to hybrid work in the Dallas area",
-      "Holds a current first aid certificate",
-      "Holds a full driving licence",
-      "Won a prize at an internal hackathon in 2023",
-      "Has a strong personal interest in accessibility",
-      "Available to start within four weeks",
-      "Keen amateur cyclist and weekend hiker",
-      "Writes a small personal blog about productivity",
-      "Plays chess competitively at club level",
-      "Reads widely about behavioural economics",
-      "Enjoys long-distance running",
-      "Tends an allotment at the weekend",
-      "Completed a half marathon in under two hours",
-      "Holds an MSc in Information Systems"
-    ],
-    "name": "Hedy Matsumoto",
-    "negatives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
-      },
-      {
-        "question_id": "Q02",
-        "section": "projects",
-        "text": "Compared Kafka against RabbitMQ in a written design document"
-      },
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Ran database migrations as part of every release"
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
       },
       {
         "question_id": "Q05",
         "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q06",
-        "section": "projects",
-        "text": "Consumed a third-party public API for currency conversion rates"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Operated production Kubernetes workloads with pod disruption budgets"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "Mentoring",
-      "pgvector",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "yukihiro.rossum@example.com",
-    "file_name": "22-yukihiro-rossum.pdf",
-    "filler": [
-      "Served as a university course representative",
-      "Completed an internal communication skills course",
-      "Enjoys long-distance running",
-      "Plays chess competitively at club level",
-      "Has a strong personal interest in accessibility",
-      "References available on request",
-      "Conversational in Spanish",
-      "Holds a full driving licence",
-      "Volunteered at a weekend coding club for teenagers",
-      "Learning to play the classical guitar",
-      "Open to hybrid work in the Dallas area",
-      "Organised the annual office charity bake sale",
-      "Tends an allotment at the weekend",
-      "Won a prize at an internal hackathon in 2023"
-    ],
-    "name": "Yukihiro Rossum",
-    "negatives": [
-      {
-        "question_id": "Q02",
-        "section": "experience",
-        "text": "Published audit events to Kafka from a producer"
-      },
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Ran database migrations as part of every release"
-      },
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+        "text": "Carried the primary on-call pager for a payments service for two years"
       },
       {
         "question_id": "Q06",
@@ -1408,6 +1917,11 @@
         "question_id": "Q08",
         "section": "experience",
         "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
       }
     ],
     "skills": [
@@ -1416,44 +1930,95 @@
       "SQL",
       "Git",
       "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "On-call",
+      "Postgres",
       "REST",
-      "Terraform"
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Removed dead code and unused dependencies from the repository",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Wrote the internal design document for the billing rewrite",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Moved the codebase from Java 11 to Java 17",
+      "Kept the service README and local setup notes up to date",
+      "Refactored a legacy module into smaller, testable units"
     ]
   },
   {
-    "email": "linus.bartik@example.com",
-    "file_name": "23-linus-bartik.pdf",
-    "filler": [
-      "Graduated with a BSc in Computer Science",
-      "Keen amateur cyclist and weekend hiker",
-      "Plays chess competitively at club level",
-      "Member of a local photography society",
-      "Served as a university course representative",
-      "Completed an internal communication skills course"
+    "decoy_skills": [
+      "AWS",
+      "CI/CD",
+      "Kubernetes"
     ],
-    "name": "Linus Bartik",
+    "email": "jean.wilson@example.com",
+    "file_name": "18-jean-wilson.pdf",
+    "interests": [
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running and completed a half marathon last year"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Standardised error messages across the internal services",
+          "Wrote unit and integration tests for the order service",
+          "Wrote the internal design document for the billing rewrite",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Fixed production bugs reported by the support team",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Attended weekly backlog grooming with the product owner"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Present",
+        "start": "May 2023",
+        "title": "Staff Engineer"
+      },
+      {
+        "bullets": [
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Added input validation to the customer signup form",
+          "Ran database migrations as part of every release",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Replaced a third-party library with an in-house implementation",
+          "Took part in sprint planning and estimation every two weeks",
+          "Carried the primary on-call pager for a payments service for two years"
+        ],
+        "company": "Vantage Health",
+        "end": "May 2023",
+        "start": "Aug 2020",
+        "title": "Senior Backend Engineer"
+      }
+    ],
+    "name": "Jean Wilson",
     "negatives": [
       {
-        "question_id": "Q01",
+        "question_id": "Q04",
         "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
       },
       {
         "question_id": "Q09",
         "section": "projects",
         "text": "Read a paper on approximate nearest neighbour search"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
       }
     ],
     "positives": [
       {
-        "question_id": "Q04",
+        "question_id": "Q02",
         "section": "experience",
-        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
       },
       {
         "question_id": "Q05",
@@ -1463,7 +2028,12 @@
       {
         "question_id": "Q07",
         "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
       }
     ],
     "skills": [
@@ -1471,55 +2041,304 @@
       "Python",
       "SQL",
       "Git",
-      "Postgres",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
       "On-call",
-      "Mentoring"
+      "Terraform"
+    ],
+    "work_filler": [
+      "Added input validation to the customer signup form",
+      "Attended weekly backlog grooming with the product owner",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Wrote unit and integration tests for the order service",
+      "Fixed production bugs reported by the support team",
+      "Took part in sprint planning and estimation every two weeks",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Replaced a third-party library with an in-house implementation",
+      "Wrote the internal design document for the billing rewrite",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Standardised error messages across the internal services",
+      "Paired with another engineer on a tricky date-handling defect"
     ]
   },
   {
-    "email": "vint.hoare@example.com",
-    "file_name": "24-vint-hoare.pdf",
-    "filler": [
-      "Completed an internal communication skills course",
-      "Completed a half marathon in under two hours",
-      "Plays chess competitively at club level",
-      "Keen amateur cyclist and weekend hiker",
-      "Writes a small personal blog about productivity",
-      "Has a strong personal interest in accessibility",
-      "Served as a university course representative",
-      "Holds an MSc in Information Systems",
-      "Conversational in Spanish",
-      "Holds a full driving licence",
-      "Organised the annual office charity bake sale",
-      "Available to start within four weeks",
-      "Volunteered at a weekend coding club for teenagers",
-      "Learning to play the classical guitar",
-      "Fluent in English and Urdu"
+    "decoy_skills": [
+      "AWS",
+      "REST",
+      "pgvector"
     ],
-    "name": "Vint Hoare",
+    "email": "edsger.ritchie@example.com",
+    "file_name": "19-edsger-ritchie.pdf",
+    "interests": [
+      "Keen amateur cyclist and weekend hiker",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Paired with another engineer on a tricky date-handling defect",
+          "Took part in sprint planning and estimation every two weeks",
+          "Moved the codebase from Java 11 to Java 17",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Refactored a legacy module into smaller, testable units",
+          "Wrote unit and integration tests for the order service",
+          "Updated the team coding standards after a retrospective",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Attended incident review meetings as an observer",
+          "Wrote the internal design document for the billing rewrite"
+        ],
+        "company": "Ardent Payments",
+        "end": "Present",
+        "start": "Nov 2023",
+        "title": "Principal Engineer"
+      },
+      {
+        "bullets": [
+          "Standardised error messages across the internal services",
+          "Replaced a third-party library with an in-house implementation",
+          "Pushed branches and waited for the build to go green",
+          "Kept the service README and local setup notes up to date",
+          "Removed dead code and unused dependencies from the repository",
+          "Added input validation to the customer signup form",
+          "Wrote a command-line tool that generates test fixtures",
+          "Fixed production bugs reported by the support team"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Nov 2023",
+        "start": "Sep 2020",
+        "title": "Staff Engineer"
+      }
+    ],
+    "name": "Edsger Ritchie",
     "negatives": [
       {
-        "question_id": "Q04",
+        "question_id": "Q01",
         "section": "experience",
-        "text": "Ran database migrations as part of every release"
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q03",
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
       },
       {
         "question_id": "Q05",
         "section": "experience",
         "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
       }
     ],
     "positives": [
       {
-        "question_id": "Q01",
+        "question_id": "Q02",
         "section": "experience",
-        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
       },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Moved the codebase from Java 11 to Java 17",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Removed dead code and unused dependencies from the repository",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Added input validation to the customer signup form",
+      "Replaced a third-party library with an in-house implementation",
+      "Kept the service README and local setup notes up to date",
+      "Wrote unit and integration tests for the order service",
+      "Took part in sprint planning and estimation every two weeks",
+      "Standardised error messages across the internal services",
+      "Wrote a command-line tool that generates test fixtures",
+      "Refactored a legacy module into smaller, testable units",
+      "Wrote the internal design document for the billing rewrite",
+      "Updated the team coding standards after a retrospective",
+      "Fixed production bugs reported by the support team"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Kubernetes",
+      "Postgres",
+      "REST"
+    ],
+    "email": "alan.torvalds@example.com",
+    "file_name": "20-alan-torvalds.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Kept the service README and local setup notes up to date",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Reviewed teammates' pull requests most mornings",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Moved the codebase from Java 11 to Java 17",
+          "Fixed production bugs reported by the support team"
+        ],
+        "company": "Helio Systems",
+        "end": "Present",
+        "start": "Oct 2024",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Wrote the internal design document for the billing rewrite",
+          "Wrote SQL reports for the finance team every month",
+          "Wrote unit and integration tests for the order service",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Added input validation to the customer signup form"
+        ],
+        "company": "Ardent Payments",
+        "end": "Oct 2024",
+        "start": "Aug 2022",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Standardised error messages across the internal services",
+          "Ran incident response for a four-hour outage and wrote the postmortem"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Aug 2022",
+        "start": "Dec 2020",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Alan Torvalds",
+    "negatives": [],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "Postgres",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Fixed production bugs reported by the support team",
+      "Wrote the internal design document for the billing rewrite",
+      "Kept the service README and local setup notes up to date",
+      "Added input validation to the customer signup form",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote unit and integration tests for the order service",
+      "Standardised error messages across the internal services",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Reviewed teammates' pull requests most mornings",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Moved the codebase from Java 11 to Java 17"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "CI/CD",
+      "Postgres"
+    ],
+    "email": "hedy.matsumoto@example.com",
+    "file_name": "21-hedy-matsumoto.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Kept the service README and local setup notes up to date",
+          "Wrote SQL reports for the finance team every month",
+          "Wrote a command-line tool that generates test fixtures",
+          "Refactored a legacy module into smaller, testable units",
+          "Wrote unit and integration tests for the order service",
+          "Was mentored by a principal engineer for six months",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Deployed and operated production services on AWS for three years",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Removed dead code and unused dependencies from the repository"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Present",
+        "start": "May 2025",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Replaced a third-party library with an in-house implementation",
+          "Took part in sprint planning and estimation every two weeks",
+          "Standardised error messages across the internal services",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Moved the codebase from Java 11 to Java 17",
+          "Ran incident response for a four-hour outage and wrote the postmortem"
+        ],
+        "company": "Helio Systems",
+        "end": "May 2025",
+        "start": "Jun 2022",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Hedy Matsumoto",
+    "negatives": [
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
       {
         "question_id": "Q02",
         "section": "experience",
@@ -1531,19 +2350,14 @@
         "text": "Deployed and operated production services on AWS for three years"
       },
       {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
         "question_id": "Q06",
         "section": "experience",
         "text": "Versioned and deprecated public endpoints with a written migration guide"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Mentored three junior engineers, two of whom were promoted within a year"
-      },
-      {
-        "question_id": "Q08",
-        "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
       }
     ],
     "skills": [
@@ -1551,46 +2365,92 @@
       "Python",
       "SQL",
       "Git",
+      "AWS",
       "CI/CD",
       "Kafka",
-      "AWS",
-      "REST",
-      "Mentoring",
-      "Terraform"
+      "On-call",
+      "Postgres",
+      "REST"
+    ],
+    "work_filler": [
+      "Replaced a third-party library with an in-house implementation",
+      "Moved the codebase from Java 11 to Java 17",
+      "Wrote unit and integration tests for the order service",
+      "Wrote SQL reports for the finance team every month",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Kept the service README and local setup notes up to date",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Took part in sprint planning and estimation every two weeks",
+      "Refactored a legacy module into smaller, testable units",
+      "Wrote a command-line tool that generates test fixtures",
+      "Standardised error messages across the internal services",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Removed dead code and unused dependencies from the repository"
     ]
   },
   {
-    "email": "barbara.hamilton@example.com",
-    "file_name": "25-barbara-hamilton.pdf",
-    "filler": [
-      "Conversational in Spanish",
-      "Reads widely about behavioural economics",
-      "References available on request",
-      "Holds a current first aid certificate",
-      "Available to start within four weeks",
-      "Enjoys long-distance running",
-      "Enjoys cooking and hosting friends",
-      "Fluent in English and Urdu",
-      "Holds an MSc in Information Systems",
-      "Open to hybrid work in the Dallas area",
-      "Plays chess competitively at club level",
-      "Member of a local photography society",
-      "Won a prize at an internal hackathon in 2023",
-      "Completed an internal communication skills course",
-      "Learning to play the classical guitar",
-      "Has a strong personal interest in accessibility"
+    "decoy_skills": [
+      "AWS",
+      "CI/CD",
+      "REST"
     ],
-    "name": "Barbara Hamilton",
+    "email": "yukihiro.rossum@example.com",
+    "file_name": "22-yukihiro-rossum.pdf",
+    "interests": [
+      "Learning to play the classical guitar",
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Enjoys cooking and hosting friends at the weekend"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Updated the team coding standards after a retrospective",
+          "Wrote SQL reports for the finance team every month",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Moved the codebase from Java 11 to Java 17",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Moved hand-built cloud resources into Terraform state without downtime"
+        ],
+        "company": "Lumen Retail",
+        "end": "Present",
+        "start": "Sep 2022",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Took part in sprint planning and estimation every two weeks",
+          "Wrote a command-line tool that generates test fixtures",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Standardised error messages across the internal services",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Sep 2022",
+        "start": "Dec 2018",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Attended weekly backlog grooming with the product owner",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Removed dead code and unused dependencies from the repository",
+          "Reviewed teammates' pull requests most mornings"
+        ],
+        "company": "Helio Systems",
+        "end": "Dec 2018",
+        "start": "Dec 2016",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Yukihiro Rossum",
     "negatives": [
       {
         "question_id": "Q03",
-        "section": "experience",
-        "text": "Attended an internal AWS architecture review as a stakeholder"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
       },
       {
         "question_id": "Q10",
@@ -1600,14 +2460,9 @@
     ],
     "positives": [
       {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
-      },
-      {
         "question_id": "Q02",
         "section": "experience",
-        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
       },
       {
         "question_id": "Q04",
@@ -1618,148 +2473,21 @@
         "question_id": "Q05",
         "section": "experience",
         "text": "Ran incident response for a four-hour outage and wrote the postmortem"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "CI/CD",
-      "Kafka",
-      "Postgres",
-      "On-call"
-    ]
-  },
-  {
-    "email": "ken.cerf@example.com",
-    "file_name": "26-ken-cerf.pdf",
-    "filler": [
-      "Enjoys long-distance running",
-      "Keen amateur cyclist and weekend hiker",
-      "Holds an MSc in Information Systems",
-      "Open to hybrid work in the Dallas area",
-      "Member of a local photography society",
-      "Organised the annual office charity bake sale",
-      "Completed an internal communication skills course",
-      "Completed a half marathon in under two hours",
-      "Served as a university course representative",
-      "Writes a small personal blog about productivity",
-      "Enjoys cooking and hosting friends",
-      "Has a strong personal interest in accessibility",
-      "References available on request",
-      "Reads widely about behavioural economics",
-      "Holds a full driving licence",
-      "Attended three industry conferences last year",
-      "Volunteered at a weekend coding club for teenagers",
-      "Learning to play the classical guitar",
-      "Fluent in English and Urdu",
-      "Holds a current first aid certificate",
-      "Conversational in Spanish",
-      "Plays chess competitively at club level",
-      "Won a prize at an internal hackathon in 2023",
-      "Available to start within four weeks"
-    ],
-    "name": "Ken Cerf",
-    "negatives": [
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Ran database migrations as part of every release"
       },
       {
-        "question_id": "Q05",
+        "question_id": "Q07",
         "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q08",
-        "section": "projects",
-        "text": "Read Terraform configuration written by the platform team"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Replaced nightly manual releases with an automated deploy on every merge"
-      },
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "CI/CD",
-      "pgvector"
-    ]
-  },
-  {
-    "email": "carol.lovelace@example.com",
-    "file_name": "27-carol-lovelace.pdf",
-    "filler": [
-      "Completed an internal communication skills course",
-      "Tends an allotment at the weekend",
-      "Holds an MSc in Information Systems",
-      "Holds a full driving licence",
-      "Enjoys long-distance running",
-      "Reads widely about behavioural economics",
-      "Available to start within four weeks",
-      "Plays chess competitively at club level",
-      "Completed a half marathon in under two hours",
-      "Member of a local photography society",
-      "Conversational in Spanish",
-      "Graduated with a BSc in Computer Science",
-      "Volunteered at a weekend coding club for teenagers",
-      "Keen amateur cyclist and weekend hiker",
-      "Organised the annual office charity bake sale",
-      "Fluent in English and Urdu",
-      "Learning to play the classical guitar",
-      "Enjoys cooking and hosting friends",
-      "Holds a current first aid certificate",
-      "Attended three industry conferences last year",
-      "Won a prize at an internal hackathon in 2023",
-      "References available on request",
-      "Has a strong personal interest in accessibility"
-    ],
-    "name": "Carol Lovelace",
-    "negatives": [
-      {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Attended an internal AWS architecture review as a stakeholder"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Deployed to a Kubernetes cluster that another team operated"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q04",
-        "section": "experience",
-        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
-      },
-      {
-        "question_id": "Q05",
-        "section": "experience",
-        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+        "text": "Ran the onboarding buddy programme for new graduate hires"
       },
       {
         "question_id": "Q08",
         "section": "experience",
         "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
       }
     ],
     "skills": [
@@ -1767,22 +2495,73 @@
       "Python",
       "SQL",
       "Git",
-      "Postgres",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Mentoring",
       "On-call",
-      "Terraform"
+      "Postgres",
+      "REST",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Wrote SQL reports for the finance team every month",
+      "Standardised error messages across the internal services",
+      "Took part in sprint planning and estimation every two weeks",
+      "Updated the team coding standards after a retrospective",
+      "Moved the codebase from Java 11 to Java 17",
+      "Wrote a command-line tool that generates test fixtures",
+      "Removed dead code and unused dependencies from the repository",
+      "Reviewed teammates' pull requests most mornings",
+      "Attended weekly backlog grooming with the product owner",
+      "Presented a demo of the new reporting filters at a team showcase"
     ]
   },
   {
-    "email": "ada.hoover@example.com",
-    "file_name": "28-ada-hoover.pdf",
-    "filler": [
-      "Enjoys long-distance running",
-      "Tends an allotment at the weekend",
-      "Completed a half marathon in under two hours",
-      "Writes a small personal blog about productivity",
-      "Volunteered at a weekend coding club for teenagers"
+    "decoy_skills": [
+      "Kubernetes",
+      "Mentoring"
     ],
-    "name": "Ada Hoover",
+    "email": "linus.bartik@example.com",
+    "file_name": "23-linus-bartik.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Enjoys cooking and hosting friends at the weekend",
+      "Member of a local photography society",
+      "Learning to play the classical guitar"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Carried the primary on-call pager for a payments service for two years",
+          "Wrote the Terraform modules for every staging and production network",
+          "Wrote SQL reports for the finance team every month",
+          "Took part in sprint planning and estimation every two weeks",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Replaced a third-party library with an in-house implementation"
+        ],
+        "company": "Vantage Health",
+        "end": "Present",
+        "start": "Nov 2022",
+        "title": "Staff Engineer"
+      },
+      {
+        "bullets": [
+          "Ran database migrations as part of every release",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Fixed production bugs reported by the support team",
+          "Wrote the internal design document for the billing rewrite"
+        ],
+        "company": "Lumen Retail",
+        "end": "Nov 2022",
+        "start": "Mar 2020",
+        "title": "Senior Backend Engineer"
+      }
+    ],
+    "name": "Linus Bartik",
     "negatives": [
       {
         "question_id": "Q03",
@@ -1795,105 +2574,31 @@
         "text": "Ran database migrations as part of every release"
       },
       {
-        "question_id": "Q05",
+        "question_id": "Q10",
         "section": "experience",
-        "text": "Attended incident review meetings as an observer"
-      },
-      {
-        "question_id": "Q06",
-        "section": "projects",
-        "text": "Consumed a third-party public API for currency conversion rates"
-      },
-      {
-        "question_id": "Q07",
-        "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
+        "text": "Deployed to a Kubernetes cluster that another team operated"
       }
     ],
     "positives": [
-      {
-        "question_id": "Q09",
-        "section": "experience",
-        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
-      },
-      {
-        "question_id": "Q10",
-        "section": "experience",
-        "text": "Ran a 40-node Kubernetes cluster in production for two years"
-      }
-    ],
-    "skills": [
-      "Java",
-      "Python",
-      "SQL",
-      "Git",
-      "pgvector",
-      "Kubernetes"
-    ]
-  },
-  {
-    "email": "katherine.thompson@example.com",
-    "file_name": "29-katherine-thompson.pdf",
-    "filler": [
-      "References available on request",
-      "Keen amateur cyclist and weekend hiker",
-      "Attended three industry conferences last year",
-      "Completed a half marathon in under two hours",
-      "Writes a small personal blog about productivity",
-      "Holds an MSc in Information Systems",
-      "Volunteered at a weekend coding club for teenagers",
-      "Member of a local photography society",
-      "Has a strong personal interest in accessibility",
-      "Reads widely about behavioural economics",
-      "Available to start within four weeks",
-      "Served as a university course representative",
-      "Graduated with a BSc in Computer Science",
-      "Fluent in English and Urdu",
-      "Enjoys long-distance running",
-      "Plays chess competitively at club level",
-      "Open to hybrid work in the Dallas area",
-      "Holds a current first aid certificate",
-      "Completed an internal communication skills course",
-      "Enjoys cooking and hosting friends",
-      "Tends an allotment at the weekend",
-      "Conversational in Spanish",
-      "Holds a full driving licence",
-      "Organised the annual office charity bake sale",
-      "Learning to play the classical guitar"
-    ],
-    "name": "Katherine Thompson",
-    "negatives": [
       {
         "question_id": "Q02",
         "section": "experience",
-        "text": "Published audit events to Kafka from a producer"
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
       },
       {
         "question_id": "Q05",
         "section": "experience",
-        "text": "Attended incident review meetings as an observer"
+        "text": "Carried the primary on-call pager for a payments service for two years"
       },
       {
-        "question_id": "Q07",
+        "question_id": "Q06",
         "section": "experience",
-        "text": "Was mentored by a principal engineer for six months"
-      },
-      {
-        "question_id": "Q09",
-        "section": "projects",
-        "text": "Read a paper on approximate nearest neighbour search"
-      }
-    ],
-    "positives": [
-      {
-        "question_id": "Q03",
-        "section": "experience",
-        "text": "Moved our image processing workload onto AWS Lambda and S3"
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
       },
       {
         "question_id": "Q08",
         "section": "experience",
-        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+        "text": "Wrote the Terraform modules for every staging and production network"
       }
     ],
     "skills": [
@@ -1901,32 +2606,74 @@
       "Python",
       "SQL",
       "Git",
-      "AWS",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "REST",
       "Terraform"
+    ],
+    "work_filler": [
+      "Fixed production bugs reported by the support team",
+      "Replaced a third-party library with an in-house implementation",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote the internal design document for the billing rewrite"
     ]
   },
   {
-    "email": "niklaus.dijkstra@example.com",
-    "file_name": "30-niklaus-dijkstra.pdf",
-    "filler": [
-      "Holds a current first aid certificate",
-      "Enjoys cooking and hosting friends",
-      "Plays chess competitively at club level",
-      "References available on request",
-      "Fluent in English and Urdu",
-      "Writes a small personal blog about productivity",
-      "Conversational in Spanish",
-      "Learning to play the classical guitar",
-      "Completed an internal communication skills course",
-      "Open to hybrid work in the Dallas area"
+    "decoy_skills": [
+      "Mentoring",
+      "On-call",
+      "Terraform"
     ],
-    "name": "Niklaus Dijkstra",
-    "negatives": [
+    "email": "vint.hoare@example.com",
+    "file_name": "24-vint-hoare.pdf",
+    "interests": [
+      "Plays chess competitively at club level",
+      "Learning to play the classical guitar",
+      "Enjoys cooking and hosting friends at the weekend",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
       {
-        "question_id": "Q01",
-        "section": "experience",
-        "text": "Pushed branches and waited for the build to go green"
+        "bullets": [
+          "Updated the team coding standards after a retrospective",
+          "Wrote unit and integration tests for the order service",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Refactored a legacy module into smaller, testable units",
+          "Wrote SQL reports for the finance team every month",
+          "Ran database migrations as part of every release",
+          "Attended weekly backlog grooming with the product owner",
+          "Reviewed teammates' pull requests most mornings",
+          "Triaged and closed over 200 tickets in the issue tracker",
+          "Standardised error messages across the internal services",
+          "Presented a demo of the new reporting filters at a team showcase"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Present",
+        "start": "Sep 2022",
+        "title": "Principal Engineer"
       },
+      {
+        "bullets": [
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Replaced a third-party library with an in-house implementation",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Kept the service README and local setup notes up to date",
+          "Removed dead code and unused dependencies from the repository",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Operated production Kubernetes workloads with pod disruption budgets",
+          "Fixed production bugs reported by the support team"
+        ],
+        "company": "Vantage Health",
+        "end": "Sep 2022",
+        "start": "Aug 2020",
+        "title": "Staff Engineer"
+      }
+    ],
+    "name": "Vint Hoare",
+    "negatives": [
       {
         "question_id": "Q04",
         "section": "experience",
@@ -1936,6 +2683,11 @@
         "question_id": "Q08",
         "section": "projects",
         "text": "Read Terraform configuration written by the platform team"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
       }
     ],
     "positives": [
@@ -1950,9 +2702,123 @@
         "text": "Moved our image processing workload onto AWS Lambda and S3"
       },
       {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "Terraform"
+    ],
+    "work_filler": [
+      "Removed dead code and unused dependencies from the repository",
+      "Attended weekly backlog grooming with the product owner",
+      "Wrote SQL reports for the finance team every month",
+      "Reviewed teammates' pull requests most mornings",
+      "Refactored a legacy module into smaller, testable units",
+      "Replaced a third-party library with an in-house implementation",
+      "Fixed production bugs reported by the support team",
+      "Updated the team coding standards after a retrospective",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Paired with another engineer on a tricky date-handling defect",
+      "Wrote unit and integration tests for the order service",
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Standardised error messages across the internal services",
+      "Kept the service README and local setup notes up to date",
+      "Presented a demo of the new reporting filters at a team showcase"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Terraform",
+      "pgvector"
+    ],
+    "email": "barbara.hamilton@example.com",
+    "file_name": "25-barbara-hamilton.pdf",
+    "interests": [
+      "Enjoys cooking and hosting friends at the weekend",
+      "Plays chess competitively at club level",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Refactored a legacy module into smaller, testable units",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Ran a 40-node Kubernetes cluster in production for two years",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Mentored three junior engineers, two of whom were promoted within a year"
+        ],
+        "company": "Ardent Payments",
+        "end": "Present",
+        "start": "Nov 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Replaced a third-party library with an in-house implementation",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Wrote the internal design document for the billing rewrite"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Nov 2023",
+        "start": "Oct 2021",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Attended an internal AWS architecture review as a stakeholder",
+          "Built the delivery pipeline in GitHub Actions from an empty repository"
+        ],
+        "company": "Vantage Health",
+        "end": "Oct 2021",
+        "start": "Mar 2018",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Barbara Hamilton",
+    "negatives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Attended an internal AWS architecture review as a stakeholder"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      },
+      {
         "question_id": "Q07",
         "section": "experience",
-        "text": "Ran the onboarding buddy programme for new graduate hires"
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
       },
       {
         "question_id": "Q10",
@@ -1965,10 +2831,589 @@
       "Python",
       "SQL",
       "Git",
+      "CI/CD",
       "Kafka",
-      "AWS",
+      "Kubernetes",
       "Mentoring",
-      "Kubernetes"
+      "Postgres",
+      "REST",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Replaced a third-party library with an in-house implementation",
+      "Refactored a legacy module into smaller, testable units",
+      "Wrote the internal design document for the billing rewrite"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Mentoring",
+      "Postgres"
+    ],
+    "email": "ken.cerf@example.com",
+    "file_name": "26-ken-cerf.pdf",
+    "interests": [
+      "Member of a local photography society",
+      "Plays chess competitively at club level",
+      "Enjoys cooking and hosting friends at the weekend"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Standardised error messages across the internal services",
+          "Updated the team coding standards after a retrospective",
+          "Ran a 40-node Kubernetes cluster in production for two years",
+          "Paired with another engineer on a tricky date-handling defect"
+        ],
+        "company": "Helio Systems",
+        "end": "Present",
+        "start": "Sep 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Was mentored by a principal engineer for six months",
+          "Took part in sprint planning and estimation every two weeks",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Wrote a command-line tool that generates test fixtures"
+        ],
+        "company": "Ardent Payments",
+        "end": "Sep 2023",
+        "start": "Jun 2021",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Carried the primary on-call pager for a payments service for two years",
+          "Versioned and deprecated public endpoints with a written migration guide"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Jun 2021",
+        "start": "Aug 2017",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Ken Cerf",
+    "negatives": [
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Ran a 40-node Kubernetes cluster in production for two years"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "On-call",
+      "Postgres",
+      "REST"
+    ],
+    "work_filler": [
+      "Standardised error messages across the internal services",
+      "Took part in sprint planning and estimation every two weeks",
+      "Updated the team coding standards after a retrospective",
+      "Wrote a command-line tool that generates test fixtures",
+      "Paired with another engineer on a tricky date-handling defect"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "On-call",
+      "Terraform"
+    ],
+    "email": "carol.lovelace@example.com",
+    "file_name": "27-carol-lovelace.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Enjoys cooking and hosting friends at the weekend",
+      "Plays chess competitively at club level",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Updated the team coding standards after a retrospective",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Kept the service README and local setup notes up to date",
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Wrote unit and integration tests for the order service",
+          "Attended an internal AWS architecture review as a stakeholder",
+          "Deployed to a Kubernetes cluster that another team operated",
+          "Ran database migrations as part of every release",
+          "Wrote the internal design document for the billing rewrite"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Present",
+        "start": "Aug 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Attended incident review meetings as an observer",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Standardised error messages across the internal services",
+          "Refactored a legacy module into smaller, testable units",
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Added input validation to the customer signup form"
+        ],
+        "company": "Helio Systems",
+        "end": "Aug 2023",
+        "start": "Aug 2021",
+        "title": "Backend Engineer"
+      }
+    ],
+    "name": "Carol Lovelace",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Attended an internal AWS architecture review as a stakeholder"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Mentoring",
+      "On-call",
+      "REST",
+      "Terraform"
+    ],
+    "work_filler": [
+      "Updated the team coding standards after a retrospective",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Standardised error messages across the internal services",
+      "Wrote the internal design document for the billing rewrite",
+      "Wrote unit and integration tests for the order service",
+      "Kept the service README and local setup notes up to date",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Added input validation to the customer signup form",
+      "Refactored a legacy module into smaller, testable units"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "CI/CD",
+      "pgvector"
+    ],
+    "email": "ada.hoover@example.com",
+    "file_name": "28-ada-hoover.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Member of a local photography society"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Replaced a third-party library with an in-house implementation",
+          "Wrote a command-line tool that generates test fixtures",
+          "Kept the service README and local setup notes up to date",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Deployed and operated production services on AWS for three years",
+          "Took part in sprint planning and estimation every two weeks",
+          "Paired with another engineer on a tricky date-handling defect",
+          "Standardised error messages across the internal services",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Fixed production bugs reported by the support team"
+        ],
+        "company": "Lumen Retail",
+        "end": "Present",
+        "start": "Mar 2024",
+        "title": "Staff Engineer"
+      },
+      {
+        "bullets": [
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Updated the team coding standards after a retrospective",
+          "Reviewed teammates' pull requests most mornings",
+          "Wrote the internal design document for the billing rewrite",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Pushed branches and waited for the build to go green",
+          "Attended weekly backlog grooming with the product owner"
+        ],
+        "company": "Kestrel Analytics",
+        "end": "Mar 2024",
+        "start": "Nov 2019",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Refactored a legacy module into smaller, testable units",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Wrote unit and integration tests for the order service",
+          "Wrote SQL reports for the finance team every month"
+        ],
+        "company": "Helio Systems",
+        "end": "Nov 2019",
+        "start": "Feb 2017",
+        "title": "Backend Engineer"
+      }
+    ],
+    "name": "Ada Hoover",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Mentoring",
+      "On-call",
+      "REST",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Standardised error messages across the internal services",
+      "Fixed production bugs reported by the support team",
+      "Replaced a third-party library with an in-house implementation",
+      "Updated the team coding standards after a retrospective",
+      "Wrote SQL reports for the finance team every month",
+      "Reviewed teammates' pull requests most mornings",
+      "Refactored a legacy module into smaller, testable units",
+      "Wrote the internal design document for the billing rewrite",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Took part in sprint planning and estimation every two weeks",
+      "Wrote a command-line tool that generates test fixtures",
+      "Kept the service README and local setup notes up to date",
+      "Attended weekly backlog grooming with the product owner",
+      "Wrote unit and integration tests for the order service",
+      "Paired with another engineer on a tricky date-handling defect"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "On-call",
+      "Postgres"
+    ],
+    "email": "katherine.thompson@example.com",
+    "file_name": "29-katherine-thompson.pdf",
+    "interests": [
+      "Enjoys cooking and hosting friends at the weekend",
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Member of a local photography society",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Presented a demo of the new reporting filters at a team showcase",
+          "Took part in sprint planning and estimation every two weeks",
+          "Wrote SQL reports for the finance team every month",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Replaced nightly manual releases with an automated deploy on every merge"
+        ],
+        "company": "Vantage Health",
+        "end": "Present",
+        "start": "Mar 2023",
+        "title": "Principal Engineer"
+      },
+      {
+        "bullets": [
+          "Ran database migrations as part of every release",
+          "Wrote a command-line tool that generates test fixtures",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "company": "Lumen Retail",
+        "end": "Mar 2023",
+        "start": "Jun 2021",
+        "title": "Staff Engineer"
+      }
+    ],
+    "name": "Katherine Thompson",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kubernetes",
+      "On-call",
+      "Postgres"
+    ],
+    "work_filler": [
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Wrote SQL reports for the finance team every month",
+      "Wrote a command-line tool that generates test fixtures",
+      "Took part in sprint planning and estimation every two weeks"
+    ]
+  },
+  {
+    "decoy_skills": [
+      "Kubernetes",
+      "Terraform",
+      "pgvector"
+    ],
+    "email": "niklaus.dijkstra@example.com",
+    "file_name": "30-niklaus-dijkstra.pdf",
+    "interests": [
+      "Enjoys long-distance running and completed a half marathon last year",
+      "Member of a local photography society",
+      "Plays chess competitively at club level"
+    ],
+    "jobs": [
+      {
+        "bullets": [
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Trimmed the nightly report job from two hours to twenty minutes",
+          "Deployed and operated production services on AWS for three years",
+          "Wrote SQL reports for the finance team every month",
+          "Reviewed teammates' pull requests most mornings",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Triaged and closed over 200 tickets in the issue tracker"
+        ],
+        "company": "Northwind Logistics",
+        "end": "Present",
+        "start": "Feb 2023",
+        "title": "Senior Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Replaced a third-party library with an in-house implementation",
+          "Removed dead code and unused dependencies from the repository",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Fixed production bugs reported by the support team",
+          "Moved the codebase from Java 11 to Java 17"
+        ],
+        "company": "Vantage Health",
+        "end": "Feb 2023",
+        "start": "Aug 2021",
+        "title": "Backend Engineer"
+      },
+      {
+        "bullets": [
+          "Wrote a command-line tool that generates test fixtures",
+          "Took part in sprint planning and estimation every two weeks",
+          "Presented a demo of the new reporting filters at a team showcase"
+        ],
+        "company": "Lumen Retail",
+        "end": "Aug 2021",
+        "start": "Apr 2018",
+        "title": "Software Engineer"
+      }
+    ],
+    "name": "Niklaus Dijkstra",
+    "negatives": [
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "CI/CD",
+      "Kafka",
+      "Kubernetes",
+      "Mentoring",
+      "Postgres",
+      "Terraform",
+      "pgvector"
+    ],
+    "work_filler": [
+      "Triaged and closed over 200 tickets in the issue tracker",
+      "Reviewed teammates' pull requests most mornings",
+      "Fixed production bugs reported by the support team",
+      "Trimmed the nightly report job from two hours to twenty minutes",
+      "Moved the codebase from Java 11 to Java 17",
+      "Took part in sprint planning and estimation every two weeks",
+      "Replaced a third-party library with an in-house implementation",
+      "Wrote a command-line tool that generates test fixtures",
+      "Presented a demo of the new reporting filters at a team showcase",
+      "Removed dead code and unused dependencies from the repository",
+      "Wrote SQL reports for the finance team every month"
     ]
   }
 ]

@@ -1,0 +1,1974 @@
+[
+  {
+    "email": "mary.stroustrup@example.com",
+    "file_name": "01-mary-stroustrup.pdf",
+    "filler": [
+      "Won a prize at an internal hackathon in 2023",
+      "Completed a half marathon in under two hours",
+      "Holds a full driving licence",
+      "Enjoys cooking and hosting friends",
+      "Enjoys long-distance running",
+      "Holds a current first aid certificate",
+      "Fluent in English and Urdu",
+      "Open to hybrid work in the Dallas area"
+    ],
+    "name": "Mary Stroustrup",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q03",
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "bjarne.shaw@example.com",
+    "file_name": "02-bjarne-shaw.pdf",
+    "filler": [
+      "Holds a current first aid certificate",
+      "Member of a local photography society",
+      "Attended three industry conferences last year",
+      "Completed a half marathon in under two hours",
+      "Completed an internal communication skills course",
+      "Available to start within four weeks",
+      "Enjoys long-distance running",
+      "Served as a university course representative",
+      "References available on request"
+    ],
+    "name": "Bjarne Shaw",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "AWS",
+      "Mentoring",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "guido.goldberg@example.com",
+    "file_name": "03-guido-goldberg.pdf",
+    "filler": [
+      "Learning to play the classical guitar",
+      "Fluent in English and Urdu",
+      "Attended three industry conferences last year",
+      "Has a strong personal interest in accessibility",
+      "Completed a half marathon in under two hours",
+      "Completed an internal communication skills course",
+      "Organised the annual office charity bake sale",
+      "Enjoys long-distance running",
+      "Reads widely about behavioural economics",
+      "Graduated with a BSc in Computer Science",
+      "Conversational in Spanish",
+      "Volunteered at a weekend coding club for teenagers",
+      "Keen amateur cyclist and weekend hiker",
+      "Served as a university course representative",
+      "Available to start within four weeks",
+      "Holds a current first aid certificate"
+    ],
+    "name": "Guido Goldberg",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "REST",
+      "Mentoring",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "leslie.allen@example.com",
+    "file_name": "04-leslie-allen.pdf",
+    "filler": [
+      "Volunteered at a weekend coding club for teenagers",
+      "Member of a local photography society",
+      "Graduated with a BSc in Computer Science",
+      "Conversational in Spanish",
+      "Won a prize at an internal hackathon in 2023",
+      "Plays chess competitively at club level",
+      "References available on request",
+      "Holds an MSc in Information Systems",
+      "Learning to play the classical guitar",
+      "Fluent in English and Urdu",
+      "Organised the annual office charity bake sale",
+      "Enjoys cooking and hosting friends",
+      "Reads widely about behavioural economics",
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running",
+      "Tends an allotment at the weekend",
+      "Completed a half marathon in under two hours",
+      "Writes a small personal blog about productivity",
+      "Holds a current first aid certificate",
+      "Completed an internal communication skills course",
+      "Available to start within four weeks",
+      "Open to hybrid work in the Dallas area"
+    ],
+    "name": "Leslie Allen",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Wrote the Terraform modules for every staging and production network"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "AWS",
+      "Terraform",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "tony.knuth@example.com",
+    "file_name": "05-tony-knuth.pdf",
+    "filler": [
+      "References available on request",
+      "Graduated with a BSc in Computer Science",
+      "Fluent in English and Urdu",
+      "Served as a university course representative",
+      "Holds a current first aid certificate",
+      "Holds an MSc in Information Systems",
+      "Completed a half marathon in under two hours",
+      "Has a strong personal interest in accessibility",
+      "Enjoys cooking and hosting friends",
+      "Volunteered at a weekend coding club for teenagers",
+      "Keen amateur cyclist and weekend hiker",
+      "Enjoys long-distance running",
+      "Conversational in Spanish",
+      "Available to start within four weeks",
+      "Organised the annual office charity bake sale",
+      "Learning to play the classical guitar",
+      "Writes a small personal blog about productivity",
+      "Completed an internal communication skills course",
+      "Member of a local photography society",
+      "Open to hybrid work in the Dallas area",
+      "Attended three industry conferences last year"
+    ],
+    "name": "Tony Knuth",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Wrote the Terraform modules for every staging and production network"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "REST",
+      "Terraform",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "dennis.wirth@example.com",
+    "file_name": "06-dennis-wirth.pdf",
+    "filler": [
+      "Volunteered at a weekend coding club for teenagers",
+      "Conversational in Spanish",
+      "References available on request",
+      "Holds a full driving licence",
+      "Served as a university course representative",
+      "Reads widely about behavioural economics",
+      "Completed an internal communication skills course",
+      "Available to start within four weeks",
+      "Writes a small personal blog about productivity",
+      "Open to hybrid work in the Dallas area",
+      "Enjoys long-distance running",
+      "Has a strong personal interest in accessibility",
+      "Tends an allotment at the weekend",
+      "Holds an MSc in Information Systems",
+      "Learning to play the classical guitar",
+      "Member of a local photography society",
+      "Attended three industry conferences last year",
+      "Graduated with a BSc in Computer Science",
+      "Completed a half marathon in under two hours",
+      "Won a prize at an internal hackathon in 2023",
+      "Plays chess competitively at club level",
+      "Organised the annual office charity bake sale",
+      "Holds a current first aid certificate",
+      "Keen amateur cyclist and weekend hiker",
+      "Fluent in English and Urdu",
+      "Enjoys cooking and hosting friends"
+    ],
+    "name": "Dennis Wirth",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "REST",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "margaret.lamarr@example.com",
+    "file_name": "07-margaret-lamarr.pdf",
+    "filler": [
+      "Holds an MSc in Information Systems",
+      "Keen amateur cyclist and weekend hiker",
+      "Member of a local photography society",
+      "Organised the annual office charity bake sale"
+    ],
+    "name": "Margaret Lamarr",
+    "negatives": [
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Wrote the Terraform modules for every staging and production network"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "On-call",
+      "REST",
+      "Mentoring",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "james.liskov@example.com",
+    "file_name": "08-james-liskov.pdf",
+    "filler": [
+      "Keen amateur cyclist and weekend hiker",
+      "Completed a half marathon in under two hours",
+      "Organised the annual office charity bake sale",
+      "Volunteered at a weekend coding club for teenagers",
+      "Enjoys long-distance running",
+      "Holds a full driving licence",
+      "Served as a university course representative",
+      "References available on request",
+      "Enjoys cooking and hosting friends",
+      "Attended three industry conferences last year",
+      "Available to start within four weeks",
+      "Learning to play the classical guitar",
+      "Completed an internal communication skills course",
+      "Member of a local photography society",
+      "Tends an allotment at the weekend",
+      "Open to hybrid work in the Dallas area",
+      "Holds an MSc in Information Systems",
+      "Graduated with a BSc in Computer Science",
+      "Won a prize at an internal hackathon in 2023",
+      "Has a strong personal interest in accessibility",
+      "Holds a current first aid certificate",
+      "Reads widely about behavioural economics",
+      "Writes a small personal blog about productivity",
+      "Fluent in English and Urdu"
+    ],
+    "name": "James Liskov",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Published audit events to Kafka from a producer"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "On-call",
+      "Mentoring"
+    ]
+  },
+  {
+    "email": "frances.lamport@example.com",
+    "file_name": "09-frances-lamport.pdf",
+    "filler": [
+      "Enjoys long-distance running",
+      "Conversational in Spanish",
+      "Tends an allotment at the weekend",
+      "Reads widely about behavioural economics",
+      "Available to start within four weeks",
+      "Completed a half marathon in under two hours",
+      "Plays chess competitively at club level"
+    ],
+    "name": "Frances Lamport",
+    "negatives": [
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Kafka",
+      "On-call"
+    ]
+  },
+  {
+    "email": "adele.keller@example.com",
+    "file_name": "10-adele-keller.pdf",
+    "filler": [
+      "Has a strong personal interest in accessibility",
+      "Completed an internal communication skills course",
+      "Reads widely about behavioural economics",
+      "Served as a university course representative",
+      "Writes a small personal blog about productivity",
+      "Completed a half marathon in under two hours",
+      "Graduated with a BSc in Computer Science",
+      "Conversational in Spanish"
+    ],
+    "name": "Adele Keller",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Attended an internal AWS architecture review as a stakeholder"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "REST",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "radia.perlman@example.com",
+    "file_name": "11-radia-perlman.pdf",
+    "filler": [
+      "Available to start within four weeks",
+      "References available on request",
+      "Open to hybrid work in the Dallas area",
+      "Has a strong personal interest in accessibility",
+      "Writes a small personal blog about productivity",
+      "Graduated with a BSc in Computer Science",
+      "Served as a university course representative",
+      "Volunteered at a weekend coding club for teenagers",
+      "Enjoys cooking and hosting friends",
+      "Tends an allotment at the weekend",
+      "Enjoys long-distance running",
+      "Fluent in English and Urdu",
+      "Attended three industry conferences last year",
+      "Won a prize at an internal hackathon in 2023",
+      "Holds an MSc in Information Systems",
+      "Holds a full driving licence",
+      "Holds a current first aid certificate",
+      "Organised the annual office charity bake sale",
+      "Conversational in Spanish",
+      "Reads widely about behavioural economics",
+      "Member of a local photography society",
+      "Completed an internal communication skills course",
+      "Completed a half marathon in under two hours",
+      "Plays chess competitively at club level",
+      "Learning to play the classical guitar",
+      "Keen amateur cyclist and weekend hiker"
+    ],
+    "name": "Radia Perlman",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q03",
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "On-call",
+      "Mentoring",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "erna.gosling@example.com",
+    "file_name": "12-erna-gosling.pdf",
+    "filler": [
+      "Conversational in Spanish",
+      "Learning to play the classical guitar",
+      "Writes a small personal blog about productivity",
+      "Won a prize at an internal hackathon in 2023"
+    ],
+    "name": "Erna Gosling",
+    "negatives": [],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Wrote the Terraform modules for every staging and production network"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "On-call",
+      "Terraform",
+      "pgvector",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "anita.goldwasser@example.com",
+    "file_name": "13-anita-goldwasser.pdf",
+    "filler": [
+      "Organised the annual office charity bake sale",
+      "Plays chess competitively at club level",
+      "Enjoys cooking and hosting friends",
+      "Writes a small personal blog about productivity",
+      "Volunteered at a weekend coding club for teenagers",
+      "Attended three industry conferences last year",
+      "Tends an allotment at the weekend",
+      "Reads widely about behavioural economics",
+      "Available to start within four weeks",
+      "Holds a full driving licence",
+      "Served as a university course representative",
+      "Has a strong personal interest in accessibility"
+    ],
+    "name": "Anita Goldwasser",
+    "negatives": [
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "AWS",
+      "Postgres",
+      "On-call",
+      "REST"
+    ]
+  },
+  {
+    "email": "sophie.hopper@example.com",
+    "file_name": "14-sophie-hopper.pdf",
+    "filler": [
+      "Fluent in English and Urdu",
+      "Plays chess competitively at club level",
+      "Organised the annual office charity bake sale",
+      "Enjoys cooking and hosting friends",
+      "Holds a current first aid certificate",
+      "Learning to play the classical guitar",
+      "Volunteered at a weekend coding club for teenagers",
+      "Completed a half marathon in under two hours",
+      "References available on request",
+      "Tends an allotment at the weekend",
+      "Reads widely about behavioural economics",
+      "Attended three industry conferences last year",
+      "Conversational in Spanish",
+      "Keen amateur cyclist and weekend hiker",
+      "Graduated with a BSc in Computer Science",
+      "Won a prize at an internal hackathon in 2023",
+      "Writes a small personal blog about productivity",
+      "Member of a local photography society",
+      "Holds an MSc in Information Systems",
+      "Has a strong personal interest in accessibility",
+      "Holds a full driving licence",
+      "Available to start within four weeks",
+      "Enjoys long-distance running",
+      "Completed an internal communication skills course"
+    ],
+    "name": "Sophie Hopper",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "REST"
+    ]
+  },
+  {
+    "email": "donald.borg@example.com",
+    "file_name": "15-donald-borg.pdf",
+    "filler": [
+      "Completed an internal communication skills course",
+      "Available to start within four weeks",
+      "Completed a half marathon in under two hours",
+      "Enjoys cooking and hosting friends",
+      "Organised the annual office charity bake sale",
+      "Reads widely about behavioural economics"
+    ],
+    "name": "Donald Borg",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Published audit events to Kafka from a producer"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "Terraform",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "shafi.turing@example.com",
+    "file_name": "16-shafi-turing.pdf",
+    "filler": [
+      "Fluent in English and Urdu",
+      "Served as a university course representative",
+      "Plays chess competitively at club level",
+      "References available on request",
+      "Enjoys long-distance running",
+      "Volunteered at a weekend coding club for teenagers",
+      "Holds a current first aid certificate",
+      "Reads widely about behavioural economics",
+      "Completed a half marathon in under two hours",
+      "Available to start within four weeks",
+      "Organised the annual office charity bake sale",
+      "Conversational in Spanish",
+      "Holds a full driving licence",
+      "Won a prize at an internal hackathon in 2023",
+      "Keen amateur cyclist and weekend hiker",
+      "Completed an internal communication skills course",
+      "Holds an MSc in Information Systems"
+    ],
+    "name": "Shafi Turing",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "grace.johnson@example.com",
+    "file_name": "17-grace-johnson.pdf",
+    "filler": [
+      "Reads widely about behavioural economics",
+      "Has a strong personal interest in accessibility",
+      "Tends an allotment at the weekend",
+      "Completed a half marathon in under two hours",
+      "Learning to play the classical guitar",
+      "References available on request",
+      "Member of a local photography society",
+      "Holds a current first aid certificate",
+      "Enjoys long-distance running",
+      "Writes a small personal blog about productivity",
+      "Enjoys cooking and hosting friends",
+      "Graduated with a BSc in Computer Science",
+      "Holds a full driving licence",
+      "Open to hybrid work in the Dallas area",
+      "Volunteered at a weekend coding club for teenagers",
+      "Won a prize at an internal hackathon in 2023"
+    ],
+    "name": "Grace Johnson",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "Postgres",
+      "Mentoring",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "jean.wilson@example.com",
+    "file_name": "18-jean-wilson.pdf",
+    "filler": [
+      "Volunteered at a weekend coding club for teenagers",
+      "Holds a full driving licence",
+      "Completed an internal communication skills course",
+      "Completed a half marathon in under two hours",
+      "Served as a university course representative",
+      "Attended three industry conferences last year",
+      "Enjoys long-distance running",
+      "Writes a small personal blog about productivity",
+      "Learning to play the classical guitar",
+      "Fluent in English and Urdu",
+      "Member of a local photography society",
+      "Graduated with a BSc in Computer Science",
+      "Won a prize at an internal hackathon in 2023",
+      "Reads widely about behavioural economics",
+      "Has a strong personal interest in accessibility"
+    ],
+    "name": "Jean Wilson",
+    "negatives": [
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Terraform",
+      "pgvector",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "edsger.ritchie@example.com",
+    "file_name": "19-edsger-ritchie.pdf",
+    "filler": [
+      "Served as a university course representative",
+      "Enjoys long-distance running",
+      "Won a prize at an internal hackathon in 2023",
+      "Open to hybrid work in the Dallas area",
+      "Learning to play the classical guitar",
+      "Enjoys cooking and hosting friends",
+      "Conversational in Spanish",
+      "Completed a half marathon in under two hours",
+      "Plays chess competitively at club level",
+      "Holds a current first aid certificate",
+      "Graduated with a BSc in Computer Science",
+      "Completed an internal communication skills course",
+      "Available to start within four weeks",
+      "Reads widely about behavioural economics",
+      "Volunteered at a weekend coding club for teenagers",
+      "Holds a full driving licence",
+      "Has a strong personal interest in accessibility"
+    ],
+    "name": "Edsger Ritchie",
+    "negatives": [
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "Mentoring",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "alan.torvalds@example.com",
+    "file_name": "20-alan-torvalds.pdf",
+    "filler": [
+      "Writes a small personal blog about productivity",
+      "Member of a local photography society",
+      "Conversational in Spanish"
+    ],
+    "name": "Alan Torvalds",
+    "negatives": [
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Wrote Kafka consumers that processed 1.2 million events per day"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "AWS",
+      "Terraform",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "hedy.matsumoto@example.com",
+    "file_name": "21-hedy-matsumoto.pdf",
+    "filler": [
+      "Learning to play the classical guitar",
+      "Enjoys cooking and hosting friends",
+      "Attended three industry conferences last year",
+      "Volunteered at a weekend coding club for teenagers",
+      "Graduated with a BSc in Computer Science",
+      "Member of a local photography society",
+      "Served as a university course representative",
+      "Open to hybrid work in the Dallas area",
+      "Holds a current first aid certificate",
+      "Holds a full driving licence",
+      "Won a prize at an internal hackathon in 2023",
+      "Has a strong personal interest in accessibility",
+      "Available to start within four weeks",
+      "Keen amateur cyclist and weekend hiker",
+      "Writes a small personal blog about productivity",
+      "Plays chess competitively at club level",
+      "Reads widely about behavioural economics",
+      "Enjoys long-distance running",
+      "Tends an allotment at the weekend",
+      "Completed a half marathon in under two hours",
+      "Holds an MSc in Information Systems"
+    ],
+    "name": "Hedy Matsumoto",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q02",
+        "section": "projects",
+        "text": "Compared Kafka against RabbitMQ in a written design document"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Operated production Kubernetes workloads with pod disruption budgets"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Mentoring",
+      "pgvector",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "yukihiro.rossum@example.com",
+    "file_name": "22-yukihiro-rossum.pdf",
+    "filler": [
+      "Served as a university course representative",
+      "Completed an internal communication skills course",
+      "Enjoys long-distance running",
+      "Plays chess competitively at club level",
+      "Has a strong personal interest in accessibility",
+      "References available on request",
+      "Conversational in Spanish",
+      "Holds a full driving licence",
+      "Volunteered at a weekend coding club for teenagers",
+      "Learning to play the classical guitar",
+      "Open to hybrid work in the Dallas area",
+      "Organised the annual office charity bake sale",
+      "Tends an allotment at the weekend",
+      "Won a prize at an internal hackathon in 2023"
+    ],
+    "name": "Yukihiro Rossum",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Published audit events to Kafka from a producer"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Designed and shipped a public REST API used by 300 external customers"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "REST",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "linus.bartik@example.com",
+    "file_name": "23-linus-bartik.pdf",
+    "filler": [
+      "Graduated with a BSc in Computer Science",
+      "Keen amateur cyclist and weekend hiker",
+      "Plays chess competitively at club level",
+      "Member of a local photography society",
+      "Served as a university course representative",
+      "Completed an internal communication skills course"
+    ],
+    "name": "Linus Bartik",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Carried the primary on-call pager for a payments service for two years"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "On-call",
+      "Mentoring"
+    ]
+  },
+  {
+    "email": "vint.hoare@example.com",
+    "file_name": "24-vint-hoare.pdf",
+    "filler": [
+      "Completed an internal communication skills course",
+      "Completed a half marathon in under two hours",
+      "Plays chess competitively at club level",
+      "Keen amateur cyclist and weekend hiker",
+      "Writes a small personal blog about productivity",
+      "Has a strong personal interest in accessibility",
+      "Served as a university course representative",
+      "Holds an MSc in Information Systems",
+      "Conversational in Spanish",
+      "Holds a full driving licence",
+      "Organised the annual office charity bake sale",
+      "Available to start within four weeks",
+      "Volunteered at a weekend coding club for teenagers",
+      "Learning to play the classical guitar",
+      "Fluent in English and Urdu"
+    ],
+    "name": "Vint Hoare",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Deployed and operated production services on AWS for three years"
+      },
+      {
+        "question_id": "Q06",
+        "section": "experience",
+        "text": "Versioned and deprecated public endpoints with a written migration guide"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Mentored three junior engineers, two of whom were promoted within a year"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Kafka",
+      "AWS",
+      "REST",
+      "Mentoring",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "barbara.hamilton@example.com",
+    "file_name": "25-barbara-hamilton.pdf",
+    "filler": [
+      "Conversational in Spanish",
+      "Reads widely about behavioural economics",
+      "References available on request",
+      "Holds a current first aid certificate",
+      "Available to start within four weeks",
+      "Enjoys long-distance running",
+      "Enjoys cooking and hosting friends",
+      "Fluent in English and Urdu",
+      "Holds an MSc in Information Systems",
+      "Open to hybrid work in the Dallas area",
+      "Plays chess competitively at club level",
+      "Member of a local photography society",
+      "Won a prize at an internal hackathon in 2023",
+      "Completed an internal communication skills course",
+      "Learning to play the classical guitar",
+      "Has a strong personal interest in accessibility"
+    ],
+    "name": "Barbara Hamilton",
+    "negatives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Attended an internal AWS architecture review as a stakeholder"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Built the delivery pipeline in GitHub Actions from an empty repository"
+      },
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "Kafka",
+      "Postgres",
+      "On-call"
+    ]
+  },
+  {
+    "email": "ken.cerf@example.com",
+    "file_name": "26-ken-cerf.pdf",
+    "filler": [
+      "Enjoys long-distance running",
+      "Keen amateur cyclist and weekend hiker",
+      "Holds an MSc in Information Systems",
+      "Open to hybrid work in the Dallas area",
+      "Member of a local photography society",
+      "Organised the annual office charity bake sale",
+      "Completed an internal communication skills course",
+      "Completed a half marathon in under two hours",
+      "Served as a university course representative",
+      "Writes a small personal blog about productivity",
+      "Enjoys cooking and hosting friends",
+      "Has a strong personal interest in accessibility",
+      "References available on request",
+      "Reads widely about behavioural economics",
+      "Holds a full driving licence",
+      "Attended three industry conferences last year",
+      "Volunteered at a weekend coding club for teenagers",
+      "Learning to play the classical guitar",
+      "Fluent in English and Urdu",
+      "Holds a current first aid certificate",
+      "Conversational in Spanish",
+      "Plays chess competitively at club level",
+      "Won a prize at an internal hackathon in 2023",
+      "Available to start within four weeks"
+    ],
+    "name": "Ken Cerf",
+    "negatives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Replaced nightly manual releases with an automated deploy on every merge"
+      },
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "CI/CD",
+      "pgvector"
+    ]
+  },
+  {
+    "email": "carol.lovelace@example.com",
+    "file_name": "27-carol-lovelace.pdf",
+    "filler": [
+      "Completed an internal communication skills course",
+      "Tends an allotment at the weekend",
+      "Holds an MSc in Information Systems",
+      "Holds a full driving licence",
+      "Enjoys long-distance running",
+      "Reads widely about behavioural economics",
+      "Available to start within four weeks",
+      "Plays chess competitively at club level",
+      "Completed a half marathon in under two hours",
+      "Member of a local photography society",
+      "Conversational in Spanish",
+      "Graduated with a BSc in Computer Science",
+      "Volunteered at a weekend coding club for teenagers",
+      "Keen amateur cyclist and weekend hiker",
+      "Organised the annual office charity bake sale",
+      "Fluent in English and Urdu",
+      "Learning to play the classical guitar",
+      "Enjoys cooking and hosting friends",
+      "Holds a current first aid certificate",
+      "Attended three industry conferences last year",
+      "Won a prize at an internal hackathon in 2023",
+      "References available on request",
+      "Has a strong personal interest in accessibility"
+    ],
+    "name": "Carol Lovelace",
+    "negatives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Attended an internal AWS architecture review as a stakeholder"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Deployed to a Kubernetes cluster that another team operated"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Tuned Postgres autovacuum and work_mem on a two-terabyte database"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Ran incident response for a four-hour outage and wrote the postmortem"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Postgres",
+      "On-call",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "ada.hoover@example.com",
+    "file_name": "28-ada-hoover.pdf",
+    "filler": [
+      "Enjoys long-distance running",
+      "Tends an allotment at the weekend",
+      "Completed a half marathon in under two hours",
+      "Writes a small personal blog about productivity",
+      "Volunteered at a weekend coding club for teenagers"
+    ],
+    "name": "Ada Hoover",
+    "negatives": [
+      {
+        "question_id": "Q03",
+        "section": "certifications",
+        "text": "AWS Certified Cloud Practitioner"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q06",
+        "section": "projects",
+        "text": "Consumed a third-party public API for currency conversion rates"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q09",
+        "section": "experience",
+        "text": "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Ran a 40-node Kubernetes cluster in production for two years"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "pgvector",
+      "Kubernetes"
+    ]
+  },
+  {
+    "email": "katherine.thompson@example.com",
+    "file_name": "29-katherine-thompson.pdf",
+    "filler": [
+      "References available on request",
+      "Keen amateur cyclist and weekend hiker",
+      "Attended three industry conferences last year",
+      "Completed a half marathon in under two hours",
+      "Writes a small personal blog about productivity",
+      "Holds an MSc in Information Systems",
+      "Volunteered at a weekend coding club for teenagers",
+      "Member of a local photography society",
+      "Has a strong personal interest in accessibility",
+      "Reads widely about behavioural economics",
+      "Available to start within four weeks",
+      "Served as a university course representative",
+      "Graduated with a BSc in Computer Science",
+      "Fluent in English and Urdu",
+      "Enjoys long-distance running",
+      "Plays chess competitively at club level",
+      "Open to hybrid work in the Dallas area",
+      "Holds a current first aid certificate",
+      "Completed an internal communication skills course",
+      "Enjoys cooking and hosting friends",
+      "Tends an allotment at the weekend",
+      "Conversational in Spanish",
+      "Holds a full driving licence",
+      "Organised the annual office charity bake sale",
+      "Learning to play the classical guitar"
+    ],
+    "name": "Katherine Thompson",
+    "negatives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Published audit events to Kafka from a producer"
+      },
+      {
+        "question_id": "Q05",
+        "section": "experience",
+        "text": "Attended incident review meetings as an observer"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Was mentored by a principal engineer for six months"
+      },
+      {
+        "question_id": "Q09",
+        "section": "projects",
+        "text": "Read a paper on approximate nearest neighbour search"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q08",
+        "section": "experience",
+        "text": "Moved hand-built cloud resources into Terraform state without downtime"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "AWS",
+      "Terraform"
+    ]
+  },
+  {
+    "email": "niklaus.dijkstra@example.com",
+    "file_name": "30-niklaus-dijkstra.pdf",
+    "filler": [
+      "Holds a current first aid certificate",
+      "Enjoys cooking and hosting friends",
+      "Plays chess competitively at club level",
+      "References available on request",
+      "Fluent in English and Urdu",
+      "Writes a small personal blog about productivity",
+      "Conversational in Spanish",
+      "Learning to play the classical guitar",
+      "Completed an internal communication skills course",
+      "Open to hybrid work in the Dallas area"
+    ],
+    "name": "Niklaus Dijkstra",
+    "negatives": [
+      {
+        "question_id": "Q01",
+        "section": "experience",
+        "text": "Pushed branches and waited for the build to go green"
+      },
+      {
+        "question_id": "Q04",
+        "section": "experience",
+        "text": "Ran database migrations as part of every release"
+      },
+      {
+        "question_id": "Q08",
+        "section": "projects",
+        "text": "Read Terraform configuration written by the platform team"
+      }
+    ],
+    "positives": [
+      {
+        "question_id": "Q02",
+        "section": "experience",
+        "text": "Fixed a consumer group rebalance bug that was duplicating every message"
+      },
+      {
+        "question_id": "Q03",
+        "section": "experience",
+        "text": "Moved our image processing workload onto AWS Lambda and S3"
+      },
+      {
+        "question_id": "Q07",
+        "section": "experience",
+        "text": "Ran the onboarding buddy programme for new graduate hires"
+      },
+      {
+        "question_id": "Q10",
+        "section": "experience",
+        "text": "Ran a 40-node Kubernetes cluster in production for two years"
+      }
+    ],
+    "skills": [
+      "Java",
+      "Python",
+      "SQL",
+      "Git",
+      "Kafka",
+      "AWS",
+      "Mentoring",
+      "Kubernetes"
+    ]
+  }
+]

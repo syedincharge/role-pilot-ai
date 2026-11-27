@@ -1,0 +1,256 @@
+{
+  "Q01": {
+    "hard_negatives": [
+      "02-bjarne-shaw.pdf",
+      "05-tony-knuth.pdf",
+      "06-dennis-wirth.pdf",
+      "10-adele-keller.pdf",
+      "16-shafi-turing.pdf",
+      "17-grace-johnson.pdf",
+      "21-hedy-matsumoto.pdf",
+      "23-linus-bartik.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ],
+    "question": "Who has built a CI/CD pipeline?",
+    "relevant": [
+      "04-leslie-allen.pdf",
+      "09-frances-lamport.pdf",
+      "11-radia-perlman.pdf",
+      "22-yukihiro-rossum.pdf",
+      "24-vint-hoare.pdf",
+      "25-barbara-hamilton.pdf",
+      "26-ken-cerf.pdf"
+    ]
+  },
+  "Q02": {
+    "hard_negatives": [
+      "01-mary-stroustrup.pdf",
+      "03-guido-goldberg.pdf",
+      "04-leslie-allen.pdf",
+      "08-james-liskov.pdf",
+      "11-radia-perlman.pdf",
+      "15-donald-borg.pdf",
+      "16-shafi-turing.pdf",
+      "17-grace-johnson.pdf",
+      "21-hedy-matsumoto.pdf",
+      "22-yukihiro-rossum.pdf",
+      "29-katherine-thompson.pdf"
+    ],
+    "question": "Who has written Kafka consumers?",
+    "relevant": [
+      "02-bjarne-shaw.pdf",
+      "09-frances-lamport.pdf",
+      "10-adele-keller.pdf",
+      "12-erna-gosling.pdf",
+      "13-anita-goldwasser.pdf",
+      "19-edsger-ritchie.pdf",
+      "20-alan-torvalds.pdf",
+      "24-vint-hoare.pdf",
+      "25-barbara-hamilton.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ]
+  },
+  "Q03": {
+    "hard_negatives": [
+      "01-mary-stroustrup.pdf",
+      "10-adele-keller.pdf",
+      "11-radia-perlman.pdf",
+      "25-barbara-hamilton.pdf",
+      "27-carol-lovelace.pdf",
+      "28-ada-hoover.pdf"
+    ],
+    "question": "Who has AWS deployment experience?",
+    "relevant": [
+      "02-bjarne-shaw.pdf",
+      "04-leslie-allen.pdf",
+      "07-margaret-lamarr.pdf",
+      "13-anita-goldwasser.pdf",
+      "15-donald-borg.pdf",
+      "17-grace-johnson.pdf",
+      "20-alan-torvalds.pdf",
+      "24-vint-hoare.pdf",
+      "29-katherine-thompson.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ]
+  },
+  "Q04": {
+    "hard_negatives": [
+      "11-radia-perlman.pdf",
+      "14-sophie-hopper.pdf",
+      "16-shafi-turing.pdf",
+      "21-hedy-matsumoto.pdf",
+      "22-yukihiro-rossum.pdf",
+      "24-vint-hoare.pdf",
+      "26-ken-cerf.pdf",
+      "28-ada-hoover.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ],
+    "question": "Who has tuned database performance?",
+    "relevant": [
+      "01-mary-stroustrup.pdf",
+      "03-guido-goldberg.pdf",
+      "06-dennis-wirth.pdf",
+      "08-james-liskov.pdf",
+      "13-anita-goldwasser.pdf",
+      "17-grace-johnson.pdf",
+      "23-linus-bartik.pdf",
+      "25-barbara-hamilton.pdf",
+      "27-carol-lovelace.pdf"
+    ]
+  },
+  "Q05": {
+    "hard_negatives": [
+      "14-sophie-hopper.pdf",
+      "20-alan-torvalds.pdf",
+      "21-hedy-matsumoto.pdf",
+      "22-yukihiro-rossum.pdf",
+      "24-vint-hoare.pdf",
+      "26-ken-cerf.pdf",
+      "28-ada-hoover.pdf",
+      "29-katherine-thompson.pdf"
+    ],
+    "question": "Who has carried an on-call pager and handled incidents?",
+    "relevant": [
+      "07-margaret-lamarr.pdf",
+      "08-james-liskov.pdf",
+      "09-frances-lamport.pdf",
+      "11-radia-perlman.pdf",
+      "12-erna-gosling.pdf",
+      "13-anita-goldwasser.pdf",
+      "23-linus-bartik.pdf",
+      "25-barbara-hamilton.pdf",
+      "27-carol-lovelace.pdf"
+    ]
+  },
+  "Q06": {
+    "hard_negatives": [
+      "04-leslie-allen.pdf",
+      "09-frances-lamport.pdf",
+      "16-shafi-turing.pdf",
+      "18-jean-wilson.pdf",
+      "21-hedy-matsumoto.pdf",
+      "28-ada-hoover.pdf"
+    ],
+    "question": "Who has shipped a public API?",
+    "relevant": [
+      "03-guido-goldberg.pdf",
+      "05-tony-knuth.pdf",
+      "06-dennis-wirth.pdf",
+      "07-margaret-lamarr.pdf",
+      "10-adele-keller.pdf",
+      "13-anita-goldwasser.pdf",
+      "14-sophie-hopper.pdf",
+      "22-yukihiro-rossum.pdf",
+      "24-vint-hoare.pdf"
+    ]
+  },
+  "Q07": {
+    "hard_negatives": [
+      "05-tony-knuth.pdf",
+      "06-dennis-wirth.pdf",
+      "09-frances-lamport.pdf",
+      "14-sophie-hopper.pdf",
+      "18-jean-wilson.pdf",
+      "20-alan-torvalds.pdf",
+      "22-yukihiro-rossum.pdf",
+      "25-barbara-hamilton.pdf",
+      "28-ada-hoover.pdf",
+      "29-katherine-thompson.pdf"
+    ],
+    "question": "Who has mentored junior engineers?",
+    "relevant": [
+      "02-bjarne-shaw.pdf",
+      "03-guido-goldberg.pdf",
+      "07-margaret-lamarr.pdf",
+      "08-james-liskov.pdf",
+      "11-radia-perlman.pdf",
+      "17-grace-johnson.pdf",
+      "19-edsger-ritchie.pdf",
+      "21-hedy-matsumoto.pdf",
+      "23-linus-bartik.pdf",
+      "24-vint-hoare.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ]
+  },
+  "Q08": {
+    "hard_negatives": [
+      "14-sophie-hopper.pdf",
+      "19-edsger-ritchie.pdf",
+      "26-ken-cerf.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ],
+    "question": "Who has written infrastructure as code?",
+    "relevant": [
+      "04-leslie-allen.pdf",
+      "05-tony-knuth.pdf",
+      "07-margaret-lamarr.pdf",
+      "10-adele-keller.pdf",
+      "12-erna-gosling.pdf",
+      "15-donald-borg.pdf",
+      "18-jean-wilson.pdf",
+      "20-alan-torvalds.pdf",
+      "22-yukihiro-rossum.pdf",
+      "24-vint-hoare.pdf",
+      "27-carol-lovelace.pdf",
+      "29-katherine-thompson.pdf"
+    ]
+  },
+  "Q09": {
+    "hard_negatives": [
+      "02-bjarne-shaw.pdf",
+      "07-margaret-lamarr.pdf",
+      "08-james-liskov.pdf",
+      "09-frances-lamport.pdf",
+      "13-anita-goldwasser.pdf",
+      "22-yukihiro-rossum.pdf",
+      "23-linus-bartik.pdf",
+      "24-vint-hoare.pdf",
+      "27-carol-lovelace.pdf",
+      "29-katherine-thompson.pdf"
+    ],
+    "question": "Who has built vector or semantic search?",
+    "relevant": [
+      "01-mary-stroustrup.pdf",
+      "03-guido-goldberg.pdf",
+      "04-leslie-allen.pdf",
+      "05-tony-knuth.pdf",
+      "11-radia-perlman.pdf",
+      "12-erna-gosling.pdf",
+      "15-donald-borg.pdf",
+      "16-shafi-turing.pdf",
+      "17-grace-johnson.pdf",
+      "18-jean-wilson.pdf",
+      "19-edsger-ritchie.pdf",
+      "21-hedy-matsumoto.pdf",
+      "26-ken-cerf.pdf",
+      "28-ada-hoover.pdf"
+    ]
+  },
+  "Q10": {
+    "hard_negatives": [
+      "01-mary-stroustrup.pdf",
+      "04-leslie-allen.pdf",
+      "05-tony-knuth.pdf",
+      "08-james-liskov.pdf",
+      "10-adele-keller.pdf",
+      "14-sophie-hopper.pdf",
+      "16-shafi-turing.pdf",
+      "19-edsger-ritchie.pdf",
+      "22-yukihiro-rossum.pdf",
+      "23-linus-bartik.pdf",
+      "25-barbara-hamilton.pdf",
+      "27-carol-lovelace.pdf"
+    ],
+    "question": "Who has run Kubernetes in production?",
+    "relevant": [
+      "02-bjarne-shaw.pdf",
+      "06-dennis-wirth.pdf",
+      "12-erna-gosling.pdf",
+      "18-jean-wilson.pdf",
+      "20-alan-torvalds.pdf",
+      "21-hedy-matsumoto.pdf",
+      "28-ada-hoover.pdf",
+      "30-niklaus-dijkstra.pdf"
+    ]
+  }
+}

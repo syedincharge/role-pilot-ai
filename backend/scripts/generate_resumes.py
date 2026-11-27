@@ -27,6 +27,13 @@ import random
 import re
 from pathlib import Path
 
+from reportlab import rl_config
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.pagesizes import LETTER
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.platypus import Paragraph, SimpleDocTemplate
+
 from eval.bullets import (
     FILLER,
     GENERIC_SKILLS,
@@ -152,6 +159,14 @@ TITLES = [
     "Staff Engineer",
     "Principal Engineer",
 ]
+
+# Make reportlab's output byte-reproducible. By default it stamps each PDF with
+# the current time and a random document id, so regenerating the same resume
+# produces different bytes - and therefore a different sha-256. Step 4 keys
+# duplicate detection on a file_hash, so unstable bytes would mean re-running
+# this script silently defeats the guard: the "same" PDF would ingest again as
+# a new candidate instead of being rejected.
+rl_config.invariant = 1
 
 ROOT = Path(__file__).resolve().parents[1]
 RESUME_DIR = ROOT / "data" / "resumes"
@@ -310,7 +325,122 @@ def _write_json(path: Path, payload: object) -> Path:
     return path
 
 
-# --- 5. main ---------------------------------------------------------------
+# --- 5. render_pdf ---------------------------------------------------------
+
+
+def _furniture(profile: dict) -> tuple[str, str]:
+    """The title and employer for a resume header.
+
+    Chosen by the index in the file name, NOT by drawing from `rng`. Drawing
+    here would consume numbers from the same stream build_profiles uses, so
+    adding the PDF step would silently change every assignment and the labels
+    already committed would stop matching the documents. Indexing is stable:
+    the same profile always gets the same header, and the random stream is
+    untouched.
+    """
+    index = int(profile["file_name"][:2])
+    return TITLES[index % len(TITLES)], COMPANIES[index % len(COMPANIES)]
+
+
+def _styles() -> dict[str, ParagraphStyle]:
+    base = getSampleStyleSheet()
+    return {
+        "name": ParagraphStyle(
+            "name", parent=base["Title"], fontSize=18, spaceAfter=2, alignment=TA_LEFT
+        ),
+        "contact": ParagraphStyle("contact", parent=base["Normal"], fontSize=9.5, spaceAfter=14),
+        "heading": ParagraphStyle(
+            "heading",
+            parent=base["Heading2"],
+            fontSize=11,
+            spaceBefore=12,
+            spaceAfter=4,
+            textColor=colors.HexColor("#1f2933"),
+        ),
+        "bullet": ParagraphStyle(
+            "bullet", parent=base["Normal"], fontSize=10, leading=14, spaceAfter=2
+        ),
+        "skills": ParagraphStyle("skills", parent=base["Normal"], fontSize=10, leading=14),
+    }
+
+
+def render_pdf(profile: dict) -> Path:
+    """Print one resume to RESUME_DIR / profile["file_name"].
+
+    Platypus rather than a raw canvas: resumes run from 9 to 33 lines here, so
+    they are one to three pages, and a flowable document paginates by itself. A
+    canvas would need manual y-tracking and would silently overflow the page -
+    which in this fixture means a line that the labels say exists but no
+    extractor can find, i.e. a false failure in Part 4 caused by the generator.
+
+    Every line from the profile is printed and nothing is invented, so the text
+    in the PDF is exactly what profiles.json says it is.
+    """
+    path = RESUME_DIR / profile["file_name"]
+    title, company = _furniture(profile)
+    style = _styles()
+
+    story: list = [
+        Paragraph(profile["name"], style["name"]),
+        Paragraph(f"{title} &middot; {company} &middot; {profile['email']}", style["contact"]),
+        Paragraph("Skills", style["heading"]),
+        Paragraph(", ".join(profile["skills"]), style["skills"]),
+    ]
+
+    # Assigned lines, grouped under the section each one declared in Part 1.
+    assigned = [*profile["positives"], *profile["negatives"]]
+    for section in ("experience", "projects", "certifications"):
+        texts = [e["text"] for e in assigned if e["section"] == section]
+        if not texts:
+            continue
+        story.append(Paragraph(section.title(), style["heading"]))
+        story.extend(Paragraph(text, style["bullet"], bulletText="•") for text in texts)
+
+    if profile["filler"]:
+        story.append(Paragraph("Interests", style["heading"]))
+        story.extend(Paragraph(text, style["bullet"], bulletText="•") for text in profile["filler"])
+
+    SimpleDocTemplate(
+        str(path),
+        pagesize=LETTER,
+        leftMargin=54,
+        rightMargin=54,
+        topMargin=54,
+        bottomMargin=54,
+        title=f"{profile['name']} - resume",
+        author=profile["name"],
+        subject="RolePilot evaluation fixture",
+    ).build(story)
+    return path
+
+
+def _check_labels_match_pdfs(labels: dict) -> None:
+    """Every file name in labels.json must name a PDF that really exists.
+
+    Compared against a directory listing, not with `Path.exists()`. NTFS is
+    case-insensitive, so `exists()` happily returns True for "01-MARY.pdf" when
+    the file on disk is "01-mary.pdf" - and Part 4 will match label strings
+    against ingested file names exactly, on a case-sensitive Postgres column.
+    A check that passes on Windows and fails in CI is worse than no check.
+    """
+    on_disk = {path.name for path in RESUME_DIR.iterdir() if path.suffix == ".pdf"}
+    referenced = {
+        name
+        for entry in labels.values()
+        for key in ("relevant", "hard_negatives")
+        for name in entry[key]
+    }
+    if missing := sorted(referenced - on_disk):
+        raise RuntimeError(f"labels reference {len(missing)} PDFs that do not exist: {missing}")
+    if orphans := sorted(on_disk - referenced):
+        # Not fatal: a person with neither a positive nor a hard negative for
+        # any question is legitimate - a pure-filler resume that should match
+        # nothing. Worth printing, because a large number means the rolls went
+        # wrong rather than that one person got unlucky.
+        print(f"note: {len(orphans)} resume(s) referenced by no label: {', '.join(orphans)}")
+
+
+# --- 6. main ---------------------------------------------------------------
 
 
 def main() -> None:
@@ -327,6 +457,9 @@ def main() -> None:
     _write_json(LABELS_JSON, build_labels(profiles))
 
     labels = build_labels(profiles)
+    written = [render_pdf(profile) for profile in profiles]
+    _check_labels_match_pdfs(labels)
+
     for question_id in QUESTIONS:
         relevant = len(labels[question_id]["relevant"])
         negatives = len(labels[question_id]["hard_negatives"])
@@ -336,7 +469,7 @@ def main() -> None:
     print(f"seed {SEED}, {len(profiles)} profiles, {rolls} roll(s) to satisfy counts_ok")
     print(f"profiles -> {PROFILES_JSON.relative_to(ROOT)}")
     print(f"labels   -> {LABELS_JSON.relative_to(ROOT)}")
-    print(f"pdfs     -> {RESUME_DIR.relative_to(ROOT)}  (written in Part 3)")
+    print(f"pdfs     -> {RESUME_DIR.relative_to(ROOT)}  ({len(written)} written)")
     lengths = sorted(len(p["filler"]) + len(p["positives"]) + len(p["negatives"]) for p in profiles)
     print(
         f"resume length: {lengths[0]} to {lengths[-1]} lines, median {lengths[len(lengths) // 2]}"

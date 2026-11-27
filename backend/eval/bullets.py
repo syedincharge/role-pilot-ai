@@ -58,7 +58,7 @@ SECTIONS: frozenset[str] = frozenset({"experience", "projects", "certifications"
 QUESTIONS: dict[str, str] = {
     "Q01": "Who has built a CI/CD pipeline?",
     "Q02": "Who has written Kafka consumers?",
-    "Q03": "Who has led a team of engineers?",
+    "Q03": "Who has AWS deployment experience?",
     "Q04": "Who has tuned database performance?",
     "Q05": "Who has carried an on-call pager and handled incidents?",
     "Q06": "Who has shipped a public API?",
@@ -80,8 +80,8 @@ POSITIVE: dict[str, list[Line]] = {
         ("experience", "Fixed a consumer group rebalance bug that was duplicating every message"),
     ],
     "Q03": [
-        ("experience", "Led a team of five engineers through a payments rewrite"),
-        ("experience", "Acted as technical lead for the search squad, including hiring"),
+        ("experience", "Deployed and operated production services on AWS for three years"),
+        ("experience", "Moved our image processing workload onto AWS Lambda and S3"),
     ],
     "Q04": [
         ("experience", "Cut p99 query latency from 400ms to 25ms by redesigning the index layout"),
@@ -113,10 +113,10 @@ POSITIVE: dict[str, list[Line]] = {
     ],
 }
 
-# Twelve hard negatives. Q02 and Q10 get two each, because their near misses are
+# Twelve hard negatives. Q02 and Q03 get two each, because their near misses are
 # the most instructive: producing to Kafka is genuinely Kafka work and still the
-# wrong half of it, and a Kubernetes certificate is genuinely about Kubernetes
-# and still not production experience.
+# wrong half of it, and "AWS Certified Cloud Practitioner" is genuinely about
+# AWS while proving nothing was ever deployed.
 HARD_NEGATIVE: dict[str, list[Line]] = {
     "Q01": [
         ("experience", "Pushed branches and waited for the build to go green"),
@@ -126,7 +126,9 @@ HARD_NEGATIVE: dict[str, list[Line]] = {
         ("projects", "Compared Kafka against RabbitMQ in a written design document"),
     ],
     "Q03": [
-        ("experience", "Worked in a team of five led by a staff engineer"),
+        # The canonical hard negative: every word says AWS, none says deployed.
+        ("certifications", "AWS Certified Cloud Practitioner"),
+        ("experience", "Attended an internal AWS architecture review as a stakeholder"),
     ],
     "Q04": [
         ("experience", "Ran database migrations as part of every release"),
@@ -147,7 +149,6 @@ HARD_NEGATIVE: dict[str, list[Line]] = {
         ("projects", "Read a paper on approximate nearest neighbour search"),
     ],
     "Q10": [
-        ("certifications", "Completed a Kubernetes certification course in the evenings"),
         ("experience", "Deployed to a Kubernetes cluster that another team operated"),
     ],
 }
@@ -193,7 +194,7 @@ FILLER: list[str] = [
 SKILL_FOR_QUESTION: dict[str, str] = {
     "Q01": "CI/CD",
     "Q02": "Kafka",
-    "Q03": "Leadership",
+    "Q03": "AWS",
     "Q04": "Postgres",
     "Q05": "On-call",
     "Q06": "REST",

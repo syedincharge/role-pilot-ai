@@ -1,0 +1,1779 @@
+{
+  "candidates": [
+    {
+      "candidate_id": 1,
+      "company": "Helio Systems",
+      "email": "mary.stroustrup@example.com",
+      "full_name": "Mary Stroustrup",
+      "pdf_name": "01-mary-stroustrup.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Deployed and operated production services on AWS for three years",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Plays chess competitively at club level",
+          "Holds a full driving licence",
+          "Writes a small personal blog about productivity",
+          "Completed a half marathon in under two hours"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Bash",
+        "CI/CD",
+        "JUnit",
+        "Jira",
+        "Kubernetes",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "absent",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "positive",
+        "Q08": "positive",
+        "Q09": "positive",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 2,
+      "company": "Ardent Payments",
+      "email": "bjarne.shaw@example.com",
+      "full_name": "Bjarne Shaw",
+      "pdf_name": "02-bjarne-shaw.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Deployed and operated production services on AWS for three years",
+          "Attended incident review meetings as an observer",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Fluent in English and Urdu",
+          "Tends an allotment at the weekend",
+          "References available on request",
+          "Enjoys cooking and hosting friends"
+        ],
+        "projects": [
+          "Consumed a third-party public API for currency conversion rates"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Agile",
+        "CI/CD",
+        "Git",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "Mentoring",
+        "On-call",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "positive",
+        "Q03": "positive",
+        "Q04": "absent",
+        "Q05": "hard_negative",
+        "Q06": "hard_negative",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 3,
+      "company": "Ardent Payments",
+      "email": "guido.goldberg@example.com",
+      "full_name": "Guido Goldberg",
+      "pdf_name": "03-guido-goldberg.pdf",
+      "sections": {
+        "experience": [
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Moved hand-built cloud resources into Terraform state without downtime"
+        ],
+        "interests": [
+          "Learning to play the classical guitar",
+          "Tends an allotment at the weekend",
+          "Fluent in English and Urdu",
+          "Completed an internal communication skills course"
+        ]
+      },
+      "skills": [
+        "Git",
+        "Jira",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "Terraform"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "positive",
+        "Q08": "positive",
+        "Q09": "absent",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 4,
+      "company": "Ardent Payments",
+      "email": "leslie.allen@example.com",
+      "full_name": "Leslie Allen",
+      "pdf_name": "04-leslie-allen.pdf",
+      "sections": {
+        "experience": [
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Ran database migrations as part of every release",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Was mentored by a principal engineer for six months",
+          "Wrote the Terraform modules for every staging and production network"
+        ],
+        "interests": [
+          "References available on request",
+          "Open to hybrid work in the Dallas area",
+          "Completed a half marathon in under two hours",
+          "Served as a university course representative"
+        ],
+        "projects": [
+          "Read a paper on approximate nearest neighbour search"
+        ]
+      },
+      "skills": [
+        "Agile",
+        "JUnit",
+        "Java",
+        "Kafka",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "positive",
+        "Q03": "absent",
+        "Q04": "hard_negative",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "hard_negative",
+        "Q08": "positive",
+        "Q09": "hard_negative",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 5,
+      "company": "Helio Systems",
+      "email": "tony.knuth@example.com",
+      "full_name": "Tony Knuth",
+      "pdf_name": "05-tony-knuth.pdf",
+      "sections": {
+        "certifications": [
+          "AWS Certified Cloud Practitioner"
+        ],
+        "experience": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Was mentored by a principal engineer for six months",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Reads widely about behavioural economics",
+          "Completed an internal communication skills course",
+          "Open to hybrid work in the Dallas area",
+          "Has a strong personal interest in accessibility"
+        ],
+        "projects": [
+          "Read a paper on approximate nearest neighbour search"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "JUnit",
+        "Jira",
+        "Kubernetes",
+        "Linux",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Staff Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "hard_negative",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "hard_negative",
+        "Q08": "absent",
+        "Q09": "hard_negative",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 6,
+      "company": "Lumen Retail",
+      "email": "dennis.wirth@example.com",
+      "full_name": "Dennis Wirth",
+      "pdf_name": "06-dennis-wirth.pdf",
+      "sections": {
+        "experience": [
+          "Published audit events to Kafka from a producer",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Completed an internal communication skills course",
+          "Fluent in English and Urdu",
+          "Served as a university course representative",
+          "Plays chess competitively at club level"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "Bash",
+        "Git",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "On-call",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Staff Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "hard_negative",
+        "Q03": "absent",
+        "Q04": "absent",
+        "Q05": "positive",
+        "Q06": "absent",
+        "Q07": "absent",
+        "Q08": "hard_negative",
+        "Q09": "positive",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 7,
+      "company": "Helio Systems",
+      "email": "margaret.lamarr@example.com",
+      "full_name": "Margaret Lamarr",
+      "pdf_name": "07-margaret-lamarr.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Published audit events to Kafka from a producer",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Served as a university course representative",
+          "Available to start within four weeks",
+          "Holds a full driving licence",
+          "Fluent in English and Urdu"
+        ],
+        "projects": [
+          "Consumed a third-party public API for currency conversion rates"
+        ]
+      },
+      "skills": [
+        "Bash",
+        "CI/CD",
+        "Jira",
+        "Kafka",
+        "Kubernetes",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "REST"
+      ],
+      "title": "Backend Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "hard_negative",
+        "Q03": "absent",
+        "Q04": "absent",
+        "Q05": "positive",
+        "Q06": "hard_negative",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 8,
+      "company": "Lumen Retail",
+      "email": "james.liskov@example.com",
+      "full_name": "James Liskov",
+      "pdf_name": "08-james-liskov.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Deployed and operated production services on AWS for three years",
+          "Was mentored by a principal engineer for six months",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Tends an allotment at the weekend",
+          "Keen amateur cyclist and weekend hiker",
+          "Attended three industry conferences last year",
+          "Member of a local photography society"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Bash",
+        "CI/CD",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "Mentoring",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "positive",
+        "Q03": "positive",
+        "Q04": "absent",
+        "Q05": "absent",
+        "Q06": "absent",
+        "Q07": "hard_negative",
+        "Q08": "hard_negative",
+        "Q09": "positive",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 9,
+      "company": "Ardent Payments",
+      "email": "frances.lamport@example.com",
+      "full_name": "Frances Lamport",
+      "pdf_name": "09-frances-lamport.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Attended incident review meetings as an observer",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Writes a small personal blog about productivity",
+          "Member of a local photography society",
+          "Graduated with a BSc in Computer Science",
+          "Attended three industry conferences last year"
+        ]
+      },
+      "skills": [
+        "Bash",
+        "CI/CD",
+        "Kubernetes",
+        "Maven",
+        "On-call",
+        "Postgres",
+        "REST",
+        "SQL",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "hard_negative",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 10,
+      "company": "Ardent Payments",
+      "email": "adele.keller@example.com",
+      "full_name": "Adele Keller",
+      "pdf_name": "10-adele-keller.pdf",
+      "sections": {
+        "certifications": [
+          "AWS Certified Cloud Practitioner"
+        ],
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Attended incident review meetings as an observer",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Wrote the Terraform modules for every staging and production network",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Available to start within four weeks",
+          "Completed an internal communication skills course",
+          "Open to hybrid work in the Dallas area",
+          "Holds an MSc in Information Systems"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Bash",
+        "CI/CD",
+        "Kubernetes",
+        "Linux",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "Terraform"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "hard_negative",
+        "Q04": "positive",
+        "Q05": "hard_negative",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "positive",
+        "Q09": "absent",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 11,
+      "company": "Lumen Retail",
+      "email": "radia.perlman@example.com",
+      "full_name": "Radia Perlman",
+      "pdf_name": "11-radia-perlman.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Attended incident review meetings as an observer",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Member of a local photography society",
+          "Graduated with a BSc in Computer Science",
+          "Has a strong personal interest in accessibility",
+          "Reads widely about behavioural economics"
+        ],
+        "projects": [
+          "Consumed a third-party public API for currency conversion rates"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Bash",
+        "CI/CD",
+        "Git",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Staff Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "positive",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "hard_negative",
+        "Q06": "hard_negative",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 12,
+      "company": "Helio Systems",
+      "email": "erna.gosling@example.com",
+      "full_name": "Erna Gosling",
+      "pdf_name": "12-erna-gosling.pdf",
+      "sections": {
+        "experience": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Was mentored by a principal engineer for six months"
+        ],
+        "interests": [
+          "Learning to play the classical guitar",
+          "Available to start within four weeks",
+          "References available on request",
+          "Member of a local photography society"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "CI/CD",
+        "Git",
+        "JUnit",
+        "Kafka",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "Python",
+        "Terraform"
+      ],
+      "title": "Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "positive",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "absent",
+        "Q07": "hard_negative",
+        "Q08": "hard_negative",
+        "Q09": "absent",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 13,
+      "company": "Northwind Logistics",
+      "email": "anita.goldwasser@example.com",
+      "full_name": "Anita Goldwasser",
+      "pdf_name": "13-anita-goldwasser.pdf",
+      "sections": {
+        "certifications": [
+          "AWS Certified Cloud Practitioner"
+        ],
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Ran database migrations as part of every release",
+          "Wrote the Terraform modules for every staging and production network",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Keen amateur cyclist and weekend hiker",
+          "Graduated with a BSc in Computer Science",
+          "Plays chess competitively at club level",
+          "Enjoys cooking and hosting friends"
+        ],
+        "projects": [
+          "Compared Kafka against RabbitMQ in a written design document",
+          "Read a paper on approximate nearest neighbour search"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "Git",
+        "Jira",
+        "Kafka",
+        "Kubernetes",
+        "Maven",
+        "Postgres",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Senior Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "hard_negative",
+        "Q03": "hard_negative",
+        "Q04": "hard_negative",
+        "Q05": "absent",
+        "Q06": "absent",
+        "Q07": "absent",
+        "Q08": "positive",
+        "Q09": "hard_negative",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 14,
+      "company": "Ardent Payments",
+      "email": "sophie.hopper@example.com",
+      "full_name": "Sophie Hopper",
+      "pdf_name": "14-sophie-hopper.pdf",
+      "sections": {
+        "experience": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Published audit events to Kafka from a producer",
+          "Deployed and operated production services on AWS for three years",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Attended incident review meetings as an observer",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Reads widely about behavioural economics",
+          "Writes a small personal blog about productivity",
+          "Enjoys cooking and hosting friends",
+          "Won a prize at an internal hackathon in 2023"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Agile",
+        "Bash",
+        "CI/CD",
+        "Kafka",
+        "Kubernetes",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "Python"
+      ],
+      "title": "Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "hard_negative",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "hard_negative",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 15,
+      "company": "Northwind Logistics",
+      "email": "donald.borg@example.com",
+      "full_name": "Donald Borg",
+      "pdf_name": "15-donald-borg.pdf",
+      "sections": {
+        "experience": [
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Attended incident review meetings as an observer",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Was mentored by a principal engineer for six months",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+        ],
+        "interests": [
+          "Holds a current first aid certificate",
+          "Completed an internal communication skills course",
+          "Served as a university course representative",
+          "Available to start within four weeks"
+        ]
+      },
+      "skills": [
+        "Linux",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "SQL",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "hard_negative",
+        "Q06": "positive",
+        "Q07": "hard_negative",
+        "Q08": "positive",
+        "Q09": "positive",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 16,
+      "company": "Kestrel Analytics",
+      "email": "shafi.turing@example.com",
+      "full_name": "Shafi Turing",
+      "pdf_name": "16-shafi-turing.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+        ],
+        "interests": [
+          "References available on request",
+          "Fluent in English and Urdu",
+          "Enjoys long-distance running",
+          "Completed an internal communication skills course"
+        ],
+        "projects": [
+          "Consumed a third-party public API for currency conversion rates"
+        ]
+      },
+      "skills": [
+        "CI/CD",
+        "Git",
+        "JUnit",
+        "Maven",
+        "Mentoring",
+        "REST",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "absent",
+        "Q05": "absent",
+        "Q06": "hard_negative",
+        "Q07": "positive",
+        "Q08": "positive",
+        "Q09": "positive",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 17,
+      "company": "Vantage Health",
+      "email": "grace.johnson@example.com",
+      "full_name": "Grace Johnson",
+      "pdf_name": "17-grace-johnson.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Attended an internal AWS architecture review as a stakeholder",
+          "Attended incident review meetings as an observer",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Was mentored by a principal engineer for six months",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Completed a half marathon in under two hours",
+          "Enjoys long-distance running",
+          "Volunteered at a weekend coding club for teenagers",
+          "Learning to play the classical guitar"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Agile",
+        "CI/CD",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "Mentoring",
+        "On-call",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "positive",
+        "Q03": "hard_negative",
+        "Q04": "absent",
+        "Q05": "hard_negative",
+        "Q06": "positive",
+        "Q07": "hard_negative",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 18,
+      "company": "Kestrel Analytics",
+      "email": "jean.wilson@example.com",
+      "full_name": "Jean Wilson",
+      "pdf_name": "18-jean-wilson.pdf",
+      "sections": {
+        "experience": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Deployed and operated production services on AWS for three years",
+          "Ran database migrations as part of every release",
+          "Attended incident review meetings as an observer",
+          "Was mentored by a principal engineer for six months",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Completed an internal communication skills course",
+          "Completed a half marathon in under two hours",
+          "Graduated with a BSc in Computer Science",
+          "Fluent in English and Urdu"
+        ],
+        "projects": [
+          "Consumed a third-party public API for currency conversion rates",
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "Git",
+        "Kubernetes",
+        "Linux",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "Terraform"
+      ],
+      "title": "Senior Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "positive",
+        "Q04": "hard_negative",
+        "Q05": "hard_negative",
+        "Q06": "hard_negative",
+        "Q07": "hard_negative",
+        "Q08": "hard_negative",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 19,
+      "company": "Ardent Payments",
+      "email": "edsger.ritchie@example.com",
+      "full_name": "Edsger Ritchie",
+      "pdf_name": "19-edsger-ritchie.pdf",
+      "sections": {
+        "experience": [
+          "Built the delivery pipeline in GitHub Actions from an empty repository",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Attended an internal AWS architecture review as a stakeholder",
+          "Ran database migrations as part of every release",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Served as a university course representative",
+          "Completed an internal communication skills course",
+          "Enjoys long-distance running",
+          "Plays chess competitively at club level"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team",
+          "Read a paper on approximate nearest neighbour search"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "Git",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "Mentoring",
+        "Postgres",
+        "Python",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "positive",
+        "Q03": "hard_negative",
+        "Q04": "hard_negative",
+        "Q05": "absent",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "hard_negative",
+        "Q09": "hard_negative",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 20,
+      "company": "Ardent Payments",
+      "email": "alan.torvalds@example.com",
+      "full_name": "Alan Torvalds",
+      "pdf_name": "20-alan-torvalds.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Fixed a consumer group rebalance bug that was duplicating every message",
+          "Deployed and operated production services on AWS for three years",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Was mentored by a principal engineer for six months",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set"
+        ],
+        "interests": [
+          "Conversational in Spanish",
+          "Holds a full driving licence",
+          "Plays chess competitively at club level",
+          "References available on request"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Bash",
+        "CI/CD",
+        "Kafka",
+        "Linux",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST",
+        "SQL",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "positive",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "hard_negative",
+        "Q08": "hard_negative",
+        "Q09": "positive",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 21,
+      "company": "Northwind Logistics",
+      "email": "hedy.matsumoto@example.com",
+      "full_name": "Hedy Matsumoto",
+      "pdf_name": "21-hedy-matsumoto.pdf",
+      "sections": {
+        "experience": [
+          "Published audit events to Kafka from a producer",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Reads widely about behavioural economics",
+          "Plays chess competitively at club level",
+          "Served as a university course representative",
+          "Available to start within four weeks"
+        ]
+      },
+      "skills": [
+        "JUnit",
+        "Java",
+        "Kafka",
+        "Kubernetes",
+        "Postgres",
+        "Python",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Principal Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "hard_negative",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "absent",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 22,
+      "company": "Vantage Health",
+      "email": "yukihiro.rossum@example.com",
+      "full_name": "Yukihiro Rossum",
+      "pdf_name": "22-yukihiro-rossum.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Ran database migrations as part of every release",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Holds an MSc in Information Systems",
+          "Enjoys long-distance running",
+          "Member of a local photography society",
+          "Conversational in Spanish"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "CI/CD",
+        "JUnit",
+        "Kubernetes",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "Python",
+        "Terraform"
+      ],
+      "title": "Senior Backend Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "hard_negative",
+        "Q05": "positive",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "hard_negative",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 23,
+      "company": "Ardent Payments",
+      "email": "linus.bartik@example.com",
+      "full_name": "Linus Bartik",
+      "pdf_name": "23-linus-bartik.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Wrote Kafka consumers that processed 1.2 million events per day",
+          "Ran database migrations as part of every release",
+          "Attended incident review meetings as an observer",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Mentored three junior engineers, two of whom were promoted within a year",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Conversational in Spanish",
+          "Reads widely about behavioural economics",
+          "Tends an allotment at the weekend",
+          "Writes a small personal blog about productivity"
+        ]
+      },
+      "skills": [
+        "CI/CD",
+        "Git",
+        "Jira",
+        "Kafka",
+        "Kubernetes",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "REST"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "positive",
+        "Q03": "absent",
+        "Q04": "hard_negative",
+        "Q05": "hard_negative",
+        "Q06": "positive",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "absent",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 24,
+      "company": "Lumen Retail",
+      "email": "vint.hoare@example.com",
+      "full_name": "Vint Hoare",
+      "pdf_name": "24-vint-hoare.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Moved our image processing workload onto AWS Lambda and S3",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Ran the onboarding buddy programme for new graduate hires",
+          "Wrote the Terraform modules for every staging and production network"
+        ],
+        "interests": [
+          "Learning to play the classical guitar",
+          "Has a strong personal interest in accessibility",
+          "Conversational in Spanish",
+          "Tends an allotment at the weekend"
+        ],
+        "projects": [
+          "Compared Kafka against RabbitMQ in a written design document"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "Git",
+        "Jira",
+        "Kafka",
+        "Linux",
+        "Mentoring",
+        "Postgres",
+        "Terraform"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "hard_negative",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "absent",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "positive",
+        "Q09": "absent",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 25,
+      "company": "Lumen Retail",
+      "email": "barbara.hamilton@example.com",
+      "full_name": "Barbara Hamilton",
+      "pdf_name": "25-barbara-hamilton.pdf",
+      "sections": {
+        "certifications": [
+          "AWS Certified Cloud Practitioner"
+        ],
+        "experience": [
+          "Published audit events to Kafka from a producer",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Ran a 40-node Kubernetes cluster in production for two years"
+        ],
+        "interests": [
+          "Reads widely about behavioural economics",
+          "Fluent in English and Urdu",
+          "Open to hybrid work in the Dallas area",
+          "Graduated with a BSc in Computer Science"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "Agile",
+        "JUnit",
+        "Kafka",
+        "Kubernetes",
+        "Maven",
+        "Postgres"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "hard_negative",
+        "Q03": "hard_negative",
+        "Q04": "positive",
+        "Q05": "absent",
+        "Q06": "absent",
+        "Q07": "absent",
+        "Q08": "absent",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    },
+    {
+      "candidate_id": 26,
+      "company": "Kestrel Analytics",
+      "email": "ken.cerf@example.com",
+      "full_name": "Ken Cerf",
+      "pdf_name": "26-ken-cerf.pdf",
+      "sections": {
+        "experience": [
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Designed and shipped a public REST API used by 300 external customers",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank"
+        ],
+        "interests": [
+          "Plays chess competitively at club level",
+          "Served as a university course representative",
+          "Completed an internal communication skills course",
+          "Fluent in English and Urdu"
+        ]
+      },
+      "skills": [
+        "Git",
+        "Jira",
+        "Linux",
+        "Postgres",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "absent",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 27,
+      "company": "Helio Systems",
+      "email": "carol.lovelace@example.com",
+      "full_name": "Carol Lovelace",
+      "pdf_name": "27-carol-lovelace.pdf",
+      "sections": {
+        "experience": [
+          "Replaced nightly manual releases with an automated deploy on every merge",
+          "Deployed and operated production services on AWS for three years",
+          "Cut p99 query latency from 400ms to 25ms by redesigning the index layout",
+          "Carried the primary on-call pager for a payments service for two years",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Built hybrid retrieval with pgvector cosine similarity and keyword rank",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Holds an MSc in Information Systems",
+          "Open to hybrid work in the Dallas area",
+          "Completed a half marathon in under two hours",
+          "Plays chess competitively at club level"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "JUnit",
+        "Jira",
+        "Kubernetes",
+        "Linux",
+        "On-call",
+        "Postgres",
+        "REST",
+        "pgvector"
+      ],
+      "title": "Staff Engineer",
+      "truth": {
+        "Q01": "positive",
+        "Q02": "absent",
+        "Q03": "positive",
+        "Q04": "positive",
+        "Q05": "positive",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "absent",
+        "Q09": "positive",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 28,
+      "company": "Vantage Health",
+      "email": "ada.hoover@example.com",
+      "full_name": "Ada Hoover",
+      "pdf_name": "28-ada-hoover.pdf",
+      "sections": {
+        "experience": [
+          "Published audit events to Kafka from a producer",
+          "Tuned Postgres autovacuum and work_mem on a two-terabyte database",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Moved hand-built cloud resources into Terraform state without downtime",
+          "Chose HNSW over IVFFlat after measuring recall on a held-out set",
+          "Deployed to a Kubernetes cluster that another team operated"
+        ],
+        "interests": [
+          "Completed an internal communication skills course",
+          "Fluent in English and Urdu",
+          "Learning to play the classical guitar",
+          "Holds an MSc in Information Systems"
+        ]
+      },
+      "skills": [
+        "Bash",
+        "Kafka",
+        "Kubernetes",
+        "Linux",
+        "Maven",
+        "Postgres",
+        "REST",
+        "Terraform",
+        "pgvector"
+      ],
+      "title": "Staff Engineer",
+      "truth": {
+        "Q01": "absent",
+        "Q02": "hard_negative",
+        "Q03": "absent",
+        "Q04": "positive",
+        "Q05": "absent",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "positive",
+        "Q09": "positive",
+        "Q10": "hard_negative"
+      }
+    },
+    {
+      "candidate_id": 29,
+      "company": "Kestrel Analytics",
+      "email": "katherine.thompson@example.com",
+      "full_name": "Katherine Thompson",
+      "pdf_name": "29-katherine-thompson.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Published audit events to Kafka from a producer",
+          "Deployed and operated production services on AWS for three years",
+          "Ran database migrations as part of every release",
+          "Ran incident response for a four-hour outage and wrote the postmortem",
+          "Mentored three junior engineers, two of whom were promoted within a year"
+        ],
+        "interests": [
+          "Member of a local photography society",
+          "Organised the annual office charity bake sale",
+          "Holds a current first aid certificate",
+          "Completed an internal communication skills course"
+        ],
+        "projects": [
+          "Read a paper on approximate nearest neighbour search"
+        ]
+      },
+      "skills": [
+        "AWS",
+        "CI/CD",
+        "Kafka",
+        "Linux",
+        "Maven",
+        "Mentoring",
+        "On-call",
+        "Postgres",
+        "SQL",
+        "pgvector"
+      ],
+      "title": "Software Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "hard_negative",
+        "Q03": "positive",
+        "Q04": "hard_negative",
+        "Q05": "positive",
+        "Q06": "absent",
+        "Q07": "positive",
+        "Q08": "absent",
+        "Q09": "hard_negative",
+        "Q10": "absent"
+      }
+    },
+    {
+      "candidate_id": 30,
+      "company": "Helio Systems",
+      "email": "niklaus.dijkstra@example.com",
+      "full_name": "Niklaus Dijkstra",
+      "pdf_name": "30-niklaus-dijkstra.pdf",
+      "sections": {
+        "experience": [
+          "Pushed branches and waited for the build to go green",
+          "Ran database migrations as part of every release",
+          "Versioned and deprecated public endpoints with a written migration guide",
+          "Operated production Kubernetes workloads with pod disruption budgets"
+        ],
+        "interests": [
+          "Volunteered at a weekend coding club for teenagers",
+          "Enjoys cooking and hosting friends",
+          "Conversational in Spanish",
+          "Open to hybrid work in the Dallas area"
+        ],
+        "projects": [
+          "Read Terraform configuration written by the platform team"
+        ]
+      },
+      "skills": [
+        "Bash",
+        "CI/CD",
+        "JUnit",
+        "Kubernetes",
+        "Maven",
+        "Postgres",
+        "REST",
+        "Terraform"
+      ],
+      "title": "Senior Backend Engineer",
+      "truth": {
+        "Q01": "hard_negative",
+        "Q02": "absent",
+        "Q03": "absent",
+        "Q04": "hard_negative",
+        "Q05": "absent",
+        "Q06": "positive",
+        "Q07": "absent",
+        "Q08": "hard_negative",
+        "Q09": "absent",
+        "Q10": "positive"
+      }
+    }
+  ],
+  "expected": {
+    "Q01": {
+      "hard_negative": [
+        1,
+        7,
+        11,
+        20,
+        23,
+        24,
+        29,
+        30
+      ],
+      "positive": [
+        2,
+        5,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        22,
+        27
+      ]
+    },
+    "Q02": {
+      "hard_negative": [
+        6,
+        7,
+        13,
+        14,
+        21,
+        24,
+        25,
+        28,
+        29
+      ],
+      "positive": [
+        2,
+        4,
+        8,
+        11,
+        12,
+        17,
+        19,
+        20,
+        23
+      ]
+    },
+    "Q03": {
+      "hard_negative": [
+        5,
+        10,
+        13,
+        17,
+        19,
+        25
+      ],
+      "positive": [
+        1,
+        2,
+        8,
+        11,
+        14,
+        18,
+        20,
+        24,
+        27,
+        29
+      ]
+    },
+    "Q04": {
+      "hard_negative": [
+        4,
+        13,
+        18,
+        19,
+        22,
+        23,
+        29,
+        30
+      ],
+      "positive": [
+        1,
+        3,
+        5,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    "Q05": {
+      "hard_negative": [
+        2,
+        9,
+        10,
+        11,
+        14,
+        15,
+        17,
+        18,
+        23
+      ],
+      "positive": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        20,
+        22,
+        27,
+        29
+      ]
+    },
+    "Q06": {
+      "hard_negative": [
+        2,
+        7,
+        11,
+        16,
+        18
+      ],
+      "positive": [
+        1,
+        3,
+        4,
+        5,
+        9,
+        15,
+        17,
+        20,
+        21,
+        23,
+        26,
+        27,
+        28,
+        30
+      ]
+    },
+    "Q07": {
+      "hard_negative": [
+        4,
+        5,
+        8,
+        12,
+        15,
+        17,
+        18,
+        20
+      ],
+      "positive": [
+        1,
+        2,
+        3,
+        7,
+        10,
+        11,
+        14,
+        16,
+        19,
+        22,
+        23,
+        24,
+        29
+      ]
+    },
+    "Q08": {
+      "hard_negative": [
+        6,
+        8,
+        12,
+        18,
+        19,
+        20,
+        22,
+        30
+      ],
+      "positive": [
+        1,
+        3,
+        4,
+        10,
+        13,
+        15,
+        16,
+        24,
+        28
+      ]
+    },
+    "Q09": {
+      "hard_negative": [
+        4,
+        5,
+        13,
+        19,
+        29
+      ],
+      "positive": [
+        1,
+        2,
+        6,
+        8,
+        9,
+        11,
+        15,
+        16,
+        17,
+        20,
+        21,
+        26,
+        27,
+        28
+      ]
+    },
+    "Q10": {
+      "hard_negative": [
+        1,
+        6,
+        9,
+        10,
+        23,
+        27,
+        28
+      ],
+      "positive": [
+        2,
+        5,
+        7,
+        8,
+        11,
+        13,
+        14,
+        17,
+        18,
+        19,
+        21,
+        22,
+        25,
+        30
+      ]
+    }
+  },
+  "min_negatives": 3,
+  "min_positives": 5,
+  "n_candidates": 30,
+  "p_negative": 0.25,
+  "p_positive": 0.4,
+  "questions": {
+    "Q01": "Who has built a CI/CD pipeline?",
+    "Q02": "Who has written Kafka consumers?",
+    "Q03": "Who has AWS deployment experience?",
+    "Q04": "Who has tuned database performance?",
+    "Q05": "Who has carried an on-call pager and handled incidents?",
+    "Q06": "Who has shipped a public API?",
+    "Q07": "Who has mentored junior engineers?",
+    "Q08": "Who has written infrastructure as code?",
+    "Q09": "Who has built vector or semantic search?",
+    "Q10": "Who has run Kubernetes in production?"
+  },
+  "seed": 42,
+  "skill_for_question": {
+    "Q01": "CI/CD",
+    "Q02": "Kafka",
+    "Q03": "AWS",
+    "Q04": "Postgres",
+    "Q05": "On-call",
+    "Q06": "REST",
+    "Q07": "Mentoring",
+    "Q08": "Terraform",
+    "Q09": "pgvector",
+    "Q10": "Kubernetes"
+  }
+}

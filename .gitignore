@@ -23,3 +23,8 @@ build/
 Thumbs.db
 .idea/
 .vscode/
+
+# Generated eval fixtures. The answer key is committed (small, diffable,
+# and what the grader scores against); the PDFs are binary and rebuildable
+# from it with scripts/generate_resumes.py.
+backend/data/resumes/

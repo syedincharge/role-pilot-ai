@@ -6,6 +6,16 @@ annotation is what drives the column type, so `Mapped[str]` is NOT NULL and
 wrong - unlike Java, nothing else will catch it.
 """
 
+# Required on Python 3.12/3.13. Relationships below name classes defined later
+# in this file (`Mapped[list[Job]]` inside `User`), and without this import
+# those annotations are evaluated at class-creation time and raise NameError.
+#
+# Python 3.14 made deferred evaluation the default (PEP 649), which is why this
+# file worked without the import on 3.14 and broke the moment we moved to 3.12.
+# Keeping it is correct on both: SQLAlchemy resolves the string annotations
+# later, when the mappers are configured and every class exists.
+from __future__ import annotations
+
 from datetime import datetime
 
 from pgvector.sqlalchemy import Vector

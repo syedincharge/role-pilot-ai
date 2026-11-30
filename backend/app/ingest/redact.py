@@ -141,8 +141,8 @@ def find_name(text: str) -> str | None:
     return None
 
 
-def redact(text: str, *, name: str | None = None) -> str:
-    """Replace emails, URLs, phone numbers and `name` with placeholders.
+def redact(text: str, *, full_name: str | None = None) -> str:
+    """Replace emails, URLs, phone numbers and the candidate's name with placeholders.
 
     ORDER MATTERS, and this is the order:
 
@@ -155,14 +155,35 @@ def redact(text: str, *, name: str | None = None) -> str:
     4. the name last, over text where every identifier that CONTAINS a name
        has already gone.
 
-    `name` is optional because a resume whose first line is not name-shaped
-    gives us nothing to redact. Everything else still is.
+    `full_name` is the name to remove, and the caller is expected to pass it:
+    the service already knows it, because it reads it for `candidates.full_name`
+    (NOT NULL) and falls back to the file name when the resume will not give one.
+
+    OMITTING it does not mean "leave the name in". It means "work it out from
+    the text", and `find_name` is called instead. That default is deliberate
+    and it is the fail-CLOSED direction: this is a fairness guardrail, and a
+    caller who forgets an argument should get over-redaction, never a name
+    embedded into a vector where nothing downstream can remove it.
+
+    To genuinely keep the name - redacting only the contact details - pass
+    `full_name=""`. That is explicit, greppable, and cannot happen by accident.
+
+    Note what the fallback cannot do. `find_name` reads the FIRST LINE and only
+    accepts it if it is name-shaped, so a one-line header like
+    "Tony Knuth | tony@example.com | 555-123-4567" gives it nothing: it holds
+    an "@" and seven words, which is a contact block, not a name. There is no
+    honest way to pick the name out of that line without also eating "Java" or
+    a job title, so the name survives a one-argument call on it. That is why
+    the parameter exists, and why the service passes it rather than relying on
+    this default.
     """
     text = EMAIL_RE.sub(EMAIL_PLACEHOLDER, text)
     text = URL_RE.sub(URL_PLACEHOLDER, text)
     text = _PHONE_CANDIDATE_RE.sub(_replace_if_phone, text)
-    if name:
-        text = _redact_name(text, name)
+    if full_name is None:
+        full_name = find_name(text)
+    if full_name:
+        text = _redact_name(text, full_name)
     return text
 
 
@@ -215,7 +236,7 @@ def _looks_like_name(line: str) -> bool:
     return all(word[0].isalpha() for word in words)
 
 
-def _redact_name(text: str, name: str) -> str:
+def _redact_name(text: str, full_name: str) -> str:
     """Replace the full name, then each of its parts, with [NAME].
 
     The full name goes first and with flexible whitespace, so "Mary
@@ -235,7 +256,7 @@ def _redact_name(text: str, name: str) -> str:
     Sorted longest-first so a compound surname is consumed whole before its
     pieces are tried.
     """
-    parts = [part for part in re.split(r"\s+", name.strip()) if part]
+    parts = [part for part in re.split(r"\s+", full_name.strip()) if part]
     if not parts:
         return text
 

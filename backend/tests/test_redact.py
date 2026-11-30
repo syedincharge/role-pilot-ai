@@ -140,30 +140,31 @@ def test_a_short_number_needs_an_international_prefix():
 
 
 def test_the_full_name_is_replaced():
-    assert redact("Tony Knuth led the migration", name="Tony Knuth") == "[NAME] led the migration"
+    redacted = redact("Tony Knuth led the migration", full_name="Tony Knuth")
+    assert redacted == "[NAME] led the migration"
 
 
 def test_each_part_of_the_name_is_replaced_on_its_own():
     """A resume refers back to its owner by first name or surname alone, and a
     running footer often carries just the surname."""
-    text = redact("Tony joined in 2019. Knuth then led payments.", name="Tony Knuth")
+    text = redact("Tony joined in 2019. Knuth then led payments.", full_name="Tony Knuth")
     assert "Tony" not in text
     assert "Knuth" not in text
     assert text.count("[NAME]") == 2
 
 
 def test_the_name_is_replaced_whatever_its_case():
-    assert "knuth" not in redact("signed off by KNUTH", name="Tony Knuth").lower()
+    assert "knuth" not in redact("signed off by KNUTH", full_name="Tony Knuth").lower()
 
 
 def test_a_name_split_across_whitespace_becomes_one_placeholder():
-    assert redact("Tony   Knuth", name="Tony Knuth") == "[NAME]"
+    assert redact("Tony   Knuth", full_name="Tony Knuth") == "[NAME]"
 
 
 def test_a_short_name_part_is_not_used_as_a_pattern():
     """ "de" or an initial would match half the document, so parts under three
     characters are only redacted as part of the full name."""
-    text = redact("Jan de Vries reviewed the design decision", name="Jan de Vries")
+    text = redact("Jan de Vries reviewed the design decision", full_name="Jan de Vries")
     assert text.startswith("[NAME]")
     assert "design decision" in text
 
@@ -175,11 +176,42 @@ def test_redaction_works_without_a_name():
     assert text == "CURRICULUM VITAE\n[EMAIL]\n[PHONE]"
 
 
+def test_a_forgotten_name_argument_still_redacts_the_name():
+    """Omitting `full_name` means "work it out", not "leave it in".
+
+    The fail-closed default. A caller that forgets the argument must not put a
+    name into an embedding, because nothing downstream can take it back out.
+    """
+    text = redact("Tony Knuth\nBackend Engineer\ntony@example.com\nTony led the rewrite.")
+    assert "Knuth" not in text
+    assert "Tony" not in text
+    assert "led the rewrite." in text
+
+
+def test_the_name_can_be_kept_on_purpose():
+    """The explicit opt-out, so "keep the name" cannot happen by accident."""
+    text = redact("Tony Knuth\ntony@example.com", full_name="")
+    assert text == "Tony Knuth\n[EMAIL]"
+
+
+def test_a_single_line_contact_header_defeats_the_fallback():
+    """The honest limit of the default, and why the parameter exists.
+
+    "Tony Knuth | tony@example.com | 555-123-4567" is one line holding an "@"
+    and seven words. `find_name` refuses it - correctly, since guessing which
+    two words are the name would also let it eat a job title or "Java" - so
+    the name survives a one-argument call and only the caller can remove it.
+    """
+    header = "Tony Knuth | tony@example.com | 630-915-3743 | Java, Kafka"
+    assert "Tony Knuth" in redact(header)
+    assert "Tony Knuth" not in redact(header, full_name="Tony Knuth")
+
+
 # --- find_name ------------------------------------------------------------
 
 
 @pytest.mark.parametrize(
-    "line", ["Tony Knuth", "Mary Stroustrup", "Syed Imtiaz Rizvi", "Jan de Vries"]
+    "line", ["Tony Knuth", "Mary Stroustrup", "Grace Brewster Hopper", "Jan de Vries"]
 )
 def test_find_name_reads_the_first_line(line):
     assert find_name(f"{line}\nBackend Engineer\n") == line
@@ -218,11 +250,11 @@ def test_an_email_containing_the_name_becomes_one_email_placeholder():
     """Why emails are redacted before names: the address CONTAINS the name, so
     redacting the name first would leave "[NAME].[NAME]@example.com" - still
     an identifier, and no longer matchable as an email."""
-    assert redact("mary.stroustrup@example.com", name="Mary Stroustrup") == "[EMAIL]"
+    assert redact("mary.stroustrup@example.com", full_name="Mary Stroustrup") == "[EMAIL]"
 
 
 def test_a_profile_url_containing_the_name_becomes_one_url_placeholder():
-    assert redact("linkedin.com/in/mary-stroustrup", name="Mary Stroustrup") == "[URL]"
+    assert redact("linkedin.com/in/mary-stroustrup", full_name="Mary Stroustrup") == "[URL]"
 
 
 def test_everything_at_once():
@@ -232,7 +264,7 @@ def test_everything_at_once():
         "linkedin.com/in/mary-stroustrup\n"
         "Mary led the payments rewrite in 2019."
     )
-    text = redact(header, name="Mary Stroustrup")
+    text = redact(header, full_name="Mary Stroustrup")
     assert "Stroustrup" not in text
     assert "mary" not in text.lower()
     assert "7700" not in text
@@ -243,8 +275,8 @@ def test_everything_at_once():
 def test_redaction_is_idempotent():
     """Running it twice must not nest or mangle the placeholders - the service
     may redact text that has already been through here."""
-    once = redact("Tony Knuth, tony@example.com, +92 300 1234567", name="Tony Knuth")
-    assert redact(once, name="Tony Knuth") == once
+    once = redact("Tony Knuth, tony@example.com, +92 300 1234567", full_name="Tony Knuth")
+    assert redact(once, full_name="Tony Knuth") == once
 
 
 # --- the real corpus ------------------------------------------------------
@@ -255,7 +287,7 @@ def test_no_generated_resume_leaks_its_email_after_redaction():
     for path in sorted(RESUME_DIR.glob(GENERATED_PDFS)):
         text = parse_pdf(path.read_bytes()).text
         assert "@example.com" in text, f"{path.name} has no email to redact"
-        assert "@example.com" not in redact(text, name=find_name(text))
+        assert "@example.com" not in redact(text, full_name=find_name(text))
 
 
 def test_every_generated_resume_yields_a_name_and_an_email():
@@ -275,7 +307,7 @@ def test_redaction_removes_the_name_from_every_generated_resume():
         text = parse_pdf(path.read_bytes()).text
         name = find_name(text)
         assert name is not None
-        redacted = redact(text, name=name)
+        redacted = redact(text, full_name=name)
         for part in name.split():
             # As a WORD, not a substring. "Erna" lives inside "external" and
             # "Ada" inside "Adaptive"; the patterns use  precisely so those
@@ -292,7 +324,7 @@ def test_redaction_does_not_remove_the_employment_dates():
     """
     for path in sorted(RESUME_DIR.glob(GENERATED_PDFS)):
         text = parse_pdf(path.read_bytes()).text
-        redacted = redact(text, name=find_name(text))
+        redacted = redact(text, full_name=find_name(text))
         assert "[PHONE]" not in redacted, path.name
         for year in ("2013", "2019", "2023"):
             if year in text:

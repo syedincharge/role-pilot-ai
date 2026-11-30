@@ -82,10 +82,16 @@
     "redactor",
     "unredacted",
     "stackoverflow",
-    "IBAN"
+    "IBAN",
+    "greppable",
+    "tonyknuth",
+    "Ironbridge",
+    "Brewster"
   ],
   "//2": "Deliberate misspellings that must stay. 'servic' is what English stemming does to 'services' - the example that justifies using the 'simple' tsvector config.",
-  "ignoreWords": ["servic"],
+  "ignoreWords": [
+    "servic"
+  ],
   "ignorePaths": [
     ".venv/**",
     "**/__pycache__/**",

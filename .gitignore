@@ -28,3 +28,10 @@ Thumbs.db
 # and what the grader scores against); the PDFs are binary and rebuildable
 # from it with scripts/generate_resumes.py.
 backend/data/resumes/
+
+# No PDF belongs in this repo, wherever it sits. The generated corpus is build
+# output (rebuild it with scripts/generate_resumes.py), and a real resume kept
+# around to test the pipeline on is personal data - a name, an email, a phone
+# number and an employment history. An unqualified rule, because the cost of
+# forgetting is publishing somebody's CV and the cost of the rule is nothing.
+*.pdf

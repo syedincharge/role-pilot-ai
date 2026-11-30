@@ -230,6 +230,11 @@ rl_config.invariant = 1
 
 ROOT = Path(__file__).resolve().parents[1]
 RESUME_DIR = ROOT / "data" / "resumes"
+
+# The names render_pdf writes: "01-mary-stroustrup.pdf". Everything that counts
+# the corpus globs THIS rather than "*.pdf", so a real resume dropped into the
+# folder by hand to try the pipeline on is not mistaken for generated output.
+GENERATED_PDFS = "[0-9][0-9]-*.pdf"
 PROFILES_JSON = ROOT / "data" / "profiles.json"
 LABELS_JSON = ROOT / "eval" / "labels.json"
 
@@ -635,7 +640,7 @@ def _check_labels_match_pdfs(labels: dict) -> None:
     against ingested file names exactly, on a case-sensitive Postgres column.
     A check that passes on Windows and fails in CI is worse than no check.
     """
-    on_disk = {path.name for path in RESUME_DIR.iterdir() if path.suffix == ".pdf"}
+    on_disk = {path.name for path in RESUME_DIR.glob(GENERATED_PDFS)}
     referenced = {
         name
         for entry in labels.values()

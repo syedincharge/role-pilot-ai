@@ -13,6 +13,7 @@ import pytest
 from app.ingest.chunking import (
     HEADINGS,
     OVERLAP_WORDS,
+    SECTIONS,
     WORDS_PER_CHUNK,
     Chunk,
     chunk_resume,
@@ -20,6 +21,7 @@ from app.ingest.chunking import (
     join_lines,
 )
 from app.ingest.pdf import ParsedPdf, parse_pdf
+from scripts.generate_resumes import GENERATED_PDFS
 
 RESUME_DIR = Path(__file__).resolve().parent.parent / "data" / "resumes"
 
@@ -30,7 +32,13 @@ def a_resume(*pages: str) -> ParsedPdf:
 
 
 def real_resumes() -> list[Path]:
-    return sorted(RESUME_DIR.glob("*.pdf"))
+    """The 30 GENERATED resumes, not every PDF in the folder.
+
+    A real resume dropped in by hand to try the pipeline on must not turn
+    these fixtures red - and must not be asserted about either, since it is
+    gitignored and nobody else has it.
+    """
+    return sorted(RESUME_DIR.glob(GENERATED_PDFS))
 
 
 # --- heading detection ------------------------------------------------------
@@ -46,6 +54,31 @@ def test_a_heading_may_carry_a_trailing_colon():
     assert heading_of("Skills:") == "skills"
 
 
+def test_a_real_resumes_heading_wording_maps_onto_our_vocabulary():
+    """Measured on a real resume, not invented: its headings were ALL CAPS and
+    two of them were words this corpus never prints."""
+    assert heading_of("SUMMARY") == "summary"
+    assert heading_of("TECHNICAL SKILLS") == "skills"
+    assert heading_of("Work History") == "experience"
+    assert heading_of("Professional Experience") == "experience"
+    assert heading_of("Hobbies") == "interests"
+    assert heading_of("Skills and Tools") == "skills"
+
+
+def test_every_heading_maps_onto_a_known_section():
+    """No alias may invent a section name the database has not seen."""
+    assert set(HEADINGS.values()) <= SECTIONS
+
+
+def test_an_all_caps_skill_line_is_not_mistaken_for_a_heading():
+    """The second heuristic a real resume kills: it lists skills one per line.
+
+    "an ALL-CAPS line is a heading" would open a section for each of these.
+    """
+    for line in ("UAT", "SQL", "REST", "AWS", "GCP", "PL/SQL", "MONGODB"):
+        assert heading_of(line) is None, line
+
+
 def test_a_job_line_is_not_mistaken_for_a_heading():
     """The trap a "short line means heading" rule would fall into.
 
@@ -55,7 +88,8 @@ def test_a_job_line_is_not_mistaken_for_a_heading():
     """
     assert heading_of("Backend Engineer, Vantage Health") is None
     assert heading_of("Oct 2023 - Present") is None
-    assert heading_of("Skills and Tools") is None
+    assert heading_of("Senior Backend Engineer") is None
+    assert heading_of("Skills I have used in production") is None
 
 
 # --- join_lines ------------------------------------------------------------
@@ -122,10 +156,34 @@ def test_a_resume_with_no_known_heading_yields_nothing():
     """The quiet failure HEADINGS warns about, pinned so it cannot surprise us.
 
     Every line sits in the header block, the header block is not chunked, and
-    nothing raises. A resume headed "Work History" instead of "Experience"
-    indexes as zero chunks unless that word is added to HEADINGS.
+    nothing raises. A resume whose only heading is something like "My Career
+    So Far" indexes as ZERO chunks and retrieves nothing, until that wording
+    is added to HEADINGS. ("Work History" used to sit here as the example; it
+    is a recognised alias now, which is the point - the set has to grow.)
     """
-    assert chunk_resume(a_resume("Tony Knuth\n\nWork History\n\n• Shipped an API\n")) == []
+    assert chunk_resume(a_resume("Tony Knuth\n\nMy Career So Far\n\n• Shipped an API\n")) == []
+
+
+def test_an_unknown_heading_keeps_the_previous_section():
+    """The second failure mode HEADINGS warns about, measured on a real resume.
+
+    "TECHNICAL SKILLS" was not recognised, so sixty lines of skills were filed
+    under `experience`. It is worse than a wrong label: an unrecognised
+    heading is not a boundary at all, so the heading word and everything after
+    it become CONTENT of the previous section's chunk - one blurred vector
+    covering two subjects, and a filter on section misses the skills entirely.
+    Nothing raises; only a test or a reader notices.
+    """
+    page = "Tony\n\nExperience\n\n• Shipped an API\n\nMy Toolbox\n\nJava, SQL\n"
+    (chunk,) = chunk_resume(a_resume(page))
+    assert chunk.section == "experience"
+    assert chunk.content.splitlines() == ["• Shipped an API", "My Toolbox", "Java, SQL"]
+
+
+def test_a_summary_paragraph_is_chunked():
+    """A real resume opens with one, and it is evidence worth retrieving."""
+    chunks = chunk_resume(a_resume("Tony Knuth\n\nSUMMARY\n\nTen years on backend teams.\n"))
+    assert [(c.section, c.content) for c in chunks] == [("summary", "Ten years on backend teams.")]
 
 
 def test_each_section_becomes_its_own_chunk():
@@ -264,7 +322,7 @@ def test_every_real_chunk_is_valid_for_the_database():
         for chunk in chunk_resume(parsed):
             assert chunk.content.strip()
             assert 1 <= chunk.page <= parsed.page_count
-            assert chunk.section in HEADINGS
+            assert chunk.section in SECTIONS
             assert len(chunk.section) <= 50  # resume_chunks.section is String(50)
 
 

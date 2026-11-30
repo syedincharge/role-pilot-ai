@@ -28,6 +28,7 @@ import pytest
 
 from eval.bullets import INTERESTS, POSITIVE, QUESTIONS, WORK_FILLER
 from scripts.generate_resumes import (
+    GENERATED_PDFS,
     LABELS_JSON,
     MIN_NEGATIVES,
     MIN_POSITIVES,
@@ -112,7 +113,7 @@ def _rendered() -> None:
     nothing is a build step; a clone missing one file is a broken fixture, and
     the test is supposed to say so.
     """
-    has_pdfs = RESUME_DIR.is_dir() and any(RESUME_DIR.glob("*.pdf"))
+    has_pdfs = RESUME_DIR.is_dir() and any(RESUME_DIR.glob(GENERATED_PDFS))
     if not has_pdfs or not PROFILES_JSON.exists() or not LABELS_JSON.exists():
         regenerate()
 
@@ -137,7 +138,7 @@ def pdf_names() -> set[str]:
     case-sensitive Postgres column. A check that only passes on Windows is
     worse than no check.
     """
-    return {path.name for path in RESUME_DIR.iterdir() if path.suffix == ".pdf"}
+    return {path.name for path in RESUME_DIR.glob(GENERATED_PDFS)}
 
 
 @pytest.fixture(scope="module")
@@ -148,7 +149,7 @@ def pdf_text() -> dict[str, str]:
     opens for no new information, since nothing here writes to them.
     """
     texts: dict[str, str] = {}
-    for path in sorted(RESUME_DIR.glob("*.pdf")):
+    for path in sorted(RESUME_DIR.glob(GENERATED_PDFS)):
         with pymupdf.open(path) as document:
             texts[path.name] = _squash("\n".join(page.get_text() for page in document))
     return texts

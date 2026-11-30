@@ -19,19 +19,14 @@ from dataclasses import dataclass
 
 from app.ingest.pdf import ParsedPdf
 
-# The section headings our resumes actually print, measured rather than
-# guessed: `scripts/generate_resumes.py` writes exactly these six, each alone
-# on its own line, and all 30 files in `data/resumes` agree.
-#
-# If you feed this real resumes whose headings differ ("Work History",
-# "Technical Skills", "Summary"), ADD THOSE WORDS HERE. Nothing crashes if you
-# forget - which is the dangerous part. Every line before the first recognised
-# heading counts as the header block, and the header block is not chunked, so a
-# resume whose headings are all unknown produces ZERO chunks and silently
-# retrieves nothing. The test suite pins this: see
-# `test_a_resume_with_no_known_heading_yields_nothing`.
-HEADINGS = frozenset(
+# The section names a Chunk can carry. Deliberately a small, closed
+# vocabulary: six of these match the lowercase names `profiles.json` uses, so
+# a synthetic label and an ingested chunk can be compared directly, and
+# `summary` is added because a real resume usually opens with one and that
+# paragraph is evidence worth retrieving.
+SECTIONS = frozenset(
     {
+        "summary",
         "skills",
         "experience",
         "projects",
@@ -40,6 +35,76 @@ HEADINGS = frozenset(
         "interests",
     }
 )
+
+# The heading text we recognise, mapped to the section it means. Exact match on
+# the lowercased line - see `heading_of` for why a heuristic is worse.
+#
+# `generate_resumes.py` prints only six of these ("Skills", "Experience",
+# "Projects", "Certifications", "Education", "Interests"), confirmed against
+# all 30 generated files. The rest are what real resumes write instead, and
+# every one of them normalises onto the same small vocabulary so the database
+# does not accumulate a section name per writing style.
+#
+# IF A RESUME USES A HEADING THAT IS NOT HERE, ADD IT. Nothing crashes if you
+# forget, which is the dangerous part, and it fails in two different ways:
+#
+#   * an unknown heading BEFORE any known one leaves its text in the header
+#     block, which is not chunked - the text is silently dropped;
+#   * an unknown heading AFTER a known one leaves its text filed under the
+#     PREVIOUS section - a skills list labelled `experience`.
+#
+# Both were observed on a real resume whose headings were "SUMMARY" and
+# "TECHNICAL SKILLS". See `test_a_resume_with_no_known_heading_yields_nothing`
+# and `test_an_unknown_heading_keeps_the_previous_section`.
+HEADINGS: dict[str, str] = {
+    # What this corpus prints.
+    "skills": "skills",
+    "experience": "experience",
+    "projects": "projects",
+    "certifications": "certifications",
+    "education": "education",
+    "interests": "interests",
+    # The opening paragraph, under its many names.
+    "summary": "summary",
+    "professional summary": "summary",
+    "executive summary": "summary",
+    "profile": "summary",
+    "professional profile": "summary",
+    "objective": "summary",
+    "career objective": "summary",
+    "about": "summary",
+    "about me": "summary",
+    # Skills.
+    "technical skills": "skills",
+    "technical expertise": "skills",
+    "technical proficiencies": "skills",
+    "core skills": "skills",
+    "key skills": "skills",
+    "core competencies": "skills",
+    "skills and tools": "skills",
+    "technologies": "skills",
+    # Experience.
+    "work experience": "experience",
+    "professional experience": "experience",
+    "relevant experience": "experience",
+    "employment": "experience",
+    "employment history": "experience",
+    "work history": "experience",
+    "career history": "experience",
+    # The rest.
+    "personal projects": "projects",
+    "selected projects": "projects",
+    "key projects": "projects",
+    "certificates": "certifications",
+    "certifications and licenses": "certifications",
+    "licenses and certifications": "certifications",
+    "education and training": "education",
+    "academic background": "education",
+    "hobbies": "interests",
+    "hobbies and interests": "interests",
+    "personal interests": "interests",
+    "activities": "interests",
+}
 
 # The name, title, company and email at the top of the page. We deliberately do
 # NOT chunk it: it is three lines of contact details that match every query
@@ -89,21 +154,29 @@ class Chunk:
 
     # The lowercased heading this text sat under: one of HEADINGS. Lowercase on
     # purpose - it matches the section names `profiles.json` uses, so the
-    # synthetic labels and the ingested chunks can be compared directly.
+    # synthetic labels and the ingested chunks can be compared directly. Always
+    # one of SECTIONS.
     section: str
 
 
 def heading_of(line: str) -> str | None:
     """The section this line declares, or None if it is ordinary text.
 
-    Exact match, not "a short line must be a heading": the job lines in these
-    resumes ("Backend Engineer, Vantage Health") are just as short as the real
-    headings, and treating them as sections would scatter one Experience
-    section across a chunk per employer. A trailing colon is tolerated because
-    "Skills:" is common in hand-written resumes.
+    Exact match against HEADINGS, not a heuristic, because every cheap
+    heuristic is wrong on real input:
+
+    * "a short line is a heading" - the job lines here ("Backend Engineer,
+      Vantage Health") are as short as the real headings, and treating them as
+      sections would scatter one Experience section into a chunk per employer;
+    * "an ALL-CAPS line is a heading" - a real resume measured here lists its
+      skills one per line, so "UAT", "SQL", "REST", "AWS" and "PL/SQL" would
+      each open a section of their own.
+
+    A trailing colon is tolerated ("Skills:"), and the match is
+    case-insensitive, so "EXPERIENCE" and "Experience" are the same heading.
     """
     candidate = line.strip().rstrip(":").strip().lower()
-    return candidate if candidate in HEADINGS else None
+    return HEADINGS.get(candidate)
 
 
 def join_lines(lines: Iterable[str]) -> str:

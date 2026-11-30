@@ -20,6 +20,7 @@ from datetime import datetime
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
+    CheckConstraint,
     Computed,
     DateTime,
     ForeignKey,
@@ -98,18 +99,19 @@ class Job(Base, TimestampMixin):
 
 
 class Candidate(Base, TimestampMixin):
-    """A person and their resume.
+    """A person, their resume file, and how far ingestion got.
 
-    job_id is NULLABLE on purpose: a candidate can be attached to one posting,
-    or sit in a general talent pool with job_id NULL. Making it required would
-    force a duplicate row per posting for the same person.
+    job_id was nullable in Step 2 to allow a general talent pool. Step 4 makes
+    it REQUIRED: a resume is always uploaded against one posting, and the
+    duplicate guard below is per (job, file). A talent pool would now need its
+    own table rather than a null here.
     """
 
     __tablename__ = "candidates"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    job_id: Mapped[int | None] = mapped_column(
-        ForeignKey("jobs.id", ondelete="CASCADE"), index=True
+    job_id: Mapped[int] = mapped_column(
+        ForeignKey("jobs.id", ondelete="CASCADE"), nullable=False, index=True
     )
     full_name: Mapped[str] = mapped_column(String(200), nullable=False)
     email: Mapped[str | None] = mapped_column(String(320))
@@ -117,9 +119,36 @@ class Candidate(Base, TimestampMixin):
     # this stays so we can re-chunk later without re-uploading the file.
     resume_text: Mapped[str | None] = mapped_column(Text)
 
-    job: Mapped[Job | None] = relationship(back_populates="candidates")
+    # The uploaded file. file_name is the name the recruiter saw and is what a
+    # citation shows; file_path points at uploads/<job_id>/<hash>.pdf, so the
+    # stored name cannot collide and cannot carry a hostile path.
+    file_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    file_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    file_path: Mapped[str] = mapped_column(String(500), nullable=False)
+    page_count: Mapped[int | None] = mapped_column(Integer)
+
+    # Ingestion is multi-step and the paid embedding call can fail, so the row
+    # records where it stopped. Free text guarded by a CHECK rather than a DB
+    # enum: adding a state stays a one-line migration.
+    ingest_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default="pending"
+    )
+    ingest_error: Mapped[str | None] = mapped_column(Text)
+
+    job: Mapped[Job] = relationship(back_populates="candidates")
     chunks: Mapped[list[ResumeChunk]] = relationship(
         back_populates="candidate", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        # Re-uploading the same bytes for the same job is a duplicate, not a
+        # second candidate. This also catches the race two concurrent uploads
+        # create, which the pre-check SELECT cannot.
+        UniqueConstraint("job_id", "file_hash", name="uq_candidates_job_file"),
+        CheckConstraint(
+            "ingest_status IN ('pending', 'indexed', 'needs_ocr', 'failed')",
+            name="ck_candidates_ingest_status",
+        ),
     )
 
 
@@ -139,6 +168,11 @@ class ResumeChunk(Base, TimestampMixin):
     )
     # Position within the resume, so chunks can be put back in order.
     chunk_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    # 1-based page the chunk came from. A citation has to name a page the
+    # recruiter can turn to, which is why chunking never spans a page break.
+    page: Mapped[int] = mapped_column(Integer, nullable=False)
+    # Which resume section this came from: experience, skills, education, ...
+    section: Mapped[str] = mapped_column(String(50), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIMENSIONS), nullable=False)
 

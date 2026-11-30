@@ -54,12 +54,47 @@ def make_fixtures(session: AsyncSession) -> Callable[[], Awaitable[Candidate]]:
         session.add(job)
         await session.flush()
 
-        candidate = Candidate(job_id=job.id, full_name="Grace Dev", resume_text="10 years Python")
+        candidate = Candidate(
+            job_id=job.id,
+            full_name="Grace Dev",
+            resume_text="10 years Python",
+            file_name="grace-dev.pdf",
+            file_hash="0" * 64,
+            file_path="uploads/1/" + "0" * 64 + ".pdf",
+        )
         session.add(candidate)
         await session.flush()
         return candidate
 
     return build
+
+
+def make_chunk(
+    *,
+    candidate_id: int,
+    chunk_index: int,
+    content: str,
+    embedding: list[float],
+    page: int = 1,
+    section: str = "experience",
+    skills: list[str] | None = None,
+) -> ResumeChunk:
+    """A ResumeChunk with `page` and `section` defaulted.
+
+    Step 4 made both NOT NULL so a citation can name a page. These tests are
+    about chunk_index, embeddings, skills and tsv, so they take the defaults
+    rather than restating them twelve times; a test that cares passes its own.
+    """
+    optional = {} if skills is None else {"skills": skills}
+    return ResumeChunk(
+        candidate_id=candidate_id,
+        chunk_index=chunk_index,
+        content=content,
+        embedding=embedding,
+        page=page,
+        section=section,
+        **optional,
+    )
 
 
 def test_all_four_tables_exist() -> None:
@@ -130,7 +165,7 @@ def test_duplicate_chunk_index_is_rejected() -> None:
         candidate = await make_fixtures(session)()
         vector = [0.1] * EMBEDDING_DIMENSIONS
         session.add(
-            ResumeChunk(candidate_id=candidate.id, chunk_index=0, content="a", embedding=vector)
+            make_chunk(candidate_id=candidate.id, chunk_index=0, content="a", embedding=vector)
         )
         await session.flush()
         # begin_nested() is a SAVEPOINT: the IntegrityError rolls back only
@@ -139,7 +174,7 @@ def test_duplicate_chunk_index_is_rejected() -> None:
         with pytest.raises(IntegrityError):
             async with session.begin_nested():
                 session.add(
-                    ResumeChunk(
+                    make_chunk(
                         candidate_id=candidate.id, chunk_index=0, content="b", embedding=vector
                     )
                 )
@@ -153,7 +188,7 @@ def test_deleting_a_candidate_cascades_to_chunks() -> None:
     async def work(session: AsyncSession) -> int:
         candidate = await make_fixtures(session)()
         session.add(
-            ResumeChunk(
+            make_chunk(
                 candidate_id=candidate.id,
                 chunk_index=0,
                 content="x",
@@ -190,7 +225,7 @@ def test_cosine_similarity_search_ranks_the_nearest_chunk_first() -> None:
         candidate = await make_fixtures(session)()
         session.add_all(
             [
-                ResumeChunk(
+                make_chunk(
                     candidate_id=candidate.id,
                     chunk_index=index,
                     content=content,
@@ -224,7 +259,7 @@ def test_embedding_rejects_the_wrong_number_of_dimensions() -> None:
         with pytest.raises(Exception) as caught:
             async with session.begin_nested():
                 session.add(
-                    ResumeChunk(
+                    make_chunk(
                         candidate_id=candidate.id,
                         chunk_index=0,
                         content="too short",
@@ -247,7 +282,7 @@ def test_skills_defaults_to_an_empty_array_not_null() -> None:
 
     async def work(session: AsyncSession) -> list[str]:
         candidate = await make_fixtures(session)()
-        chunk = ResumeChunk(
+        chunk = make_chunk(
             candidate_id=candidate.id,
             chunk_index=0,
             content="no skills named here",
@@ -273,14 +308,14 @@ def test_skills_containment_filter_needs_no_cast() -> None:
         candidate = await make_fixtures(session)()
         session.add_all(
             [
-                ResumeChunk(
+                make_chunk(
                     candidate_id=candidate.id,
                     chunk_index=0,
                     content="streaming on Kafka",
                     embedding=[0.1] * EMBEDDING_DIMENSIONS,
                     skills=["Kafka", "Kubernetes"],
                 ),
-                ResumeChunk(
+                make_chunk(
                     candidate_id=candidate.id,
                     chunk_index=1,
                     content="Django monolith",
@@ -306,7 +341,7 @@ def test_tsv_is_generated_by_postgres_and_follows_content() -> None:
 
     async def work(session: AsyncSession) -> tuple[str, str]:
         candidate = await make_fixtures(session)()
-        chunk = ResumeChunk(
+        chunk = make_chunk(
             candidate_id=candidate.id,
             chunk_index=0,
             content="Built streaming services on Kafka",
@@ -338,7 +373,7 @@ def test_tsv_uses_the_simple_config_so_skill_names_are_not_stemmed() -> None:
 
     async def work(session: AsyncSession) -> str:
         candidate = await make_fixtures(session)()
-        chunk = ResumeChunk(
+        chunk = make_chunk(
             candidate_id=candidate.id,
             chunk_index=0,
             content="Ran microservices and services",
@@ -363,13 +398,13 @@ def test_keyword_search_matches_on_tsv() -> None:
         candidate = await make_fixtures(session)()
         session.add_all(
             [
-                ResumeChunk(
+                make_chunk(
                     candidate_id=candidate.id,
                     chunk_index=0,
                     content="Operated Kafka clusters in production",
                     embedding=[0.1] * EMBEDDING_DIMENSIONS,
                 ),
-                ResumeChunk(
+                make_chunk(
                     candidate_id=candidate.id,
                     chunk_index=1,
                     content="Wrote React components",
@@ -400,6 +435,8 @@ def test_tsv_cannot_be_written_directly() -> None:
                     ResumeChunk.__table__.insert().values(
                         candidate_id=candidate.id,
                         chunk_index=0,
+                        page=1,
+                        section="experience",
                         content="honest text",
                         embedding=[0.1] * EMBEDDING_DIMENSIONS,
                         tsv=func.to_tsvector("simple", "a lie"),
@@ -408,6 +445,105 @@ def test_tsv_cannot_be_written_directly() -> None:
         assert "generated column" in str(caught.value).lower()
 
     in_rolled_back_session(work)
+
+
+def test_ingest_status_is_restricted_by_a_check_constraint() -> None:
+    """The CHECK is a hand edit: `alembic revision --autogenerate` does not
+    diff CHECK constraints on a table that already exists, so nothing but this
+    test would notice it missing after a future re-generate."""
+
+    async def work(session: AsyncSession) -> None:
+        candidate = await make_fixtures(session)()
+        with pytest.raises(IntegrityError) as caught:
+            async with session.begin_nested():
+                await session.execute(
+                    Candidate.__table__.update()
+                    .where(Candidate.id == candidate.id)
+                    .values(ingest_status="almost_done")
+                )
+        assert "ck_candidates_ingest_status" in str(caught.value)
+
+    in_rolled_back_session(work)
+
+
+def test_ingest_status_accepts_every_state_the_pipeline_sets() -> None:
+    """The other half: a CHECK that rejected a real state would break ingest."""
+
+    async def work(session: AsyncSession) -> list[str]:
+        candidate = await make_fixtures(session)()
+        seen = []
+        for status in ("pending", "indexed", "needs_ocr", "failed"):
+            await session.execute(
+                Candidate.__table__.update()
+                .where(Candidate.id == candidate.id)
+                .values(ingest_status=status)
+            )
+            read = await session.execute(
+                select(Candidate.ingest_status).where(Candidate.id == candidate.id)
+            )
+            seen.append(read.scalar_one())
+        return seen
+
+    assert in_rolled_back_session(work) == ["pending", "indexed", "needs_ocr", "failed"]
+
+
+def test_the_same_file_cannot_be_uploaded_twice_for_one_job() -> None:
+    """uq_candidates_job_file is what makes re-uploading idempotent, and it is
+    the only guard that survives two concurrent uploads racing past a SELECT."""
+
+    async def work(session: AsyncSession) -> None:
+        first = await make_fixtures(session)()
+        with pytest.raises(IntegrityError) as caught:
+            async with session.begin_nested():
+                session.add(
+                    Candidate(
+                        job_id=first.job_id,
+                        full_name="Grace Dev (again)",
+                        file_name="resent.pdf",
+                        file_hash=first.file_hash,
+                        file_path="uploads/1/resent.pdf",
+                    )
+                )
+        assert "uq_candidates_job_file" in str(caught.value)
+
+    in_rolled_back_session(work)
+
+
+def test_the_same_file_may_be_uploaded_for_a_different_job() -> None:
+    """The constraint is per (job, file), not per file: one person applying to
+    two postings is two candidates, and that has to keep working."""
+
+    async def work(session: AsyncSession) -> int:
+        first = await make_fixtures(session)()
+        other_job = Job(
+            owner_id=(
+                await session.execute(select(Job.owner_id).where(Job.id == first.job_id))
+            ).scalar_one(),
+            title="Staff Platform Engineer",
+            description="Kubernetes, Terraform",
+        )
+        session.add(other_job)
+        await session.flush()
+
+        session.add(
+            Candidate(
+                job_id=other_job.id,
+                full_name="Grace Dev",
+                file_name="grace-dev.pdf",
+                file_hash=first.file_hash,
+                file_path=first.file_path,
+            )
+        )
+        await session.flush()
+
+        rows = await session.execute(
+            select(func.count())
+            .select_from(Candidate)
+            .where(Candidate.file_hash == first.file_hash)
+        )
+        return rows.scalar_one()
+
+    assert in_rolled_back_session(work) == 2
 
 
 def test_both_gin_indexes_exist_on_resume_chunks() -> None:

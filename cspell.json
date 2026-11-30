@@ -86,7 +86,13 @@
     "greppable",
     "tonyknuth",
     "Ironbridge",
-    "Brewster"
+    "Brewster",
+    "Embedder",
+    "embedder",
+    "reingest",
+    "theorised",
+    "recognised",
+    "recognises"
   ],
   "//2": "Deliberate misspellings that must stay. 'servic' is what English stemming does to 'services' - the example that justifies using the 'simple' tsvector config.",
   "ignoreWords": [

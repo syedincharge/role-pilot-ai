@@ -137,7 +137,7 @@ def find_name(text: str) -> str | None:
     for line in text.splitlines():
         candidate = line.strip()
         if candidate:
-            return candidate if _looks_like_name(candidate) else None
+            return candidate if looks_like_name(candidate) else None
     return None
 
 
@@ -218,7 +218,7 @@ def _looks_like_phone(run: str) -> bool:
     return digits >= _MIN_PHONE_DIGITS
 
 
-def _looks_like_name(line: str) -> bool:
+def looks_like_name(line: str) -> bool:
     """Is this line plausibly a person's name rather than a title or a label?
 
     Two to four words, each starting with a letter, no digits and no "@". The

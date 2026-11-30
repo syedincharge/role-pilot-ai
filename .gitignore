@@ -35,3 +35,7 @@ backend/data/resumes/
 # number and an employment history. An unqualified rule, because the cost of
 # forgetting is publishing somebody's CV and the cost of the rule is nothing.
 *.pdf
+
+# Uploaded resumes. Real PDFs of real people, written by the ingest service.
+# The *.pdf rule above already covers the files; this keeps the tree out too.
+backend/uploads/

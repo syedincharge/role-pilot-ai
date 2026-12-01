@@ -12,7 +12,10 @@ from contextlib import asynccontextmanager
 import httpx
 
 from app.config import get_settings
+from app.db import get_sessionmaker
 from app.graph.state import RolePilotState
+from app.ingest.embeddings import get_embedder
+from app.retrieval.pipeline import shortlist
 
 MIN_REQUIREMENTS = 3
 MAX_REQUIREMENTS = 6
@@ -35,6 +38,7 @@ JD_PROMPT = (
     f"Return between {MIN_REQUIREMENTS} and {MAX_REQUIREMENTS} requirements. "
     "Each must be something a resume could show the person DID, "
     "for example 'built a CI/CD pipeline'. "
+    "Name the skill plainly, e.g. 'Kafka' or 'AWS deployment'. Do not add words like 'in production' or 'ran'. "
     "Do not include soft skills such as communication. "
     'Reply ONLY with JSON: {"requirements": ["...", "..."]}'
 )
@@ -156,3 +160,17 @@ async def analyze_jd(
         raise JdAnalysisError(f"Bad reply: {response.text[:200]}") from exc
 
     return {"requirements": _requirements_from(payload)}
+
+
+async def gather(state: RolePilotState) -> dict:
+    job_id = state["job_id"]
+    evidence: dict[int, dict[str, list[str]]] = {}
+    failures = 0
+    embedder = get_embedder()
+    async with get_sessionmaker()() as session, httpx.AsyncClient() as client:
+        for req in state["requirements"]:
+            found, errors = await shortlist(session, client, embedder, job_id=job_id, question=req)
+            failures += errors
+            for cand_id, quotes in found.items():
+                evidence.setdefault(cand_id, {})[req] = quotes
+    return {"evidence": evidence, "judge_failures": failures}

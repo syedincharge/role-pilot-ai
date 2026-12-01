@@ -11,7 +11,7 @@ import json
 import httpx
 import pytest
 
-from backend.app.graph.nodes import (
+from app.graph.nodes import (
     JD_PROMPT,
     MAX_REQUIREMENTS,
     MIN_REQUIREMENTS,

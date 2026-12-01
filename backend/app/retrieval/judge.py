@@ -24,7 +24,11 @@ SYSTEM = (
     '{"relevant": bool, "evidence": str, "reason": str}. '
     "relevant=true only if the text shows the person DID the thing, "
     "not just listed it, studied it, or wrote about it. "
+    "The quote must name the specific technology or skill asked about. "  # NEW
+    "Related or adjacent skills do not count (e.g. 'cloud' is not 'AWS', "  # NEW
+    "'Kubernetes' is not 'AWS', 'Terraform' is not 'deployment'). If unsure, relevant=false. "  # NEW
     'evidence must be an exact quote copied from the text, or "" if not relevant.'
+    "Using a system that someone else built or operated is not the same as running it. "
 )
 
 

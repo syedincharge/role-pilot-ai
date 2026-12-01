@@ -195,4 +195,12 @@ def test_no_chunks_means_no_calls_and_an_empty_shortlist() -> None:
             return await build_shortlist(client, QUESTION, [])
 
     shortlist = asyncio.run(go())
-    assert shortlist == Shortlist(candidates=[], judged=0, rejected=0, failed=0)
+    assert shortlist == Shortlist(candidates=[], retrieved=[], judged=0, rejected=0, failed=0)
+
+
+def test_retrieved_records_every_candidate_the_judge_saw() -> None:
+    """Distinct, in retrieval order, including those whose evidence was rejected."""
+    shortlist = run(lambda chunk: grounded(chunk) if chunk.candidate_id == 2 else irrelevant(chunk))
+
+    assert shortlist.retrieved == [2, 5, 9]
+    assert [hits.candidate_id for hits in shortlist.candidates] == [2]

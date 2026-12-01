@@ -45,6 +45,14 @@ class Shortlist:
     """The answer to one question, plus what it cost to be honest about it."""
 
     candidates: list[CandidateHits]
+    retrieved: list[int]
+    """Distinct candidate ids the retrieval reached, before any judging.
+
+    The honest denominator for "could this question have been answered". A
+    candidate absent from here was never shown to the judge at all, so k - not
+    the judge - is what dropped them, and no prompt change will bring them
+    back.
+    """
     judged: int
     """Chunks sent to the judge."""
     rejected: int
@@ -109,6 +117,7 @@ async def build_shortlist(
 
     return Shortlist(
         candidates=list(grouped.values()),
+        retrieved=list(dict.fromkeys(chunk.candidate_id for chunk in chunks)),
         judged=len(chunks),
         rejected=rejected,
         failed=failed,

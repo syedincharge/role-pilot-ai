@@ -53,7 +53,7 @@ async def retrieve(
     *,
     job_id: int,
     query_vector: list[float],
-    k: int = DEFAULT_K,
+    k: int = DEFAULT_K = 40,
 ) -> list[RetrievedChunk]:
     """The k nearest non-skills chunks for one job, nearest first."""
     rows = await session.execute(SQL, {"q": str(query_vector), "job_id": job_id, "k": k})

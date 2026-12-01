@@ -17,6 +17,13 @@ from app.graph.state import RolePilotState
 from app.ingest.embeddings import get_embedder
 from app.retrieval.pipeline import shortlist
 
+from langchain_core.runnables import RunnableConfig
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+
+from app.mailer import send_email
+
+
 MIN_REQUIREMENTS = 3
 MAX_REQUIREMENTS = 6
 
@@ -230,3 +237,59 @@ async def draft(state: RolePilotState) -> dict:
             data = json.loads(resp.json()["choices"][0]["message"]["content"])
             drafts[cand_id] = {"questions": data["questions"], "email": data["email"]}
     return {"drafts": drafts}
+
+
+RECRUITER = "The RolePilot Team"
+SUBJECT = "A role that matches your experience"
+
+
+async def send(state: RolePilotState, config: RunnableConfig) -> dict:
+    approval = state.get("approval", {})
+    if approval.get("status") != "approved":
+        return {"sent": []}
+    thread_id = config["configurable"]["thread_id"]
+    key = {"t": thread_id}
+    sent = []
+    async with get_sessionmaker()() as session:
+        for cid in approval.get("selected_ids", []):
+            c = (
+                await session.execute(
+                    text("SELECT full_name, email FROM candidates WHERE id = :id"),
+                    {"id": cid},
+                )
+            ).one()
+            # 1. Claim first. The UNIQUE constraint refuses a second claim.
+            try:
+                await session.execute(
+                    text(
+                        "INSERT INTO sent_emails (thread_id, candidate_id, to_email, subject) "
+                        "VALUES (:t, :c, :e, :s)"
+                    ),
+                    {**key, "c": cid, "e": c.email, "s": SUBJECT},
+                )
+                await session.commit()
+            except IntegrityError:
+                await session.rollback()
+                print(f"SKIP {cid}: already sent in run {thread_id}")
+                continue
+            # 2. Fill placeholders here, in Python. The LLM never saw the name.
+            body = (
+                state["drafts"][cid]["email"]
+                .replace("{name}", c.full_name)
+                .replace("{recruiter}", RECRUITER)
+                .replace("[Your Name]", RECRUITER)
+            )
+            # 3. Send. If it fails, release the claim so a retry can send it.
+            try:
+                await send_email(c.email, SUBJECT, body)
+                sent.append(cid)
+            except Exception as e:
+                await session.execute(
+                    text(
+                        "DELETE FROM sent_emails WHERE thread_id = :t AND candidate_id = :c"
+                    ),
+                    {**key, "c": cid},
+                )
+                await session.commit()
+                print(f"FAILED {cid}: {type(e).__name__}: {e}")
+    return {"sent": sent}

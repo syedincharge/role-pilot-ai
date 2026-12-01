@@ -6,7 +6,7 @@ from sqlalchemy import text
 from app.db import get_sessionmaker
 from app.graph.nodes import analyze_jd, draft, gather, score
 from app.graph.state import RolePilotState
-
+from app.graph.nodes import analyze_jd, draft, gather, score, send
 
 async def approve(state: RolePilotState) -> dict:
     drafts = state["drafts"]
@@ -45,10 +45,12 @@ def build_graph(checkpointer=None):
     g.add_node("score", score)
     g.add_node("draft", draft)
     g.add_node("approve", approve)
+    g.add_node("send", send)
     g.add_edge(START, "analyze_jd")
     g.add_edge("analyze_jd", "gather")
     g.add_edge("gather", "score")
     g.add_edge("score", "draft")
     g.add_edge("draft", "approve")
-    g.add_edge("approve", END)
+    g.add_edge("approve", "send")
+    g.add_edge("send", END)
     return g.compile(checkpointer=checkpointer or InMemorySaver())

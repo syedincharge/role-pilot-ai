@@ -240,3 +240,16 @@ def include_name(name: str | None, type_: str, parent_names: dict) -> bool:
     if type_ == "table" and name is not None:
         return not name.startswith("checkpoint")
     return True
+
+
+class SentEmail(Base, TimestampMixin):
+    """One row per email actually sent. The unique pair is the idempotency key."""
+
+    __tablename__ = "sent_emails"
+    __table_args__ = (UniqueConstraint("thread_id", "candidate_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    thread_id: Mapped[str] = mapped_column(String(100))
+    candidate_id: Mapped[int] = mapped_column(ForeignKey("candidates.id"))
+    to_email: Mapped[str] = mapped_column(String(255))
+    subject: Mapped[str] = mapped_column(String(255))

@@ -328,6 +328,7 @@ def test_skills_containment_filter_needs_no_cast() -> None:
 
         found = await session.execute(
             select(ResumeChunk.chunk_index)
+            .where(ResumeChunk.candidate_id == candidate.id)
             .where(ResumeChunk.skills.contains(["Kafka"]))
             .order_by(ResumeChunk.chunk_index)
         )
@@ -416,6 +417,7 @@ def test_keyword_search_matches_on_tsv() -> None:
 
         found = await session.execute(
             select(ResumeChunk.chunk_index)
+            .where(ResumeChunk.candidate_id == candidate.id)
             .where(ResumeChunk.tsv.op("@@")(func.to_tsquery("simple", "kafka")))
             .order_by(ResumeChunk.chunk_index)
         )

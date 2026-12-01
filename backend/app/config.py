@@ -39,6 +39,12 @@ class Settings(BaseSettings):
     # changing model to one with a different width is a schema change. Named
     # here anyway so the model is configurable and the mismatch is checked at
     # the call rather than surfacing as a Postgres error on insert.
+
+    # The LLM that judges whether a chunk is real evidence. Cheap and fast,
+    # because it runs once per chunk (about 20 calls per question).
+    chat_model: str = "openai/gpt-4o-mini"
+    chat_timeout_seconds: float = 30.0
+    
     embedding_model: str = "text-embedding-3-small"
     # How many texts go in one request. See app/ingest/embeddings.py: one
     # request per chunk would be ~250 round trips for a 30-resume corpus.

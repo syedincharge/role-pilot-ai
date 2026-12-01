@@ -117,7 +117,23 @@ class RolePilotState(GraphInput, total=False):
 
     # --- written by one node each, in sequence ----------------------------
     requirements: list[str]
-    """Each one becomes a question for `app.retrieval.pipeline.shortlist`."""
+    """Each one becomes a question for `app.retrieval.pipeline.shortlist`, and
+    each one is a KEY in `evidence`. 3 to 6 of them.
+
+    The analyst node owns two guarantees, because `evidence` cannot recover
+    from either being broken:
+
+    * **Normalised and deduplicated**, order preserved. Two JD lines that
+      analyse to the same requirement would otherwise be two keys that look
+      identical to a recruiter, or one key whose quotes came from two
+      different fan-out branches racing.
+    * **Stable strings, never positions.** Keying evidence by index would make
+      `2` mean a different requirement the moment the analyst returns them in
+      another order, and the quotes would attach to the wrong requirement
+      silently - a worse failure than a collision, because nothing about the
+      output looks wrong. Strings also read straight out to the recruiter:
+      `"aws deployment": [quote]`, not `2: [quote]`.
+    """
 
     scores: dict[int, float]
     """candidate_id -> share of requirements met. Sort when reading, not here:
@@ -132,6 +148,20 @@ class RolePilotState(GraphInput, total=False):
     """candidate_id -> requirement -> the quotes that survived the judge."""
 
     sent: Annotated[list[int], operator.add]
+    """Candidate ids that were emailed.
+
+    `operator.add` CONCATENATES, it does not deduplicate - and that is the
+    honest shape, because this list cannot protect anyone on its own. If the
+    graph crashes after an email leaves but before the checkpoint commits,
+    resuming replays the send node against a state that never recorded it,
+    and the candidate gets a second email.
+
+    So the send node must check whether this candidate has already been
+    contacted BEFORE it sends, against something durable that the crash could
+    not have rolled back - not against `sent`, which is exactly the value that
+    goes missing in the failure being guarded. At-least-once delivery is what
+    a replayed graph gives you; the node is what makes it look at-most-once.
+    """
 
     judge_failures: Annotated[int, operator.add]
     """Judge calls that errored, summed across every requirement.

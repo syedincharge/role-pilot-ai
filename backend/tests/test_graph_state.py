@@ -118,3 +118,14 @@ def test_sequentially_written_keys_have_no_reducer() -> None:
 
     for key in ("requirements", "scores", "drafts", "approval"):
         assert not hasattr(hints[key], "__metadata__"), f"{key} gained an unexpected reducer"
+
+
+def test_the_sent_reducer_concatenates_and_does_not_deduplicate() -> None:
+    """Why the send node needs its own guard, not a trust in `sent`.
+
+    A replay after a crash re-runs send against a state that never recorded
+    the first email. `operator.add` will happily hold the same id twice, so
+    nothing in the state layer prevents a second email - only a check inside
+    the node does.
+    """
+    assert operator.add([7], [7]) == [7, 7]

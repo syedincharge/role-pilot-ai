@@ -92,7 +92,10 @@
     "reingest",
     "theorised",
     "recognised",
-    "recognises"
+    "recognises",
+    "normalise",
+    "normalised",
+    "unjudgeable"
   ],
   "//2": "Deliberate misspellings that must stay. 'servic' is what English stemming does to 'services' - the example that justifies using the 'simple' tsvector config.",
   "ignoreWords": [

@@ -184,3 +184,51 @@ async def score(state: RolePilotState) -> dict:
         for cand_id, by_req in evidence.items()
     }
     return {"scores": scores}
+
+
+DRAFT_PROMPT = (
+    "You help a recruiter. You get job requirements and resume evidence "
+    "for one candidate. Write 3 interview questions that probe the evidence, "
+    "and a short, friendly outreach email. Start the email with exactly 'Hi {name},' "
+    "and never guess a name. "
+    "The email may only mention requirements that have evidence. "
+    "Questions may probe missing requirements, but must not claim the candidate has them. "
+    'Reply ONLY with JSON: {"questions": ["..."], "email": "..."}'
+)
+TOP_N = 3
+
+
+async def draft(state: RolePilotState) -> dict:
+    settings = get_settings()
+    scores = state.get("scores", {})
+    top = sorted(scores, key=scores.get, reverse=True)[:TOP_N]
+    drafts = {}
+    async with httpx.AsyncClient() as client:
+        for cand_id in top:
+            evidence = state["evidence"][cand_id]
+            resp = await client.post(
+                f"{settings.openrouter_base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {settings.openrouter_api_key}"},
+                json={
+                    "model": settings.chat_model,
+                    "temperature": 0.3,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": DRAFT_PROMPT},
+                        {
+                            "role": "user",
+                            "content": json.dumps(
+                                {
+                                    "requirements": state["requirements"],
+                                    "evidence": evidence,
+                                }
+                            ),
+                        },
+                    ],
+                },
+                timeout=60,
+            )
+            resp.raise_for_status()
+            data = json.loads(resp.json()["choices"][0]["message"]["content"])
+            drafts[cand_id] = {"questions": data["questions"], "email": data["email"]}
+    return {"drafts": drafts}

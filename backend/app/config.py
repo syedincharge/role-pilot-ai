@@ -59,12 +59,12 @@ class Settings(BaseSettings):
 
     app_env: str = "local"
     log_level: str = "INFO"
-    
+
     # MailTrap is a free SMTP server for testing. See https://www.mailtrap.io/ for a free account.
     mailtrap_host: str = "sandbox.smtp.mailtrap.io"
     mailtrap_port: int = 2525
     mailtrap_user: str = ""
-    mailtrap_password: str = ""
+    mailtrap_password: str =""
 
     # Where `uv run python -m app` binds.
     app_host: str = "127.0.0.1"

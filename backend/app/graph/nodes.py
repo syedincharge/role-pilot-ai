@@ -174,3 +174,13 @@ async def gather(state: RolePilotState) -> dict:
             for cand_id, quotes in found.items():
                 evidence.setdefault(cand_id, {})[req] = quotes
     return {"evidence": evidence, "judge_failures": failures}
+
+
+async def score(state: RolePilotState) -> dict:
+    reqs = state["requirements"]
+    evidence = state.get("evidence", {})
+    scores = {
+        cand_id: round(len(by_req) / len(reqs), 2)
+        for cand_id, by_req in evidence.items()
+    }
+    return {"scores": scores}

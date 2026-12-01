@@ -12,7 +12,15 @@ from dataclasses import dataclass
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-DEFAULT_K = 20
+# 40, not 20, on eval evidence: scripts/eval_retrieval at k=20 scores mean
+# recall 0.68, and most of that gap is the ceiling rather than the judge - the
+# relevant person's chunk was never retrieved at all. k=40 lifts recall to
+# 0.96 with precision flat at 0.93, because the judge rejects the extra noise.
+#
+# It is not free. Trap leaks went 1 -> 4 across the same ten questions, and a
+# leaked hard negative is a confident wrong recommendation with a quote
+# attached. Raise this further only against an eval run, never on a hunch.
+DEFAULT_K = 40
 
 # `skills` chunks are excluded on purpose: a skills list is the archetypal
 # thing that LOOKS like evidence and proves nothing. Dropping it here saves a
@@ -53,7 +61,7 @@ async def retrieve(
     *,
     job_id: int,
     query_vector: list[float],
-    k: int = DEFAULT_K = 40,
+    k: int = DEFAULT_K,
 ) -> list[RetrievedChunk]:
     """The k nearest non-skills chunks for one job, nearest first."""
     rows = await session.execute(SQL, {"q": str(query_vector), "job_id": job_id, "k": k})

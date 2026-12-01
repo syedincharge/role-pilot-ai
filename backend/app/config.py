@@ -44,7 +44,7 @@ class Settings(BaseSettings):
     # because it runs once per chunk (about 20 calls per question).
     chat_model: str = "openai/gpt-4o-mini"
     chat_timeout_seconds: float = 30.0
-    
+
     embedding_model: str = "text-embedding-3-small"
     # How many texts go in one request. See app/ingest/embeddings.py: one
     # request per chunk would be ~250 round trips for a 30-resume corpus.
@@ -59,6 +59,12 @@ class Settings(BaseSettings):
 
     app_env: str = "local"
     log_level: str = "INFO"
+    
+    # MailTrap is a free SMTP server for testing. See https://www.mailtrap.io/ for a free account.
+    mailtrap_host: str = "sandbox.smtp.mailtrap.io"
+    mailtrap_port: int = 2525
+    mailtrap_user: str = ""
+    mailtrap_password: str = ""
 
     # Where `uv run python -m app` binds.
     app_host: str = "127.0.0.1"

@@ -1,12 +1,12 @@
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
+from sqlalchemy import text
 
+from app.db import get_sessionmaker
 from app.graph.nodes import analyze_jd, draft, gather, score
 from app.graph.state import RolePilotState
 
-from sqlalchemy import text
-from app.db import get_sessionmaker
 
 async def approve(state: RolePilotState) -> dict:
     drafts = state["drafts"]

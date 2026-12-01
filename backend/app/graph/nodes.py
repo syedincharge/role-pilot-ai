@@ -38,7 +38,8 @@ JD_PROMPT = (
     f"Return between {MIN_REQUIREMENTS} and {MAX_REQUIREMENTS} requirements. "
     "Each must be something a resume could show the person DID, "
     "for example 'built a CI/CD pipeline'. "
-    "Name the skill plainly, e.g. 'Kafka' or 'AWS deployment'. Do not add words like 'in production' or 'ran'. "
+    "Name the skill plainly, e.g. 'Kafka' or 'AWS deployment'. "
+    "Do not add words like 'in production' or 'ran'. "
     "Do not include soft skills such as communication. "
     'Reply ONLY with JSON: {"requirements": ["...", "..."]}'
 )
@@ -179,10 +180,7 @@ async def gather(state: RolePilotState) -> dict:
 async def score(state: RolePilotState) -> dict:
     reqs = state["requirements"]
     evidence = state.get("evidence", {})
-    scores = {
-        cand_id: round(len(by_req) / len(reqs), 2)
-        for cand_id, by_req in evidence.items()
-    }
+    scores = {cand_id: round(len(by_req) / len(reqs), 2) for cand_id, by_req in evidence.items()}
     return {"scores": scores}
 
 

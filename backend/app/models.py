@@ -130,9 +130,7 @@ class Candidate(Base, TimestampMixin):
     # Ingestion is multi-step and the paid embedding call can fail, so the row
     # records where it stopped. Free text guarded by a CHECK rather than a DB
     # enum: adding a state stays a one-line migration.
-    ingest_status: Mapped[str] = mapped_column(
-        String(20), nullable=False, server_default="pending"
-    )
+    ingest_status: Mapped[str] = mapped_column(String(20), nullable=False, server_default="pending")
     ingest_error: Mapped[str | None] = mapped_column(Text)
 
     job: Mapped[Job] = relationship(back_populates="candidates")
@@ -223,3 +221,22 @@ class ResumeChunk(Base, TimestampMixin):
         Index("ix_resume_chunks_tsv_gin", "tsv", postgresql_using="gin"),
         Index("ix_resume_chunks_skills_gin", "skills", postgresql_using="gin"),
     )
+
+
+def include_name(name: str | None, type_: str, parent_names: dict) -> bool:
+    """Hide tables this project does not own from Alembic's autogenerate diff.
+
+    LangGraph's Postgres checkpointer creates and migrates its own tables
+    (`checkpoints`, `checkpoint_blobs`, `checkpoint_writes`,
+    `checkpoint_migrations`) through `saver.setup()`. They are real tables in
+    the same database but they are not in `Base.metadata`, so a diff that can
+    see them reads them as tables to DROP - and `alembic revision
+    --autogenerate` would happily write that migration, deleting every paused
+    run the next time anyone upgrades.
+
+    Matched by prefix rather than a fixed list because the checkpointer adds
+    tables across versions, and a new one appearing must not turn into a drop.
+    """
+    if type_ == "table" and name is not None:
+        return not name.startswith("checkpoint")
+    return True

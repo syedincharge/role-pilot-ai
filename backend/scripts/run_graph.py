@@ -1,4 +1,6 @@
-import asyncio, json, sys
+import asyncio
+import json
+import sys
 
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langgraph.types import Command
@@ -33,6 +35,10 @@ async def main(mode: str, thread_id: str, ids: str = "") -> None:
         if mode == "start":
             result = await graph.ainvoke({"job_id": 809, "jd_text": JD}, config)
         else:
+            snap = await graph.aget_state(config)
+            if "approve" not in snap.next:
+                print(f"No run named '{thread_id}' is waiting for approval.")
+                return
             decision = {
                 "status": "approved",
                 "selected_ids": [int(i) for i in ids.split(",")],

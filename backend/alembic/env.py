@@ -24,7 +24,7 @@ from app.loops import selector_loop_factory
 
 # Importing the models is what populates Base.metadata. Miss this and
 # autogenerate cheerfully reports "no changes detected" and drops nothing.
-from app.models import Base
+from app.models import Base, include_name
 
 config = context.config
 
@@ -57,6 +57,8 @@ def do_run_migrations(connection: Connection) -> None:
         # Without this, Alembic ignores a column whose TYPE changed.
         compare_type=True,
         compare_server_default=True,
+        # LangGraph's checkpointer owns its own tables; see app.models.
+        include_name=include_name,
     )
 
     with context.begin_transaction():

@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db import get_engine
 from app.loops import selector_loop_factory
-from app.models import EMBEDDING_DIMENSIONS, Base, Candidate, Job, ResumeChunk, User
+from app.models import EMBEDDING_DIMENSIONS, Base, Candidate, Job, ResumeChunk, User, include_name
 
 
 def run[T](coro: Awaitable[T]) -> T:
@@ -117,7 +117,10 @@ def test_models_match_the_database() -> None:
         async with get_engine().connect() as connection:
             return await connection.run_sync(
                 lambda c: compare_metadata(
-                    MigrationContext.configure(c, opts={"compare_type": True}),
+                    MigrationContext.configure(
+                        c,
+                        opts={"compare_type": True, "include_name": include_name},
+                    ),
                     Base.metadata,
                 )
             )

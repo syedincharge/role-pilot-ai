@@ -5,10 +5,37 @@ from langgraph.types import interrupt
 from app.graph.nodes import analyze_jd, draft, gather, score
 from app.graph.state import RolePilotState
 
+from sqlalchemy import text
+from app.db import get_sessionmaker
 
-def approve(state: RolePilotState) -> dict:
-    decision = interrupt({"scores": state["scores"], "drafts": state["drafts"]})
-    return {"approval": decision}
+async def approve(state: RolePilotState) -> dict:
+    drafts = state["drafts"]
+    async with get_sessionmaker()() as session:
+        rows = await session.execute(
+            text("SELECT id, full_name FROM candidates WHERE id = ANY(:ids)"),
+            {"ids": list(drafts)},
+        )
+        names = {r.id: r.full_name for r in rows}
+
+    review = {
+        cid: {
+            "name": names.get(cid),
+            "score": state["scores"][cid],
+            "evidence": state["evidence"][cid],
+            "draft": drafts[cid],
+        }
+        for cid in drafts
+    }
+    payload = {"review": review}
+    while True:
+        decision = interrupt(payload)
+        bad = [i for i in decision.get("selected_ids", []) if i not in drafts]
+        if decision.get("status") == "rejected" or not bad:
+            return {"approval": decision}
+        payload = {
+            "review": review,
+            "error": f"No draft for {bad}. Choose from {list(drafts)}.",
+        }
 
 
 def build_graph(checkpointer=None):

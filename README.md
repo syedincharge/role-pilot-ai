@@ -60,3 +60,4 @@ Open http://localhost:5173.
 - Scores tie often (e.g. 11 candidates at 0.67).
 - A draft may ask about a skill the candidate lacks (phrased as a question).
 - 404 should be 409 for an already-finished run.
+- Setup assumes job 809 already exists in `jobs`; there is no seed script yet.

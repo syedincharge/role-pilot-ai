@@ -4,6 +4,7 @@
 
 ## Run locally
 - Runs locally with Docker (Postgres + pgvector + a checkpointer). It is not deployed.
+- Setup tested on an existing database
 ```bash
 cp .env.example .env            # then put your OpenRouter key in .env
 docker compose up -d db         # Postgres 16 + pgvector

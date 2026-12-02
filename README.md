@@ -54,12 +54,6 @@ npm run dev
 3. Tick one and click **Approve and send**. Check Mailtrap.
 4. Approving the same run again returns 404, and the DB constraint blocks any duplicate.
 
-## Known limits
-- Scores tie often (e.g. 11 candidates at 0.67).
-- A draft may ask about a skill the candidate lacks (phrased as a question).
-- 404 should be 409 for an already-finished run.
-- Setup assumes job 809 already exists in `jobs`; there is no seed script yet.
-
 
   ## 1. The problem
 

@@ -190,12 +190,13 @@ async def score(state: RolePilotState) -> dict:
     scores = {cand_id: round(len(by_req) / len(reqs), 2) for cand_id, by_req in evidence.items()}
     return {"scores": scores}
 
-
 DRAFT_PROMPT = (
     "You help a recruiter. You get job requirements and resume evidence "
     "for one candidate. Write 3 interview questions that probe the evidence, "
-    "and a short, friendly outreach email. Start the email with exactly 'Hi {name},' "
-    "and never guess a name. "
+    "and a short, friendly outreach email BODY only: no greeting line, no sign-off. "
+    "This is COLD OUTREACH: the candidate has NOT applied and does not know us. "
+    "Never say 'your application', 'you applied' or 'thank you for applying'. "
+    "Say we came across their experience and have a role that may fit. "
     "The email may only mention requirements that have evidence. "
     "Questions may probe missing requirements, but must not claim the candidate has them. "
     'Reply ONLY with JSON: {"questions": ["..."], "email": "..."}'
@@ -274,10 +275,9 @@ async def send(state: RolePilotState, config: RunnableConfig) -> dict:
                 continue
             # 2. Fill placeholders here, in Python. The LLM never saw the name.
             body = (
-                state["drafts"][cid]["email"]
-                .replace("{name}", c.full_name)
-                .replace("{recruiter}", RECRUITER)
-                .replace("[Your Name]", RECRUITER)
+                f"Hi {c.full_name},\n\n"
+                f"{state['drafts'][cid]['email'].strip()}\n\n"
+                f"Best regards,\n{RECRUITER}"
             )
             # 3. Send. If it fails, release the claim so a retry can send it.
             try:
